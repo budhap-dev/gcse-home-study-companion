@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { REFIT, useAvailableWidth } from '../fitSvgText.ts'
 import { ACCENT, DISPLAY, FONT, INK, INK_2, RULE } from './index.tsx'
 import { CHAR_WIDTH, LINE_HEIGHT, wrapCell } from './tableLayout.ts'
+import { normaliseMath, svgMath } from './svgMath.tsx'
 
 /** Line spacing for the centre label, which is set at 13px. */
 const CENTRE_LINE = 16
@@ -45,8 +46,14 @@ interface Box {
  * drawn at exactly the width available.
  */
 export function FourBox({ props, alt }: { props: Record<string, unknown>; alt: string }) {
-  const centre = String(props.centre ?? '')
-  const boxes = ((props.boxes as Box[] | undefined) ?? []).slice(0, 4)
+  // Read as keyboard maths first (svgMath.tsx), so a wrap never splits an index.
+  const centre = normaliseMath(String(props.centre ?? ''))
+  const boxes = ((props.boxes as Box[] | undefined) ?? []).slice(0, 4).map((b) => ({
+    ...b,
+    title: normaliseMath(b.title ?? ''),
+    points: b.points?.map(normaliseMath),
+    body: b.body === undefined ? undefined : normaliseMath(b.body),
+  }))
   const svg = useRef<SVGSVGElement>(null)
   const available = useAvailableWidth(svg)
   const stacked = available !== undefined && available < gridWidth(centre)
@@ -145,13 +152,13 @@ function FourBoxGrid({ centre, boxes, alt, svgRef }: LayoutProps) {
           <g key={i}>
             <rect x={x} y={y} width={bw} height={bh} rx="10" fill="var(--subject-soft)" stroke={RULE} />
             {titles[i]!.map((line, j) => (
-              <text key={`t${j}`} x={x + padX} y={y + 24 + j * TITLE_LINE} fontFamily={DISPLAY} fontSize="15" fontWeight="700" fill={ACCENT}>{line}</text>
+              <text key={`t${j}`} x={x + padX} y={y + 24 + j * TITLE_LINE} fontFamily={DISPLAY} fontSize="15" fontWeight="700" fill={ACCENT}>{svgMath(line, 15)}</text>
             ))}
             {points[i]!.flat().map((line, j) => (
-              <text key={j} x={x + padX} y={y + titleBottom(i) + pointRows[i]!.rows[j]!} fontFamily={FONT} fontSize="12" fill={INK_2}>{line}</text>
+              <text key={j} x={x + padX} y={y + titleBottom(i) + pointRows[i]!.rows[j]!} fontFamily={FONT} fontSize="12" fill={INK_2}>{svgMath(line, 12)}</text>
             ))}
             {bodies[i]!.map((line, j) => (
-              <text key={`b${j}`} x={x + padX} y={y + titleBottom(i) + 20 + j * LINE_HEIGHT} fontFamily={FONT} fontSize="12" fill={INK_2}>{line}</text>
+              <text key={`b${j}`} x={x + padX} y={y + titleBottom(i) + 20 + j * LINE_HEIGHT} fontFamily={FONT} fontSize="12" fill={INK_2}>{svgMath(line, 12)}</text>
             ))}
           </g>
         )
@@ -170,7 +177,7 @@ function FourBoxGrid({ centre, boxes, alt, svgRef }: LayoutProps) {
               fontWeight="700"
               fill={INK}
             >
-              {l}
+              {svgMath(l, 13)}
             </text>
           ))}
         </g>
@@ -213,7 +220,7 @@ export function FourBoxStack({ centre, boxes, width, alt, svgRef }: LayoutProps 
         <g>
           <rect x={1} y={1} width={W - 2} height={bandH - 2} rx="10" fill="#fff" stroke={ACCENT} strokeWidth="2.5" />
           {centreLines.map((l, i) => (
-            <text key={i} x={W / 2} y={1 + 8 + (i + 1) * CENTRE_LINE - 3} textAnchor="middle" fontFamily={DISPLAY} fontSize="13" fontWeight="700" fill={INK}>{l}</text>
+            <text key={i} x={W / 2} y={1 + 8 + (i + 1) * CENTRE_LINE - 3} textAnchor="middle" fontFamily={DISPLAY} fontSize="13" fontWeight="700" fill={INK}>{svgMath(l, 13)}</text>
           ))}
         </g>
       )}
@@ -224,13 +231,13 @@ export function FourBoxStack({ centre, boxes, width, alt, svgRef }: LayoutProps 
           <g key={i}>
             <rect x={1} y={y} width={bw} height={l.h} rx="10" fill="var(--subject-soft)" stroke={RULE} />
             {l.titles.map((t, j) => (
-              <text key={`t${j}`} x={1 + padX} y={y + 24 + j * TITLE_LINE} fontFamily={DISPLAY} fontSize="15" fontWeight="700" fill={ACCENT}>{t}</text>
+              <text key={`t${j}`} x={1 + padX} y={y + 24 + j * TITLE_LINE} fontFamily={DISPLAY} fontSize="15" fontWeight="700" fill={ACCENT}>{svgMath(t, 15)}</text>
             ))}
             {l.points.flat().map((p, j) => (
-              <text key={`p${j}`} x={1 + padX} y={y + l.titleBottom + 20 + (line++) * LINE_HEIGHT} fontFamily={FONT} fontSize="12" fill={INK_2}>{p}</text>
+              <text key={`p${j}`} x={1 + padX} y={y + l.titleBottom + 20 + (line++) * LINE_HEIGHT} fontFamily={FONT} fontSize="12" fill={INK_2}>{svgMath(p, 12)}</text>
             ))}
             {l.bodies.map((b, j) => (
-              <text key={`b${j}`} x={1 + padX} y={y + l.titleBottom + 20 + j * LINE_HEIGHT} fontFamily={FONT} fontSize="12" fill={INK_2}>{b}</text>
+              <text key={`b${j}`} x={1 + padX} y={y + l.titleBottom + 20 + j * LINE_HEIGHT} fontFamily={FONT} fontSize="12" fill={INK_2}>{svgMath(b, 12)}</text>
             ))}
           </g>
         )

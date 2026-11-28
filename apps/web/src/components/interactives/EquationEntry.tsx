@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { RichText } from '../RichText.tsx'
+import { mathRuns } from '../mathText.ts'
 
 /**
  * A worked example the student walks through one line at a time rather than reading
@@ -76,18 +77,14 @@ export function EquationEntry({ config, alt }: { config: Record<string, unknown>
 
 /**
  * The stage strings are written the way a student writes on paper, not as LaTeX:
- * `4x^10`, `x^-4`, `6+2√5`. Only the carets need turning into real superscripts.
+ * `4x^10`, `x^-4`, `6+2√5`. The carets are read by the same rule as every diagram and
+ * answer (mathText.ts), which also raises a whole bracketed index such as `x^(2/3)`.
  */
 function Maths({ text }: { text: string }) {
-  const parts = text.split(/(\^\(?-?[0-9a-z+\-]+\)?)/g).filter(Boolean)
   return (
     <span className="text-lg font-bold" style={{ fontFamily: 'var(--font-display)' }}>
-      {parts.map((part, i) =>
-        part.startsWith('^') ? (
-          <sup key={i} className="text-[0.65em]">{part.slice(1).replace(/^\(|\)$/g, '')}</sup>
-        ) : (
-          <span key={i}>{part}</span>
-        ),
+      {mathRuns(text).map((r, i) =>
+        r.sup ? <sup key={i} className="text-[0.65em]">{r.text}</sup> : <span key={i}>{r.text}</span>,
       )}
     </span>
   )

@@ -1,4 +1,5 @@
 import { DISPLAY, FONT, INK, INK_2, RULE } from './index.tsx'
+import { mathLength, normaliseMath, svgMath } from './svgMath.tsx'
 
 interface Eq { name: string; equation: string; units: string }
 
@@ -23,7 +24,7 @@ const PAD = 16
  */
 const DISPLAY_RATIO = 0.6
 const BODY_RATIO = 0.6
-const width = (text: string, size: number, ratio = DISPLAY_RATIO) => text.length * size * ratio
+const width = (text: string, size: number, ratio = DISPLAY_RATIO) => mathLength(text) * size * ratio
 
 /**
  * Greedy word wrap to a pixel width. A word longer than the line is left to overhang its
@@ -70,7 +71,9 @@ export function EquationCard({ props, alt }: { props: Record<string, unknown>; a
   // Every row is stacked: name, then equation, then units, each from the left margin.
   // Nothing is anchored to the right edge any more, so nothing can be the part that
   // scrolls away.
-  const rows = eqs.map((e) => {
+  const rows = eqs.map((raw) => {
+    // Read as keyboard maths first (svgMath.tsx), so a wrap never splits an index.
+    const e = { name: normaliseMath(raw.name), equation: normaliseMath(raw.equation), units: normaliseMath(raw.units ?? '') }
     const size = sizeFor(e.equation, room)
     const name = wrap(e.name, 12, DISPLAY_RATIO, room)
     const equation = wrap(e.equation, size, DISPLAY_RATIO, room)
@@ -99,13 +102,13 @@ export function EquationCard({ props, alt }: { props: Record<string, unknown>; a
           <g key={`${e.name}|${e.equation}`}>
             {i > 0 && <line x1="14" y1={top} x2={W - 14} y2={top} stroke={RULE} />}
             {e.name.map((text, j) => (
-              <text key={`n${j}`} x={PAD} y={nameY[j]} fontFamily={DISPLAY} fontSize="12" fontWeight="700" fill="var(--subject)">{text}</text>
+              <text key={`n${j}`} x={PAD} y={nameY[j]} fontFamily={DISPLAY} fontSize="12" fontWeight="700" fill="var(--subject)">{svgMath(text, 12)}</text>
             ))}
             {e.equation.map((text, j) => (
-              <text key={`e${j}`} x={PAD} y={eqY[j]} fontFamily={DISPLAY} fontSize={e.size} fontWeight="700" fill={INK}>{text}</text>
+              <text key={`e${j}`} x={PAD} y={eqY[j]} fontFamily={DISPLAY} fontSize={e.size} fontWeight="700" fill={INK}>{svgMath(text, e.size)}</text>
             ))}
             {e.units.map((text, j) => (
-              <text key={`u${j}`} x={PAD} y={unitY[j]} fontFamily={FONT} fontSize="12" fill={INK_2}>{text}</text>
+              <text key={`u${j}`} x={PAD} y={unitY[j]} fontFamily={FONT} fontSize="12" fill={INK_2}>{svgMath(text, 12)}</text>
             ))}
           </g>
         )

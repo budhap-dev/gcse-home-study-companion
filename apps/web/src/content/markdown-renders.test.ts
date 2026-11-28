@@ -49,6 +49,26 @@ describe('content markdown renders', () => {
     expect(bad).toEqual([])
   })
 
+  /**
+   * Keyboard maths outside a maths span — the accepted answers shown back as "the answer",
+   * `x^2+8x+15`, `2Na + Cl2 -> 2NaCl` — printed its caret and its ASCII arrow until
+   * RichText learned to read it (mathText.ts). Code is the one place either belongs.
+   */
+  it('prints no caret or ASCII arrow outside code', () => {
+    const shown = all.filter(({ src }) => /\^|->/.test(src))
+    expect(shown.length).toBeGreaterThan(50)
+    const bad = shown
+      .filter(({ src }) => {
+        const text = renderRichText(src)
+          .replace(/<code>[\s\S]*?<\/code>/g, '')
+          .replace(/<span class="katex">[\s\S]*?<\/span><\/span><\/span>(?:<\/span>)*/g, '')
+          .replace(/<[^>]+>/g, ' ')
+        return /\^|(?<!-)-&gt;/.test(text)
+      })
+      .map(({ where, src }) => `${where}: ${src.slice(0, 80)}`)
+    expect(bad).toEqual([])
+  })
+
   it('leaves no unclosed maths span anywhere', () => {
     const bad = all
       .filter(({ src }) => (src.match(/(?<!\\)\$/g) ?? []).length % 2 === 1)
