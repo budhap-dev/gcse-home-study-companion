@@ -157,8 +157,77 @@
         "id": "s1",
         "kind": "explain",
         "title": "A curve has a different gradient at every point",
-        "body": "You already know how to find the gradient of a **straight line**: pick two points and divide the rise by the run. The answer is the same wherever you pick, which is what makes it a straight line.\n\nA **curve** is not like that. Walk along $y = x^2$ from left to right and it falls steeply, then less steeply, flattens out at the bottom, then climbs, then climbs steeply. The gradient is changing the whole way. A car journey is the same: on a distance–time graph the gradient is the speed, and the speed changes from moment to moment, which is why a speedometer shows the speed *now* rather than one speed for the whole trip.\n\nSo \"the gradient of $y = x^2$\" is not a question with an answer. **\"The gradient of $y = x^2$ at $x = 3$\"** is.\n\nThat is the idea the whole of calculus (the maths of how things change) is built on, and it has a neat consequence: since every $x$ has its own gradient, the gradients form a **function** of $x$. Feed it an $x$, get back the gradient there.\n\n> That function is called the {{circle|gradient function}}, written $\\frac{dy}{dx}$ (read \"dee y by dee x\"), and finding it is called {{circle|differentiating}}.\n\nLook at the table below. For $y = x^2$ the gradient at $x$ turns out to be exactly $2x$ every time — at $x = 3$ it is $6$, at $x = -2$ it is $-4$, and at $x = 0$ it is $0$, which is the flat point at the bottom of the curve.\n\nThat is not a coincidence and it is not a pattern to be spotted. It follows from a rule, and the rest of this topic is that rule.",
+        "body": "**What a gradient is.** The **gradient** of a line is its steepness written as a number: **how far the line goes up for every 1 you move to the right.** A gradient of $3$ climbs $3$ for every $1$ across, and a gradient of $\\frac{1}{2}$ climbs half a unit. A negative gradient means the line goes *down* as you move right, and a gradient of $0$ is flat.\n\n**How to calculate it on a straight line.** Pick any two points on the line and divide the change in $y$ by the change in $x$:\n\n$$\\text{gradient} = \\frac{\\text{change in } y}{\\text{change in } x} = \\frac{y_2 - y_1}{x_2 - x_1}$$\n\nThis is often said as \"rise over run\". The first graph in this step shows the line through $(1, 3)$ and $(4, 9)$. The rise is $9 - 3 = 6$ and the run is $4 - 1 = 3$, so the gradient is $6 \\div 3 = 2$: up $2$ for every $1$ across. Dividing the other way, $3 \\div 6$, gives $\\frac{1}{2}$, which is wrong, so keep $y$ on top.\n\nA line going downhill works the same way, and the sign takes care of itself. From $(0, 5)$ to $(2, 1)$ the rise is $1 - 5 = -4$ and the run is $2 - 0 = 2$, so the gradient is $-4 \\div 2 = -2$: down $2$ for every $1$ across. You can take the two points in either order, as long as you use the same order on the top and on the bottom.\n\nOn a straight line the answer is the same whichever two points you pick, which is what makes it a straight line.\n\nA **curve** is not like that. Walk along $y = x^2$ from left to right and it falls steeply, then less steeply, flattens out at the bottom, then climbs, then climbs steeply. The gradient is changing the whole way. A car journey is the same: on a distance–time graph the gradient is the speed, and the speed changes from moment to moment, which is why a speedometer shows the speed *now* rather than one speed for the whole trip.\n\nSo \"the gradient of $y = x^2$\" is not a question with an answer. **\"The gradient of $y = x^2$ at $x = 3$\"** is. Rise over run needs two points, and two points on a curve give the gradient of the straight line joining them, not of the curve itself. The next step shows how to measure the gradient at a single point.\n\nThat is the idea the whole of calculus (the maths of how things change) is built on, and it has a neat consequence: since every $x$ has its own gradient, the gradients form a **function** of $x$. Feed it an $x$, get back the gradient there.\n\n> That function is called the {{circle|gradient function}}, written $\\frac{dy}{dx}$ (read \"dee y by dee x\"), and finding it is called {{circle|differentiating}}.\n\nLook at the table in this step. For $y = x^2$ the gradient at $x$ turns out to be exactly $2x$ every time — at $x = 3$ it is $6$, at $x = -2$ it is $-4$, and at $x = 0$ it is $0$, which is the flat point at the bottom of the curve.\n\nThat is not a coincidence and it is not a pattern to be spotted. It follows from a rule, and the rest of this topic is that rule.",
         "visuals": [
+          {
+            "type": "diagram",
+            "component": "line-graph",
+            "props": {
+              "xRange": [
+                -0.5,
+                6
+              ],
+              "yRange": [
+                -1,
+                11
+              ],
+              "grid": true,
+              "lines": [
+                {
+                  "m": 2,
+                  "c": 1
+                }
+              ],
+              "polygons": [
+                {
+                  "points": [
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      4,
+                      9
+                    ]
+                  ],
+                  "open": true,
+                  "dashed": true
+                }
+              ],
+              "points": [
+                {
+                  "x": 1,
+                  "y": 3,
+                  "label": "(1, 3)",
+                  "labelBelow": true
+                },
+                {
+                  "x": 4,
+                  "y": 9,
+                  "label": "(4, 9)"
+                }
+              ],
+              "labels": [
+                {
+                  "x": 2.5,
+                  "y": 2.1,
+                  "text": "run = 3",
+                  "anchor": "middle"
+                },
+                {
+                  "x": 4.2,
+                  "y": 6,
+                  "text": "rise = 6",
+                  "anchor": "start"
+                }
+              ]
+            },
+            "alt": "The straight line y equals 2x plus 1 through the points 1 comma 3 and 4 comma 9, with a dashed triangle showing a run of 3 across and a rise of 6 up, so the gradient is 6 divided by 3, which is 2"
+          },
           {
             "type": "diagram",
             "component": "line-graph",
@@ -956,7 +1025,7 @@
                 {
                   "name": "Twice",
                   "equation": "6x^2 - 6x + 4  ->  12x - 6",
-                  "units": "that second result is d2y/dx2"
+                  "units": "that second result is d²y/dx²"
                 },
                 {
                   "name": "A negative power",

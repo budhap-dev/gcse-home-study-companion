@@ -3,6 +3,7 @@ import { marked } from 'marked'
 import { useEffect, useMemo, useRef } from 'react'
 import { strikeParts } from '@study/shared'
 import { drawHands } from './hand.ts'
+import { mathHtml } from './mathText.ts'
 
 /**
  * Markdown with $inline$ and $$display$$ maths. Maths is rendered by KaTeX first and
@@ -22,6 +23,14 @@ export function renderRichText(source: string): string {
     .replace(/\\\$/g, '\u0000D\u0000')
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => keep(tex, true))
     .replace(/\$([^$\n]+?)\$/g, (_, tex) => keep(tex, false))
+    // Keyboard maths written outside a maths span — `x^2+8x+15`, `6.02 x 10^23`,
+    // `Mg + 2HCl -> MgCl2 + H2`, chiefly the marker's accepted answers shown back as "the
+    // answer" — is set as it would be printed (mathText.ts). Code is left exactly as written,
+    // and so is each parked maths token, which the reaction formatting would otherwise read
+    // as a formula.
+    .split(/(```[\s\S]*?```|`[^`\n]*`|\u0000[MD]\d*\u0000)/)
+    .map((part, i) => (i % 2 ? part : mathHtml(part)))
+    .join('')
     // Hand-drawn marks (section 15, Part C): {{circle|word}}, {{underline|a sentence}},
     // {{highlight|a formula}}. Read after the maths is parked, so TeX braces never match. A
     // circled word is bold and a highlight is a <mark>, so the emphasis is there without

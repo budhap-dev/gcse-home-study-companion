@@ -1,6 +1,8 @@
+import { Fragment } from 'react'
 import { cheatSheetOf, getSubject, type CheatTip } from '@study/shared'
 import { Link, useParams } from 'react-router'
 import { RichText } from '../../components/RichText.tsx'
+import { mathRuns } from '../../components/mathText.ts'
 import { Smiley } from '../../components/Smiley.tsx'
 import { useActivityTimer } from '../../progress/useActivityTimer.ts'
 import { useRecordActivity } from '../../progress/useRecordActivity.ts'
@@ -67,9 +69,9 @@ function CheatSheetBody({ topic }: { topic: TopicRecord }) {
           <ul className="flex flex-col divide-y divide-rule rounded-xl border border-rule bg-surface">
             {sheet.formulae.map((f) => (
               <li key={`${f.name}|${f.equation}`} className="break-inside-avoid flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
-                {f.name && <span className="text-xs font-bold uppercase tracking-[0.06em] accent-ink sm:w-44 sm:shrink-0">{f.name}</span>}
-                <span className="font-display text-lg font-bold leading-snug" style={{ overflowWrap: 'anywhere' }}>{f.equation}</span>
-                {f.units && <span className="text-sm text-ink-2 sm:ml-auto sm:shrink-0 sm:text-right">{f.units}</span>}
+                {f.name && <span className="text-xs font-bold uppercase tracking-[0.06em] accent-ink sm:w-44 sm:shrink-0"><Maths text={f.name} /></span>}
+                <span className="font-display text-lg font-bold leading-snug" style={{ overflowWrap: 'anywhere' }}><Maths text={f.equation} /></span>
+                {f.units && <span className="text-sm text-ink-2 sm:ml-auto sm:shrink-0 sm:text-right"><Maths text={f.units} /></span>}
               </li>
             ))}
           </ul>
@@ -160,4 +162,9 @@ export function CheatSheet() {
   if (topic === undefined) return <TopicLoading />
   if (topic === null) return <TopicMissing />
   return <CheatSheetBody key={topic.id} topic={topic} />
+}
+
+/** An equation card's text as it is printed: kxⁿ → knxⁿ⁻¹, not kx^n -> knx^(n-1) (mathText.ts). */
+function Maths({ text }: { text: string }) {
+  return <>{mathRuns(text).map((r, k) => (r.sup ? <sup key={k}>{r.text}</sup> : <Fragment key={k}>{r.text}</Fragment>))}</>
 }

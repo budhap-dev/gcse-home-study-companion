@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { REFIT, useAvailableWidth } from '../fitSvgText.ts'
 import { DISPLAY, FONT, INK, INK_2, RULE } from './index.tsx'
+import { normaliseMath, svgMath } from './svgMath.tsx'
 import { CHAR_WIDTH, LINE_HEIGHT, charBudget, columnWidths, fitColumns, forceColumns, forcedCharBudget, rowHeight, wrapCellForced } from './tableLayout.ts'
 
 /**
@@ -15,8 +16,10 @@ import { CHAR_WIDTH, LINE_HEIGHT, charBudget, columnWidths, fitColumns, forceCol
  * table scrolling sideways with its last column out of sight.
  */
 export function TraceTable({ props, alt }: { props: Record<string, unknown>; alt: string }) {
-  const columns = (props.columns as string[] | undefined) ?? []
-  const rows = (props.rows as string[][] | undefined) ?? []
+  // Read as keyboard maths before anything is measured (svgMath.tsx): the arrow and
+  // closed-up indices are what is drawn, and a wrap never splits an index.
+  const columns = ((props.columns as string[] | undefined) ?? []).map(normaliseMath)
+  const rows = ((props.rows as string[][] | undefined) ?? []).map((r) => r.map((c) => normaliseMath(c ?? '')))
   const highlight = typeof props.highlight === 'number' ? props.highlight : -1
 
   const svg = useRef<SVGSVGElement>(null)
@@ -54,7 +57,7 @@ export function TraceTable({ props, alt }: { props: Record<string, unknown>; alt
 
   // The title wraps to the table's width too: an unwrapped title wider than the table
   // made the fitter widen the drawing and put it back into a sideways scroll.
-  const title = props.title ? wrapCellForced(String(props.title), Math.max(1, Math.floor((W - 2) / TITLE_CHAR))) : []
+  const title = props.title ? wrapCellForced(normaliseMath(String(props.title)), Math.max(1, Math.floor((W - 2) / TITLE_CHAR))) : []
   const top = title.length ? title.length * LINE_HEIGHT + 7 : 0
   const bodyTop = top + 1 + headH
   // Each row starts where the one above it ends.
@@ -67,19 +70,24 @@ export function TraceTable({ props, alt }: { props: Record<string, unknown>; alt
   }, [W, H])
 
   // Lines are centred as a block inside their row; 12 is the baseline offset for 12px text.
-  const cell = (lines: string[], cx: number, rowTop: number, h: number, key: string, font: string, weight: number, fill: string) => (
-    <text key={key} x={cx} y={rowTop + (h - lines.length * LINE_HEIGHT) / 2 + 12} textAnchor="middle" fontFamily={font} fontSize="12" fontWeight={weight} fill={fill}>
-      {lines.map((l, k) => (
-        <tspan key={k} x={cx} dy={k === 0 ? 0 : LINE_HEIGHT}>{l}</tspan>
-      ))}
-    </text>
-  )
+  // Each line has its own y, not a dy from the one above: a line ending on a raised index
+  // (svgMath) would otherwise lift every line after it.
+  const cell = (lines: string[], cx: number, rowTop: number, h: number, key: string, font: string, weight: number, fill: string) => {
+    const y = rowTop + (h - lines.length * LINE_HEIGHT) / 2 + 12
+    return (
+      <text key={key} x={cx} y={y} textAnchor="middle" fontFamily={font} fontSize="12" fontWeight={weight} fill={fill}>
+        {lines.map((l, k) => (
+          <tspan key={k} x={cx} y={y + k * LINE_HEIGHT}>{svgMath(l, 12)}</tspan>
+        ))}
+      </text>
+    )
+  }
 
   return (
     <svg ref={svg} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W * 1.1 }} role="img" aria-label={alt}>
       {title.length ? (
         <text x={1} y={14} fontFamily={DISPLAY} fontSize="12" fontWeight="700" fill={INK}>
-          {title.map((l, k) => <tspan key={k} x={1} dy={k === 0 ? 0 : LINE_HEIGHT}>{l}</tspan>)}
+          {title.map((l, k) => <tspan key={k} x={1} y={14 + k * LINE_HEIGHT}>{svgMath(l, 12)}</tspan>)}
         </text>
       ) : null}
       <rect x={1} y={top + 1} width={W - 2} height={headH} fill="var(--subject-soft)" stroke={RULE} />
