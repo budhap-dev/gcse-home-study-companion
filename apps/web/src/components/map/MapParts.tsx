@@ -174,6 +174,16 @@ const tileClass = (named: boolean) => named
   ? 'flex min-h-11 items-center gap-2 rounded-xl border border-rule bg-surface px-2 py-1.5 text-left'
   : 'flex items-center rounded-lg md:min-h-11 md:gap-2 md:rounded-xl md:border md:border-rule md:bg-surface md:px-2 md:py-1.5 md:text-left'
 
+/** A topic's square on its own, at row size, with its status shape: the marker on each row of the specification tree. */
+export function SquareIcon({ level }: { level: MapLevel }) {
+  const status = level > 0 ? RUNG_STATUS[level - 1] : undefined
+  return (
+    <span aria-hidden className={`map-sq map-l${level} map-on-l${level} flex h-6 w-6 shrink-0 items-center justify-center rounded-md`}>
+      {status && <StatusIcon status={status} size={13} colour="currentColor" />}
+    </span>
+  )
+}
+
 /** The square itself and the name beside it, shared by the pressable and the read-only tile. */
 function SquareFace({ square: s, named, number }: { square: MapSquare; named: boolean; number?: string }) {
   const status = s.level > 0 ? RUNG_STATUS[s.level - 1] : undefined

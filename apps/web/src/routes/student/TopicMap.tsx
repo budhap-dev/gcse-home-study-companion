@@ -12,7 +12,7 @@ import { PART_LETTERS, partsDone, partsLabel, type PartsDone } from '../../progr
 import { useProgress } from '../../progress/useProgress.ts'
 import { ResetProgress } from '../../components/ResetProgress.tsx'
 import { MAP_LEVEL_LABEL, countLevels, isSecure, nextRung, square, unitGroups, type MapSquare } from '../../progress/map.ts'
-import { MasteryLadder, SQUARES_GRID, TopicSquare } from '../../components/map/MapParts.tsx'
+import { MasteryLadder, SQUARES_GRID, SquareIcon, squareName, TopicSquare } from '../../components/map/MapParts.tsx'
 import { useWide } from '../../components/useWide.ts'
 import { SheetsIcon } from '../../components/icons.tsx'
 import { GradePanel } from '../../components/GradePanel.tsx'
@@ -47,7 +47,10 @@ export function TopicMap() {
   const squares = written.map((t) => square(t, progress))
   // In the specification's order the list, which is the school's plan term by term, has no place.
   const spec = useTopicOrder() === 'spec'
-  const view = !spec && params.get('view') === 'list' ? 'list' : 'map'
+  // The specification's order opens on its tree (29 November 2026: the owner found the unit
+  // cards hid the board's hierarchy), with the map one press away; the school's order opens on the map.
+  const view = spec ? (params.get('view') === 'map' ? 'map' : 'tree') : params.get('view') === 'list' ? 'list' : 'map'
+  const views = spec ? ([['tree', 'Tree'], ['map', 'Map']] as const) : ([['map', 'Map'], ['list', 'List by year']] as const)
   /** Has the student done anything on any of these topics? Drives whether a reset is offered. */
   const studied = (ids: string[]) => ids.some((id) => progress.attempts.some((a) => a.topicId === id) || Boolean(progress.lessons[id]))
   const subjectTopicIds = written.map((t) => t.id)
@@ -66,23 +69,25 @@ export function TopicMap() {
           {specPoints(subject.id).length > 0 && <><Link to={`/subjects/${subject.id}/specification`} className="-my-1 inline-block py-1 font-bold underline">Specification checklist</Link>{' · '}</>}
           <button type="button" onClick={() => setTopicOrder('school')} className="-my-1 inline-block py-1 underline">Use my school’s plan instead</button>
         </p>
-      ) : (
+      ) : null}
       <div role="group" aria-label="View" className="flex w-fit gap-1 rounded-xl bg-panel p-1">
-        {(['map', 'list'] as const).map((v) => (
+        {views.map(([v, name], i) => (
           <button
             key={v}
             type="button"
             aria-pressed={view === v}
-            onClick={() => setParams(v === 'list' ? { view: 'list' } : {}, { replace: true })}
+            // The first view is the default and keeps the address bare.
+            onClick={() => setParams(i === 0 ? {} : { view: v }, { replace: true })}
             className={`min-h-9 rounded-lg px-4 text-sm font-bold transition-colors ${view === v ? 'bg-surface text-ink shadow-[0_1px_2px_rgb(30_35_48/0.12)]' : 'text-ink-2 hover:text-ink'}`}
           >
-            {v === 'map' ? 'Map' : 'List by year'}
+            {name}
           </button>
         ))}
       </div>
-      )}
 
-      {view === 'map' ? <MapView key={String(spec)} subject={subject} progress={progress} spec={spec} /> : <ListView subject={subject} progress={progress} studied={studied} />}
+      {view === 'tree' ? <SpecTree subject={subject} progress={progress} />
+        : view === 'map' ? <MapView key={String(spec)} subject={subject} progress={progress} spec={spec} />
+          : <ListView subject={subject} progress={progress} studied={studied} />}
 
       <ResetProgress
         label={`Reset all ${subject.name}`}
@@ -274,6 +279,89 @@ function MapView({ subject, progress, spec }: { subject: Subject; progress: Prog
 
       {pickedSquare && <TopicPanel key={pickedSquare.id} square={square(pickedSquare, progress)} progress={progress} open={sheet} onClose={() => setSheet(false)} spec={spec} />}
     </div>
+  )
+}
+
+/**
+ * The specification as a tree (29 November 2026), the default view in the board's order: unit,
+ * then the board's sub-section where it numbers one, then each topic as a row with its square,
+ * its title, its numbers and its five parts. The unit cards it replaces set topics side by side,
+ * which hid the order and wrapped long numbers into tiles; a tree reads top to bottom as the
+ * specification does. Each unit folds shut, and the paper tabs choose the units as on the map.
+ */
+function SpecTree({ subject, progress }: { subject: Subject; progress: ProgressState }) {
+  const papers = examPapers(subject.id)
+  const [paper, setPaper] = useState('all')
+  const shownPaper = papers.find((x) => x.id === paper)
+  const groups = unitGroups(subject.id, specOrdered(topicsForSubject(subject.id)), progress)
+    .filter((g) => !shownPaper || shownPaper.units.includes(g.id))
+
+  return (
+    <section className="flex w-full max-w-4xl flex-col gap-3" aria-labelledby="tree-heading">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="tree-heading" className="text-xl font-bold">By unit <span className="font-sans text-sm font-normal text-ink-2">· in the board’s order</span></h2>
+        <PaperTabs papers={papers} paper={paper} onPick={setPaper} />
+      </div>
+      <p aria-live="polite" className="text-sm text-ink-2">
+        {papers.length === 0
+          ? NO_PAPER_SPLIT[subject.id]
+          : shownPaper
+            ? shownPaper.note ?? `The units ${shownPaper.name}’s questions are set on.`
+            : `Each paper is set on its own units: pick one to see them.`}
+      </p>
+      {groups.map((g) => (
+        <details key={g.id} open className="accordion group rounded-2xl border border-rule bg-surface">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <span aria-hidden className="text-ink-3 transition-transform group-open:rotate-90">▶</span>
+            <h3 className="font-sans text-base font-bold leading-snug">{g.name}</h3>
+            <span className="ml-auto shrink-0 text-[13px] text-ink-2">{g.squares.filter(isSecure).length} of {g.squares.length} secure</span>
+          </summary>
+          <div className="accordion-panel">
+            <div className="flex flex-col gap-3 border-t border-rule px-3 pb-4 pt-3 sm:px-4">
+              {subsectionRuns(subject.id, g.squares, true).map((r, ri) => r.sub ? (
+                <div key={`${r.key}-${ri}`} className="flex flex-col gap-1">
+                  <h4 className="px-2 text-[13px] font-bold leading-snug text-ink-2">
+                    <span className="accent-ink">{r.sub.code}</span> {r.sub.name}
+                  </h4>
+                  <TreeRows subjectId={subject.id} squares={r.squares} progress={progress} nested />
+                </div>
+              ) : (
+                <TreeRows key={`${r.key}-${ri}`} subjectId={subject.id} squares={r.squares} progress={progress} />
+              ))}
+              {g.id !== 'other' && <UnitPractice subjectId={subject.id} unitId={g.id} count={g.squares.length} />}
+            </div>
+          </div>
+        </details>
+      ))}
+    </section>
+  )
+}
+
+/**
+ * A run of the tree's topic rows. Under a sub-section the run hangs from a rule on its left,
+ * the tree's branch, so it reads as that section's own.
+ */
+function TreeRows({ subjectId, squares, progress, nested = false }: { subjectId: string; squares: MapSquare[]; progress: ProgressState; nested?: boolean }) {
+  return (
+    <ul className={`flex flex-col ${nested ? 'ml-3 border-l-2 border-rule pl-2' : ''}`}>
+      {squares.map((s) => {
+        const number = specPlace(s.topic)?.label ?? ''
+        const done = partsDone(s.topic.id, progress)
+        return (
+          <li key={s.topic.id} className="border-b border-rule/60 last:border-b-0">
+            <Link to={`/subjects/${subjectId}/topics/${s.topic.id}`} aria-label={`${squareName(s, number)}, ${partsLabel(done)}`}
+              className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-panel">
+              <SquareIcon level={s.level} />
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-bold leading-snug">{s.topic.title}</span>
+                {number && <span data-spec-number className="text-[12px] leading-tight"><SpecNumber code={number} /></span>}
+              </span>
+              <Parts done={done} />
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 

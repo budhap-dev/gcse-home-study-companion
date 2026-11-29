@@ -112,7 +112,7 @@ describe('the subject map in specification order', () => {
       const html = render(subjectId)
       expect(html).not.toMatch(/, Year \d+, /)
       expect(html, 'the header').not.toMatch(/Years? \d/)
-      for (const t of topicsForSubject(subjectId)) expect(html, t.id).toMatch(new RegExp(`aria-label="[^"]*${escape(t.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}, Not started"`))
+      for (const t of topicsForSubject(subjectId)) expect(html, t.id).toMatch(new RegExp(`aria-label="[^"]*${escape(t.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}, Not started[,"]`))
     } finally {
       stored.delete('study-companion.order')
     }
@@ -153,6 +153,37 @@ describe('the subject map in specification order', () => {
       stored.delete('study-companion.order')
     }
     expect(render('chemistry')).not.toContain('<h4')
+  })
+
+  it('opens on the tree: units, the board’s sub-sections, then a row per topic linking to it', () => {
+    stored.set('study-companion.order', 'spec')
+    try {
+      const html = render('chemistry')
+      expect(html).toMatch(/aria-pressed="true"[^>]*>Tree<\/button>/)
+      expect(html).toContain('>Map</button>')
+      // Rows, not squares: no topic panel, and every topic a link with its parts in its name.
+      expect(html).not.toContain('aria-label="Topic"')
+      for (const t of topicsForSubject('chemistry')) expect(html, t.id).toContain(`href="/subjects/chemistry/topics/${t.id}"`)
+      expect(html).toContain('Not started, Nothing done yet"')
+      // Each unit folds, open to begin with.
+      expect(html.match(/<details open=""/g)?.length).toBeGreaterThan(3)
+      // A sub-section's rows hang from the branch rule under its heading.
+      expect(html).toMatch(/4\.4\.1<\/span> Reactivity of metals<\/h4><ul class="flex flex-col ml-3 border-l-2/)
+    } finally {
+      stored.delete('study-companion.order')
+    }
+  })
+
+  it('keeps the map one press away in the board’s order, with its panel', () => {
+    stored.set('study-companion.order', 'spec')
+    try {
+      const html = render('chemistry', '?view=map')
+      expect(html).toMatch(/aria-pressed="true"[^>]*>Map<\/button>/)
+      expect(html).toContain('aria-label="Topic"')
+      expect(html).toContain('aria-label="Exam paper"')
+    } finally {
+      stored.delete('study-companion.order')
+    }
   })
 
   it('keeps the school’s plan as the default', () => {
