@@ -2,11 +2,14 @@ import { BIOLOGY_POINTS } from './biology.ts'
 import { BUSINESS_POINTS } from './business.ts'
 import { CHEMISTRY_POINTS } from './chemistry.ts'
 import { COMPUTER_SCIENCE_POINTS } from './computer-science.ts'
+import { ENGLISH_LANGUAGE_POINTS, ENGLISH_LITERATURE_POINTS } from './english.ts'
+import { FRENCH_POINTS } from './french.ts'
 import { FURTHER_MATHS_POINTS } from './further-maths.ts'
 import { MATHS_POINTS } from './maths.ts'
+import { MUSIC_POINTS } from './music.ts'
 import { PHYSICS_POINTS } from './physics.ts'
 import { SUBSECTION_NAMES } from './subsections.ts'
-import type { SpecSection } from './types.ts'
+import type { SpecPoint, SpecSection } from './types.ts'
 
 export type { SpecPoint, SpecSection } from './types.ts'
 
@@ -23,6 +26,10 @@ export const SPEC_POINTS: Record<string, SpecSection[]> = {
   physics: PHYSICS_POINTS,
   chemistry: CHEMISTRY_POINTS,
   biology: BIOLOGY_POINTS,
+  'english-language': ENGLISH_LANGUAGE_POINTS,
+  'english-literature': ENGLISH_LITERATURE_POINTS,
+  french: FRENCH_POINTS,
+  music: MUSIC_POINTS,
 }
 
 /**
@@ -32,6 +39,14 @@ export const SPEC_POINTS: Record<string, SpecSection[]> = {
 export const NO_TOPIC: Record<string, Record<string, string>> = {
   maths: {
     A8: 'Coordinates in all four quadrants are used throughout the pack, in every graph topic, and have no topic of their own.',
+  },
+  'english-literature': {
+    '3.3': 'Skills, not content: reading critically, comparing and writing about texts are practised in every topic, and have no topic of their own.',
+  },
+  french: {
+    equality: 'No topic yet. Equality is on the board’s list of subjects, which it says is not exhaustive, and no topic is about it.',
+    music: 'No topic yet. Music comes up in passing (la fête de la musique in Festivals and traditions, concerts in Events in the francophone world), but no topic is about it.',
+    nouns: 'No step teaches these rules. Feminine and plural nouns are met in the vocabulary of many topics (une actrice, les réseaux sociaux), and adjective agreement is taught, but the noun patterns are never set out.',
   },
   'further-maths': {
     '1.1': 'The specification says this GCSE number work is expected, not taught: it is used throughout and has no topic of its own.',
@@ -45,6 +60,19 @@ export const NO_TOPIC: Record<string, Record<string, string>> = {
  */
 export function covers(topicPoints: readonly string[], code: string): boolean {
   return topicPoints.some((p) => p === code || code.startsWith(`${p}.`))
+}
+
+/**
+ * Whether a topic teaches a checklist point. A point that names its units, topics or cited
+ * objective is matched by those (a board that does not number its content); any other by the
+ * numbers the topic cites.
+ */
+export function teaches(point: SpecPoint, topic: { id: string; unitId: string; specPoints: readonly string[] }): boolean {
+  if (point.units || point.topics || point.cites) {
+    const cited = point.cites ? new RegExp(`\\b${point.cites}\\b`) : undefined
+    return Boolean(point.units?.includes(topic.unitId) || point.topics?.includes(topic.id) || (cited && topic.specPoints.some((p) => cited.test(p))))
+  }
+  return covers(topic.specPoints, point.code)
 }
 
 export function specPoints(subjectId: string): SpecSection[] {
