@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { Topic } from './topic.ts'
-import { covers, NO_TOPIC, SPEC_POINTS, subsection } from '../specPoints/index.ts'
+import { covers, NO_TOPIC, SPEC_POINTS, subsection, teaches } from '../specPoints/index.ts'
 import { parseSpecPoint, specPlace } from './spec-number.ts'
 
 const ROOT = join(import.meta.dirname, '../../../../supabase/seed/content')
@@ -35,11 +35,40 @@ describe.each(Object.keys(SPEC_POINTS))('specification points: %s', (subjectId) 
   })
 
   it('has a topic for every point, or says why not', () => {
-    const named = mine.flatMap((t) => t.specPoints)
-    const missing = codes.filter((c) => !covers(named, c) && !NO_TOPIC[subjectId]?.[c])
+    const points = SPEC_POINTS[subjectId]!.flatMap((s) => s.points)
+    const taught = (c: string) => mine.some((t) => teaches(points.find((p) => p.code === c)!, t))
+    const missing = codes.filter((c) => !taught(c) && !NO_TOPIC[subjectId]?.[c])
     expect(missing).toEqual([])
-    const stale = Object.keys(NO_TOPIC[subjectId] ?? {}).filter((c) => covers(named, c) || !codes.includes(c))
+    const stale = Object.keys(NO_TOPIC[subjectId] ?? {}).filter((c) => !codes.includes(c) || taught(c))
     expect(stale, 'reasons for points that now have a topic, or are not points').toEqual([])
+  })
+
+  // A board that does not number its content names the topics that teach each point, so the
+  // names are held to the content, and every topic must be somewhere on the board's list.
+  const named = SPEC_POINTS[subjectId]!.flatMap((s) => s.points).filter((p) => p.units || p.topics || p.cites)
+  it.runIf(named.length > 0)('names only units and topics that exist, and places every topic', () => {
+    const units = new Set(mine.map((t) => t.unitId))
+    const ids = new Set(mine.map((t) => t.id))
+    expect(named.flatMap((p) => (p.units ?? []).filter((u) => !units.has(u)).map((u) => `${p.code}: unit ${u}`))).toEqual([])
+    expect(named.flatMap((p) => (p.topics ?? []).filter((t) => !ids.has(t)).map((t) => `${p.code}: topic ${t}`))).toEqual([])
+    expect(named.filter((p) => p.cites && !mine.some((t) => teaches({ code: p.code, text: '', cites: p.cites }, t))).map((p) => p.code), 'an objective no topic cites').toEqual([])
+    const content = named.filter((p) => !p.cites)
+    expect(mine.filter((t) => !content.some((p) => teaches(p, t))).map((t) => t.id), 'topics on no content point').toEqual([])
+  })
+})
+
+describe('matching a point to its topics', () => {
+  const topic = { id: 't', unitId: 'u', specPoints: ['Paper 1: AO2, 8 marks', 'AO10 overall'] }
+  it('reads a cited objective as a whole word', () => {
+    expect(teaches({ code: 'AO2', text: '', cites: 'AO2' }, topic)).toBe(true)
+    expect(teaches({ code: 'AO1', text: '', cites: 'AO1' }, topic)).toBe(false)
+  })
+  it('takes a named unit or topic, and falls back to numbers otherwise', () => {
+    expect(teaches({ code: 'x', text: '', units: ['u'] }, topic)).toBe(true)
+    expect(teaches({ code: 'x', text: '', topics: ['t'] }, topic)).toBe(true)
+    expect(teaches({ code: 'x', text: '', topics: [] }, topic)).toBe(false)
+    expect(teaches({ code: '4.1', text: '' }, { ...topic, specPoints: ['4.1.2'] })).toBe(false)
+    expect(teaches({ code: '4.1.2', text: '' }, { ...topic, specPoints: ['4.1'] })).toBe(true)
   })
 })
 
