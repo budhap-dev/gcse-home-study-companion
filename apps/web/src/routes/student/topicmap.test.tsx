@@ -155,16 +155,19 @@ describe('the subject map in specification order', () => {
     expect(render('chemistry')).not.toContain('<h4')
   })
 
-  it('opens on the tree: units, the board’s sub-sections, then a row per topic linking to it', () => {
+  it('opens on the tree: units, the board’s sub-sections, then a row per topic beside the topic panel', () => {
     stored.set('study-companion.order', 'spec')
     try {
       const html = render('chemistry')
       expect(html).toMatch(/aria-pressed="true"[^>]*>Tree<\/button>/)
       expect(html).toContain('>Map</button>')
-      // Rows, not squares: no topic panel, and every topic a link with its parts in its name.
-      expect(html).not.toContain('aria-label="Topic"')
-      for (const t of topicsForSubject('chemistry')) expect(html, t.id).toContain(`href="/subjects/chemistry/topics/${t.id}"`)
-      expect(html).toContain('Not started, Nothing done yet"')
+      // Every topic a row that picks it, with its parts in its name; one picked, open in the panel beside.
+      for (const t of topicsForSubject('chemistry')) expect(html, t.id).toMatch(new RegExp(`aria-pressed="(true|false)" aria-label="[^"]*${escape(t.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}, Not started, Nothing done yet"`))
+      expect(html.match(/aria-pressed="true" aria-label="[^"]*Nothing done yet"/g)).toHaveLength(1)
+      expect(html).toContain('aria-label="Topic"')
+      expect(html).toContain('Open topic')
+      // One button folds every unit.
+      expect(html).toContain('aria-label="Collapse all units"')
       // Each unit folds, open to begin with.
       expect(html.match(/<details open=""/g)?.length).toBeGreaterThan(3)
       // A sub-section's rows hang from the branch rule under its heading.
