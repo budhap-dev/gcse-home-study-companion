@@ -193,12 +193,7 @@ function MapView({ subject, progress, spec }: { subject: Subject; progress: Prog
   }
   const groups = groupsFor(year)
   const shownPaper = papers.find((x) => x.id === paper)
-  const bestPick = (squares: MapSquare[]) => {
-    const underway = Object.values(progress.lessons)
-      .filter((l) => !l.completedAt && squares.some((s) => s.topic.id === l.topicId))
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]?.topicId
-    return underway ?? squares.find((s) => s.level === 1 || s.level === 2)?.topic.id ?? squares.find((s) => s.level === 0)?.topic.id ?? squares[0]?.topic.id
-  }
+  const bestPick = (squares: MapSquare[]) => firstPick(squares, progress)
   const [picked, setPicked] = useState<string | undefined>(() => bestPick(groups.flatMap((g) => g.squares)))
   // Another year: the pick moves with it when the picked topic is not in that year, or the
   // panel would be describing a square that is not on the map.
@@ -292,15 +287,47 @@ function MapView({ subject, progress, spec }: { subject: Subject; progress: Prog
 function SpecTree({ subject, progress }: { subject: Subject; progress: ProgressState }) {
   const papers = examPapers(subject.id)
   const [paper, setPaper] = useState('all')
+  const all = specOrdered(topicsForSubject(subject.id))
+  const groupsFor = (p: string) => {
+    const units = papers.find((x) => x.id === p)?.units
+    return unitGroups(subject.id, all, progress).filter((g) => !units || units.includes(g.id))
+  }
   const shownPaper = papers.find((x) => x.id === paper)
-  const groups = unitGroups(subject.id, specOrdered(topicsForSubject(subject.id)), progress)
-    .filter((g) => !shownPaper || shownPaper.units.includes(g.id))
+  const groups = groupsFor(paper)
+  // The panel beside the tree, as beside the map (29 November 2026: without it the right of a
+  // wide screen stood empty). A row picks its topic; on a phone the panel is a sheet.
+  const [picked, setPicked] = useState<string | undefined>(() => firstPick(groups.flatMap((g) => g.squares), progress))
+  const [sheet, setSheet] = useState(false)
+  const showPaper = (p: string) => {
+    setPaper(p)
+    const shown = groupsFor(p).flatMap((g) => g.squares)
+    if (!shown.some((s) => s.topic.id === picked)) setPicked(firstPick(shown, progress))
+  }
+  const pickedTopic = all.find((t) => t.id === picked)
+  const pick = (id: string) => { setPicked(id); setSheet(true) }
+  // The units folded shut. One button folds or opens them all (29 November 2026, the owner's ask).
+  const [shut, setShut] = useState<ReadonlySet<string>>(new Set())
+  const anyOpen = groups.some((g) => !shut.has(g.id))
+  const toggle = (id: string, open: boolean) => setShut((was) => {
+    if (open !== was.has(id)) return was
+    const next = new Set(was)
+    if (open) next.delete(id)
+    else next.add(id)
+    return next
+  })
 
   return (
-    <section className="flex w-full max-w-4xl flex-col gap-3" aria-labelledby="tree-heading">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22.5rem)] lg:items-start">
+    <section className="flex min-w-0 flex-col gap-3" aria-labelledby="tree-heading">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h2 id="tree-heading" className="text-xl font-bold">By unit <span className="font-sans text-sm font-normal text-ink-2">· in the board’s order</span></h2>
-        <PaperTabs papers={papers} paper={paper} onPick={setPaper} />
+        <div className="flex flex-wrap items-center gap-2">
+          <PaperTabs papers={papers} paper={paper} onPick={showPaper} />
+          <button type="button" onClick={() => setShut(anyOpen ? new Set(groups.map((g) => g.id)) : new Set())}
+            aria-label={anyOpen ? 'Collapse all units' : 'Expand all units'} className="btn btn-secondary btn-sm">
+            <span aria-hidden>{anyOpen ? '▴' : '▾'}</span> {anyOpen ? 'Collapse all' : 'Expand all'}
+          </button>
+        </div>
       </div>
       <p aria-live="polite" className="text-sm text-ink-2">
         {papers.length === 0
@@ -310,7 +337,7 @@ function SpecTree({ subject, progress }: { subject: Subject; progress: ProgressS
             : `Each paper is set on its own units: pick one to see them.`}
       </p>
       {groups.map((g) => (
-        <details key={g.id} open className="accordion group rounded-2xl border border-rule bg-surface">
+        <details key={g.id} open={!shut.has(g.id)} onToggle={(e) => toggle(g.id, e.currentTarget.open)} className="accordion group rounded-2xl border border-rule bg-surface">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
             <span aria-hidden className="text-ink-3 transition-transform group-open:rotate-90">▶</span>
             <h3 className="font-sans text-base font-bold leading-snug">{g.name}</h3>
@@ -323,10 +350,10 @@ function SpecTree({ subject, progress }: { subject: Subject; progress: ProgressS
                   <h4 className="px-2 text-[13px] font-bold leading-snug text-ink-2">
                     <span className="accent-ink">{r.sub.code}</span> {r.sub.name}
                   </h4>
-                  <TreeRows subjectId={subject.id} squares={r.squares} progress={progress} nested />
+                  <TreeRows squares={r.squares} progress={progress} picked={picked} onPick={pick} nested />
                 </div>
               ) : (
-                <TreeRows key={`${r.key}-${ri}`} subjectId={subject.id} squares={r.squares} progress={progress} />
+                <TreeRows key={`${r.key}-${ri}`} squares={r.squares} progress={progress} picked={picked} onPick={pick} />
               ))}
               {g.id !== 'other' && <UnitPractice subjectId={subject.id} unitId={g.id} count={g.squares.length} />}
             </div>
@@ -334,6 +361,8 @@ function SpecTree({ subject, progress }: { subject: Subject; progress: ProgressS
         </details>
       ))}
     </section>
+    {pickedTopic && <TopicPanel key={pickedTopic.id} square={square(pickedTopic, progress)} progress={progress} open={sheet} onClose={() => setSheet(false)} spec />}
+    </div>
   )
 }
 
@@ -341,7 +370,7 @@ function SpecTree({ subject, progress }: { subject: Subject; progress: ProgressS
  * A run of the tree's topic rows. Under a sub-section the run hangs from a rule on its left,
  * the tree's branch, so it reads as that section's own.
  */
-function TreeRows({ subjectId, squares, progress, nested = false }: { subjectId: string; squares: MapSquare[]; progress: ProgressState; nested?: boolean }) {
+function TreeRows({ squares, progress, picked, onPick, nested = false }: { squares: MapSquare[]; progress: ProgressState; picked?: string; onPick: (id: string) => void; nested?: boolean }) {
   return (
     <ul className={`flex flex-col ${nested ? 'ml-3 border-l-2 border-rule pl-2' : ''}`}>
       {squares.map((s) => {
@@ -349,20 +378,31 @@ function TreeRows({ subjectId, squares, progress, nested = false }: { subjectId:
         const done = partsDone(s.topic.id, progress)
         return (
           <li key={s.topic.id} className="border-b border-rule/60 last:border-b-0">
-            <Link to={`/subjects/${subjectId}/topics/${s.topic.id}`} aria-label={`${squareName(s, number)}, ${partsLabel(done)}`}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-panel">
+            <button type="button" onClick={() => onPick(s.topic.id)} aria-pressed={s.topic.id === picked} aria-label={`${squareName(s, number)}, ${partsLabel(done)}`}
+              className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm hover:bg-panel ${s.topic.id === picked ? 'bg-panel shadow-[inset_3px_0_0_var(--subject)]' : ''}`}>
               <SquareIcon level={s.level} />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="font-bold leading-snug">{s.topic.title}</span>
                 {number && <span data-spec-number className="text-[12px] leading-tight"><SpecNumber code={number} /></span>}
               </span>
               <Parts done={done} />
-            </Link>
+            </button>
           </li>
         )
       })}
     </ul>
   )
+}
+
+/**
+ * The topic to open first among those shown: a lesson under way, then a topic begun and not
+ * yet secure, then the first not started.
+ */
+function firstPick(squares: MapSquare[], progress: ProgressState): string | undefined {
+  const underway = Object.values(progress.lessons)
+    .filter((l) => !l.completedAt && squares.some((s) => s.topic.id === l.topicId))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]?.topicId
+  return underway ?? squares.find((s) => s.level === 1 || s.level === 2)?.topic.id ?? squares.find((s) => s.level === 0)?.topic.id ?? squares[0]?.topic.id
 }
 
 /**
