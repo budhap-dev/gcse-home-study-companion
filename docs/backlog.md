@@ -1341,6 +1341,24 @@ marked too. The cheat sheet, built from the same lesson points, shows the marks 
   does not. Checked in the 1BS0 text: formulae are not given in either paper (Appendix 3),
   the eight stakeholders (1.5.1), age as a segment of its own (1.2.3), staff turnover not on
   the formula list.
+  **Music done 8 December 2026 (10.167.0):** three reviewers read all 19 lessons (177 steps)
+  under a rule of no new set-work facts, timings or bar numbers. 524 edits: 206 marks (238
+  drawn, checked in a browser in Notebook), 243 terms explained where first used (tonic,
+  cadence, ostinato, continuo, figured bass, sonata form, augmented sixth, quartal...), 60
+  real-life examples (Twinkle's fifth, the Jaws semitone, Pachelbel's ground, a club's four
+  on the floor), 7 jumps, 5 house-style fixes, 3 corrections: a melisma is many notes on
+  one syllable, not "a long note" (two topics); a Baroque sonata for one instrument
+  normally has a continuo. By hand: a reviewer's Over the Rainbow example called its octave
+  a minor seventh (dropped); the Star Wars triplet does not "drive up" into the seventh
+  (Pearson's guide gives the notes; two places); The Tempest is now credited to Weldon, so
+  it leaves Purcell's works; de Moraes wrote the play Black Orpheus was based on;
+  Spalding's Grammy count; wah-wah, named in Killer Queen's summary, is now explained. Left
+  for the owner: the Defying Gravity guide dates Godspell 1972 (it opened in 1971); the
+  Purcell lesson gives bar 23 as A minor in one step and A major in another; the Pathétique
+  is dated 1798 in one topic and 1796–1799 in another; no Pearson guide for Purcell or
+  Beethoven could be fetched. A render scan found the essay model's italics printing
+  asterisks, and the same fault in 15 strings elsewhere; markdown-renders now fails on any
+  unclosed italics.
 - [x] **4. Part B, the animation framework** (play on view, replay, motion off, tests) and the
   Physics figures.
   **Done 19 November 2026 (10.155.0):** `diagrams/motion.ts` tags a part of a drawing with one
@@ -1545,6 +1563,10 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   ~~£720~~ £500 for €600; a product life cycle plots ~~profit~~ sales against time;
   communication that is insufficient ^or excessive; technology's cost, productivity, quality
   ^and flexibility.
+  **Music done 8 December 2026 (10.167.0)**, in its Part A: thirteen strikes, each restating
+  what the lesson already says, among them a theme of 16 bars with 6 variations is
+  ~~96 bars~~ 112 bars, ten violins in unison are ~~ten lines~~ one line, and Samba em
+  Prelúdio ~~modulates~~ never leaves B minor.
 
 ## 3. Product features (not planned)
 
