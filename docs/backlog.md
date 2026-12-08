@@ -1359,6 +1359,17 @@ marked too. The cheat sheet, built from the same lesson points, shows the marks 
   Beethoven could be fetched. A render scan found the essay model's italics printing
   asterisks, and the same fault in 15 strings elsewhere; markdown-renders now fails on any
   unclosed italics.
+  **English Language done 8 December 2026 (10.168.0):** two reviewers read all 13 lessons
+  (117 steps) under a rule of no new or altered quotations; a script confirmed all 93
+  quotations and verse lines match. 208 edits: 91 marks (125 drawn, checked in a browser),
+  94 terms explained where first used (register, discourse markers, demarcation, comma
+  splice, clause, inference, synthesis, free indirect style, the AO numbers, old words in
+  the practice texts), 14 real-life examples, 3 jumps, 5 house-style fixes, and a heading
+  that called a phrase at a sentence's end a parenthesis in the middle. By hand: the
+  technical-accuracy paragraph has eight errors, not seven; its compound example held a
+  subordinate clause; the narrative example switched between I and he, and now says who
+  wants what; the six-minute talk was titled five-minute; five-line plans were headed "four
+  lines"; a year-above student with the biggest car is now the one whose parents had it.
 - [x] **4. Part B, the animation framework** (play on view, replay, motion off, tests) and the
   Physics figures.
   **Done 19 November 2026 (10.155.0):** `diagrams/motion.ts` tags a part of a drawing with one
@@ -1567,6 +1578,8 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   what the lesson already says, among them a theme of 16 bars with 6 variations is
   ~~96 bars~~ 112 bars, ten violins in unison are ~~ten lines~~ one line, and Samba em
   Prelúdio ~~modulates~~ never leaves B minor.
+  **English Language done 8 December 2026 (10.168.0)**, in its Part A: two strikes, a comma
+  ~~outside~~ inside the closing speech mark and a market sign's ~~apple's~~ apples.
 
 ## 3. Product features (not planned)
 
