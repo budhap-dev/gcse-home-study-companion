@@ -1623,7 +1623,14 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   perimeter is the arc ^plus both radii; the tank is filling at 3 ^litres per minute. A caret's
   words now stay on one line in Notebook, since two of them broke across a phone's line.
   Checked in a browser on a phone width: drawn in Notebook, read as the plain correction in
-  Paper. Physics, Chemistry, Biology and Further Maths are still to do.
+  Paper.
+  **Physics done 8 December 2026 (10.170.2):** 16 strikes and 1 caret, each on a mistake the
+  lesson already names: a resistor is a plain ~~zigzag~~ rectangle; $h$ is the ~~height above
+  sea level~~ height gained; a magnification of ~~15~~ 1.5; ~~$(4 \times 10)^2 = 1600$~~
+  $4^2 \times 10 = 160$; momentum uses ~~speed~~ velocity; beta comes from ~~the electron
+  shells~~ the nucleus; 20 kHz is ~~20 Hz~~ 20 000 Hz; during a change of state the energy goes
+  into the ~~kinetic~~ potential part; the $F$ in $F = ma$ is the ^resultant force. Checked in
+  a browser as for Maths. Chemistry, Biology and Further Maths are still to do.
 
 ## 3. Product features (not planned)
 
