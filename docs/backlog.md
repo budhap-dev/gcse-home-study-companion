@@ -1637,7 +1637,13 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   magnesium chloride; sodium chloride solution gives ~~sodium~~ hydrogen at the cathode;
   Mg(OH)₂ is ~~24 + 16 + 1 = 41~~ 24 + 2(16 + 1) = 58; three pH units are a factor of ~~three~~
   1000; "the mass decreased ^because a gas escaped". Checked in a browser as for Maths.
-  Biology and Further Maths are still to do.
+  **Biology done 8 December 2026 (10.170.4):** 17 strikes, each on a mistake the lesson
+  already names: an organism grows by ~~making its cells larger~~ making more cells; a
+  levelling-off graph means the ~~substrate~~ active sites have run out; a vaccine gives ~~a
+  permanent supply of antibodies~~ memory; nine divisions give ~~9 × 2 = 18~~ 2⁹ = 512
+  bacteria; school dishes are kept at ~~body temperature, 37 °C~~ 25 °C; a potometer measures
+  ~~transpiration~~ uptake; smoking ~~causes~~ increases the risk of cardiovascular disease.
+  Checked in a browser as for Maths. Further Maths is still to do.
 
 ## 3. Product features (not planned)
 
