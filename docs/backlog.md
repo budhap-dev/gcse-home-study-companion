@@ -1630,7 +1630,14 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   $4^2 \times 10 = 160$; momentum uses ~~speed~~ velocity; beta comes from ~~the electron
   shells~~ the nucleus; 20 kHz is ~~20 Hz~~ 20 000 Hz; during a change of state the energy goes
   into the ~~kinetic~~ potential part; the $F$ in $F = ma$ is the ^resultant force. Checked in
-  a browser as for Maths. Chemistry, Biology and Further Maths are still to do.
+  a browser as for Maths.
+  **Chemistry done 8 December 2026 (10.170.3):** 16 strikes and 1 caret, each on a mistake the
+  lesson already names: poly(ethene) is named from ~~ethane~~ ethene; C₂H₅OH has ~~five~~ six
+  hydrogens; bromine water is ~~turns clear~~ decolourised; MgCl₂ is ~~magnesium dichloride~~
+  magnesium chloride; sodium chloride solution gives ~~sodium~~ hydrogen at the cathode;
+  Mg(OH)₂ is ~~24 + 16 + 1 = 41~~ 24 + 2(16 + 1) = 58; three pH units are a factor of ~~three~~
+  1000; "the mass decreased ^because a gas escaped". Checked in a browser as for Maths.
+  Biology and Further Maths are still to do.
 
 ## 3. Product features (not planned)
 
