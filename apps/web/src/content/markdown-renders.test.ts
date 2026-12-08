@@ -69,6 +69,28 @@ describe('content markdown renders', () => {
     expect(bad).toEqual([])
   })
 
+  /**
+   * Italics fail the same way: `*J'ai joué, …*` and `je jou*e*` leave single asterisks on
+   * the page, and so does an italic quote holding bold with a closing `)**.*` (a Music
+   * essay model, December 2026). Only a render shows it. Use `<em>` round elisions and
+   * inside words.
+   */
+  it('leaves no unclosed italics anywhere', () => {
+    // An accepted answer is what a student may type, `n*n+2n` among them, not text to show.
+    const shown = all.filter(({ where, src }) => !where.includes('.accepted[') && /(?<!\*)\*(?!\*)/.test(src))
+    expect(shown.length).toBeGreaterThan(1000)
+    const bad = shown
+      .filter(({ src }) => {
+        const text = renderRichText(src)
+          .replace(/<pre[\s\S]*?<\/pre>/g, '')
+          .replace(/<code>[\s\S]*?<\/code>/g, '')
+          .replace(/<span class="katex">[\s\S]*?<\/span><\/span><\/span>(?:<\/span>)*/g, '')
+          .replace(/<[^>]+>/g, ' ')
+        return text.includes('*')
+      })
+      .map(({ where, src }) => `${where}: ${src.slice(0, 80)}`)
+    expect(bad).toEqual([])
+  })
   it('leaves no unclosed maths span anywhere', () => {
     const bad = all
       .filter(({ src }) => (src.match(/(?<!\\)\$/g) ?? []).length % 2 === 1)
