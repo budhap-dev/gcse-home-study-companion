@@ -1303,7 +1303,7 @@ marked too. The cheat sheet, built from the same lesson points, shows the marks 
   hardest on Paper 1 (the non-calculator paper) that needs a calculator; three geometry
   prompts naming points they never introduced. Every "specification's example" in the lessons
   is in the 8365 text word for word.
-- [ ] **3. Part A, the other seven subjects.** One PR each.
+- [x] **3. Part A, the other seven subjects.** One PR each. **Complete 8 December 2026.**
   **Computer Science done 17 November 2026:** six reviewers read all 29 lessons (221 steps),
   AQA 8525, and worked every trace, conversion, file size and answer key: none is wrong. 327
   edits: 191 marks (each drawn, checked in a browser), 78 terms explained where first used
@@ -1384,6 +1384,21 @@ marked too. The cheat sheet, built from the same lesson points, shows the marks 
   not a cousin; the 1945 audience had already voted when the play opened; Romeo's extract
   has no angel; the Duke's words suggest a murder; an Exposure answer claimed history the
   poem does not state.
+  **French done 8 December 2026 (10.170.0):** eight reviewers read all 53 lessons (413
+  steps). 662 edits: 336 marks (452 drawn, checked in a browser), 207 terms explained where
+  first used (infinitive, stem, auxiliary, past participle, agreement, reflexive, partitive,
+  conditional, and English meanings for word lists that had none), 52 real-life examples,
+  44 jumps, 6 house-style fixes, 17 corrections: sympa listed as ending in -e; grâce à
+  needing à again; une robe orange could not show the invariable rule; "J'habite dans à la
+  campagne"; le coca est moins sain que l'eau taught agreement with the wrong noun; the
+  de-after-negatives rule wrongly covered rien; essayer's stem ends in y; counts that did not
+  match their lists. By hand: a leaflet put invented hours and prices on the real Château de
+  Blois; quelqu'un qui est courageuse is now une personne; an alt text said four negatives
+  and listed five; an off-topic episode count; the no-uniform fact notes the trials since
+  2024. Left for the owner: about twenty "Higher tier only" claims about the 1FR1 grammar
+  list (y, depuis, the superlative, conditionals, les as an object pronoun) that the
+  reviewers could not trace, since the specification PDF's fonts cannot be read; and eleven
+  "the kind of sum a reading text sets" arithmetic asides, correct but possibly filler.
 - [x] **4. Part B, the animation framework** (play on view, replay, motion off, tests) and the
   Physics figures.
   **Done 19 November 2026 (10.155.0):** `diagrams/motion.ts` tags a part of a drawing with one
@@ -1596,6 +1611,9 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   ~~outside~~ inside the closing speech mark and a market sign's ~~apple's~~ apples.
   **English Literature done 8 December 2026 (10.169.0)**, in its Part A: two strikes, context
   woven ~~before the argument~~ inside the argument, and a question that ~~repeats~~ tests.
+  **French done 8 December 2026 (10.170.0)**, in its Part A: 74 strikes and 3 carets, each on a
+  mistake the lesson names: *je suis jouer*, *j'ai allé*, *des bons amis*,
+  *à Portugal*, *si j'aurai*, *il faut de porter*.
 
 ## 3. Product features (not planned)
 
