@@ -1586,7 +1586,7 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   Tried on two lessons: the square in $2x^2$ is on the {{strike|$2x$|$x$}} (Maths,
   substituting into formulae) and resistance {{caret|in ohms}} in the Ohm's law practical
   (Physics).
-- [ ] **3. Placing the new marks.** Folded into Part A of the subjects still to review
+- [x] **3. Placing the new marks.** Folded into Part A of the subjects still to review
   (Business, English, French, Music); for the six already reviewed, one pass over their worked
   examples and examiner errors, one PR per subject.
   **Computer Science done 17 November 2026 (10.149.1):** eight strikes and two carets, each on a
@@ -1643,7 +1643,13 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   permanent supply of antibodies~~ memory; nine divisions give ~~9 × 2 = 18~~ 2⁹ = 512
   bacteria; school dishes are kept at ~~body temperature, 37 °C~~ 25 °C; a potometer measures
   ~~transpiration~~ uptake; smoking ~~causes~~ increases the risk of cardiovascular disease.
-  Checked in a browser as for Maths. Further Maths is still to do.
+  Checked in a browser as for Maths.
+  **Further Maths done 8 December 2026 (10.170.5):** 10 strikes, each on a mistake the lesson
+  already names: $x^2 + y^2 = 49$ has radius ~~49~~ 7; $(2x)^3$ is ~~$2x^3$~~ $8x^3$; the
+  common factor is ~~$9(-x - 2)$~~ $-9(x + 2)$; *A followed by B* means ~~AB~~ BA; $x^2 < 9$ is
+  ~~$x < 3$~~ $-3 < x < 3$; four-digit numbers with repeats are ~~10 000~~ 9000; "~~the
+  derivative is negative~~ the ball is falling". Checked in a browser as for Maths. **Box 3 is
+  complete:** every subject's lessons now carry their strikes and carets.
 
 ## 3. Product features (not planned)
 
