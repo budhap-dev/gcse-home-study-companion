@@ -1370,6 +1370,20 @@ marked too. The cheat sheet, built from the same lesson points, shows the marks 
   subordinate clause; the narrative example switched between I and he, and now says who
   wants what; the six-minute talk was titled five-minute; five-line plans were headed "four
   lines"; a year-above student with the biggest car is now the one whose parents had it.
+  **English Literature done 8 December 2026 (10.169.0):** four reviewers read all 22 lessons
+  (198 steps), one per set text and one for the poetry; all 862 quotations and verse lines
+  match main. 412 edits: 171 marks (224 drawn, checked in a browser), 177 terms and old words
+  explained where first used (thane, chuck, gall, Cain's heresy, Queer Street, caesura,
+  enjambment, dramatic monologue, the AO numbers), 25 real-life examples, 8 jumps, 27
+  house-style fixes, and four corrections: Romeo's dramatic irony was backwards; only Smith,
+  not Eva, is a common name; Macbeth's "four themes" listed five; a sentence read "He is
+  “I speak as ...”". By hand: the Inspector does not question the five in the order they met
+  Eva Smith (Eric met her before Mrs Birling did and is held back to last), in 14 strings
+  including an ordering question's prompt; ten more quotations spliced into sentences that
+  did not parse, found by a scan of model answers and visuals; Enfield is a distant kinsman,
+  not a cousin; the 1945 audience had already voted when the play opened; Romeo's extract
+  has no angel; the Duke's words suggest a murder; an Exposure answer claimed history the
+  poem does not state.
 - [x] **4. Part B, the animation framework** (play on view, replay, motion off, tests) and the
   Physics figures.
   **Done 19 November 2026 (10.155.0):** `diagrams/motion.ts` tags a part of a drawing with one
@@ -1580,6 +1594,8 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   Prelúdio ~~modulates~~ never leaves B minor.
   **English Language done 8 December 2026 (10.168.0)**, in its Part A: two strikes, a comma
   ~~outside~~ inside the closing speech mark and a market sign's ~~apple's~~ apples.
+  **English Literature done 8 December 2026 (10.169.0)**, in its Part A: two strikes, context
+  woven ~~before the argument~~ inside the argument, and a question that ~~repeats~~ tests.
 
 ## 3. Product features (not planned)
 
