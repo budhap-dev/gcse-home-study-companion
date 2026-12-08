@@ -1614,6 +1614,16 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   **French done 8 December 2026 (10.170.0)**, in its Part A: 74 strikes and 3 carets, each on a
   mistake the lesson names: *je suis jouer*, *j'ai allé*, *des bons amis*,
   *à Portugal*, *si j'aurai*, *il faut de porter*.
+  **Maths done 8 December 2026 (10.170.1):** 23 strikes and 2 carets, each on a mistake the
+  lesson already names and its correction, in steps with room under the two-mark limit: average
+  speed ~~45~~ 40 km/h; divide by the ~~number of rows~~ total frequency; $\sqrt{0.04}$ =
+  ~~0.02~~ 0.2; $y \propto x^2$ doubles $x$ and multiplies $y$ by ~~two~~ four; doubling
+  $2x + 3y = 12$ gives ~~$4x + 6y = 12$~~ $4x + 6y = 24$; 1 m³ is ~~100~~ 1 000 000 cm³; a
+  bearing written ~~70°~~ 070°; a 2 : 3 split gives ~~two thirds~~ two fifths; a sector's
+  perimeter is the arc ^plus both radii; the tank is filling at 3 ^litres per minute. A caret's
+  words now stay on one line in Notebook, since two of them broke across a phone's line.
+  Checked in a browser on a phone width: drawn in Notebook, read as the plain correction in
+  Paper. Physics, Chemistry, Biology and Further Maths are still to do.
 
 ## 3. Product features (not planned)
 
