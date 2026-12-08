@@ -1323,6 +1323,24 @@ marked too. The cheat sheet, built from the same lesson points, shows the marks 
   `n ← USERINPUT` compared with a number, now `STRING_TO_INT`; "lossy" sound in a lesson
   that never explains it; cache "near" the CPU (it is on the chip). Every board claim the
   reviewers listed is in the 8525 text.
+  **Business done 8 December 2026 (10.166.0):** two reviewers read all 10 lessons (111 steps)
+  and recomputed every worked figure (profit, break-even, margins, ARR, flotation, stock,
+  turnover, structure layers): none is wrong. 192 edits: 125 marks (131 drawn, checked in a
+  browser in Notebook), 40 terms explained where first used (sole trader, market share,
+  equity, footfall, fixed costs, overheads, logistics, staff turnover...), 20 real-life examples
+  in the steps, 4 jumps given their reason, 3 house-style fixes. National Living Wage named
+  at £12.71 from April 2026 (GOV.UK); it changes each April. From the reviewers' notes, by
+  hand: Priya the home baker "starts trading that week" with "no forms beyond the tax office"
+  (a food business registers with the council at least 28 days before it opens); flotation
+  "makes the accounts public" in a step, two figures, a table and a model answer (every
+  limited company already files accounts; a listed one publishes far fuller ones, twice a
+  year); a bakery's rent and wages at £1,200 a month (now rent and a part-time helper);
+  overdraft interest "charged daily" (worked out daily); Fernhill's question 9 leaned on thin
+  margins the case never stated; a software firm at 30% "struggling" (only average);
+  "the specification suggests" the factory-or-machinery ARR comparison, which the 1BS0 text
+  does not. Checked in the 1BS0 text: formulae are not given in either paper (Appendix 3),
+  the eight stakeholders (1.5.1), age as a segment of its own (1.2.3), staff turnover not on
+  the formula list.
 - [x] **4. Part B, the animation framework** (play on view, replay, motion off, tests) and the
   Physics figures.
   **Done 19 November 2026 (10.155.0):** `diagrams/motion.ts` tags a part of a drawing with one
@@ -1521,6 +1539,12 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   main memory is the line of ~~speed, size or price~~ direct accessibility; fetched ^from main
   memory; colour depth ^in bits. Checked in a browser: drawn in Notebook on whole ruled lines,
   and read as the plain correction in Paper.
+  **Business done 8 December 2026 (10.166.0)**, in its Part A: six strikes and two carets:
+  ~~£55 profit~~ £55 of added value; net margin over ~~gross profit~~ sales revenue; revenue
+  counted ~~after~~ before costs; a gap on a market map is ~~proof of demand~~ a hypothesis;
+  ~~£720~~ £500 for €600; a product life cycle plots ~~profit~~ sales against time;
+  communication that is insufficient ^or excessive; technology's cost, productivity, quality
+  ^and flexibility.
 
 ## 3. Product features (not planned)
 
