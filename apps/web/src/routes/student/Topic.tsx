@@ -1,4 +1,4 @@
-import { getSubject, STATUS_LABEL, topicNumber, WORKSHEET_LEVELS } from '@study/shared'
+import { getSubject, PROGRAMMING_SUBJECT, STATUS_LABEL, topicNumber, WORKSHEET_LEVELS } from '@study/shared'
 import { lazy, Suspense, useState } from 'react'
 import { Smiley } from '../../components/Smiley.tsx'
 import { Link, useParams } from 'react-router'
@@ -27,6 +27,7 @@ import { weakestSkills } from '../../progress/spaced.ts'
 import { useTopicOrder } from '../../theme/prefs.ts'
 
 const InPastPapers = lazy(() => import('../../components/InPastPapers.tsx'))
+const PractiseInCsharp = lazy(() => import('../../components/PractiseInCsharp.tsx'))
 
 /**
  * A short preview of a rich-text body, cut on a sentence end that is outside any
@@ -328,6 +329,11 @@ function TopicBody({ topic }: { topic: TopicRecord }) {
           <Suspense fallback={null}>
             <InPastPapers subjectId={subject.id} topicId={topic.id} />
           </Suspense>
+          {subject.id === PROGRAMMING_SUBJECT && (
+            <Suspense fallback={null}>
+              <PractiseInCsharp topicId={topic.id} />
+            </Suspense>
+          )}
         </div>
       </div>
 

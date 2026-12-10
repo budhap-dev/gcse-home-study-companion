@@ -1,0 +1,387 @@
+{
+  "tasks": [
+    {
+      "id": "swim-price",
+      "title": "Price of a swim",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 7,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.5"
+      ],
+      "scenario": "A leisure centre charges for a swim by the swimmer’s age. Members of the centre get money off.",
+      "requirements": [
+        "get the user to enter the swimmer’s age, in whole years",
+        "get the user to enter `Y` if the swimmer is a member and `N` if not",
+        "work out the price in whole pounds: under 5 swim free; 5 to 15 inclusive pay £3; 16 and over pay £5",
+        "take £1 off the price for a member, but the price must never go below £0",
+        "output the price as a number of pounds, for example `4`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using selection to pick the price from the age, and selection to stop the price going below 0."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the age from the user and storing it as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for getting the member answer from the user and storing it."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for conditions that give £0 under 5, £3 from 5 to 15 inclusive and £5 from 16."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for taking £1 off for a member only, with the price kept at 0 or above."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the price once, after the last change to it."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Three bands: an `if`, an `else if` and an `else`. Then one more `if` for the member, with its own check that the price has not gone below 0.",
+        "int age = Convert.ToInt32(Console.ReadLine());\nstring member = Console.ReadLine();\nint price;\nif (age < ___)\n{\n   price = 0;\n}\nelse if (age <= ___)\n{\n   price = 3;\n}\nelse\n{\n   price = 5;\n}\nif (member == ___)\n{\n   ___\n}\nConsole.WriteLine(price);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "40",
+            "Y"
+          ],
+          "output": [
+            "4"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "10",
+            "N"
+          ],
+          "output": [
+            "3"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4",
+            "N"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "4 is the oldest age that swims free"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "5",
+            "N"
+          ],
+          "output": [
+            "3"
+          ],
+          "note": "5 is the youngest age that pays £3"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "15",
+            "Y"
+          ],
+          "output": [
+            "2"
+          ],
+          "note": "15 is the oldest age that pays £3"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "16",
+            "N"
+          ],
+          "output": [
+            "5"
+          ],
+          "note": "16 is the youngest age that pays £5"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "3",
+            "Y"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "£0 take £1 would be −£1: the price stays at 0"
+        }
+      ],
+      "model": "int age = Convert.ToInt32(Console.ReadLine()); // @C\nstring member = Console.ReadLine(); // @D\nint price;\nif (age < 5) // @E\n{\n   price = 0;\n}\nelse if (age <= 15) // @E\n{\n   price = 3;\n}\nelse\n{\n   price = 5;\n}\nif (member == \"Y\" && price > 0) // @F\n{\n   price = price - 1; // @F\n}\nConsole.WriteLine(price); // @G",
+      "alternative": {
+        "code": "int age = Convert.ToInt32(Console.ReadLine());\nstring member = Console.ReadLine();\nint price = 5;\nif (age < 16)\n{\n   price = 3;\n}\nif (age < 5)\n{\n   price = 0;\n}\nif (member == \"Y\")\n{\n   price = price - 1;\n}\nif (price < 0)\n{\n   price = 0;\n}\nConsole.WriteLine(price);",
+        "note": "Start at the dearest price and lower it, then mend a price that went below 0 afterwards. Both earn every mark."
+      },
+      "wrong": [
+        {
+          "code": "int age = Convert.ToInt32(Console.ReadLine());\nstring member = Console.ReadLine();\nint price;\nif (age < 5)\n{\n   price = 0;\n}\nelse if (age < 15)\n{\n   price = 3;\n}\nelse\n{\n   price = 5;\n}\nif (member == \"Y\")\n{\n   price = price - 1;\n}\nConsole.WriteLine(price);",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "`age < 15` charges a 15-year-old £5: “5 to 15 inclusive” includes 15, so it is `<= 15`. And with no check, a member under 5 is charged −£1. Examiner reports from 2022 to 2024 name “inclusive” boundaries like this one, and in 2024 many students left out the check that stops a value going below 0."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "no-convert",
+        "output-placement",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "delivery-charge",
+      "title": "Delivery charge",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 8,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4",
+        "3.2.5",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.5"
+      ],
+      "scenario": "An online shop works out what to charge for delivering an order.",
+      "requirements": [
+        "get the user to enter the value of the order, in whole pounds",
+        "get the user to enter the number of items in the order",
+        "get the user to enter `Y` for express delivery or `N` for standard",
+        "work out the delivery charge: an order worth £50 or more has free delivery; otherwise it is £4 for 1 to 3 items, £6 for 4 to 9 items and £9 for 10 or more items",
+        "add £5 for express delivery, even when delivery was free",
+        "output the delivery charge, then on the next line the total to pay: the order value plus the delivery charge. Output both as numbers of pounds, for example `9`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using nested selection, or selection with several conditions, to choose the charge."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the order value and the number of items and storing both as numbers."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for getting the express answer from the user and storing it."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for making delivery free when the order is worth 50 or more."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for conditions that give £4, £6 and £9 for the right numbers of items, with every band reachable."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for adding 5 for express delivery in every case, free orders included."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the charge and the total, both after the charge is final."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "Decide free or not first. Inside the “not free” branch, check the biggest band first, or test both ends of each band.",
+        "int orderValue = Convert.ToInt32(Console.ReadLine());\nint items = Convert.ToInt32(Console.ReadLine());\nstring express = Console.ReadLine();\nint charge;\nif (orderValue >= ___)\n{\n   charge = 0;\n}\nelse if (items >= ___)\n{\n   charge = 9;\n}\nelse if (___)\n...\nif (express == \"Y\")\n{\n   ___\n}\nConsole.WriteLine(charge);\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "20",
+            "2",
+            "N"
+          ],
+          "output": [
+            "4",
+            "24"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "30",
+            "6",
+            "Y"
+          ],
+          "output": [
+            "11",
+            "41"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "49",
+            "12",
+            "N"
+          ],
+          "output": [
+            "9",
+            "58"
+          ],
+          "note": "£49 is the most an order can be worth and still pay"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "50",
+            "12",
+            "N"
+          ],
+          "output": [
+            "0",
+            "50"
+          ],
+          "note": "£50 is the least an order can be worth and go free"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10",
+            "3",
+            "N"
+          ],
+          "output": [
+            "4",
+            "14"
+          ],
+          "note": "3 items is the top of the £4 band"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10",
+            "4",
+            "N"
+          ],
+          "output": [
+            "6",
+            "16"
+          ],
+          "note": "4 items is the bottom of the £6 band"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10",
+            "9",
+            "N"
+          ],
+          "output": [
+            "6",
+            "16"
+          ],
+          "note": "9 items is the top of the £6 band"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10",
+            "10",
+            "N"
+          ],
+          "output": [
+            "9",
+            "19"
+          ],
+          "note": "10 items is the bottom of the £9 band"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "80",
+            "1",
+            "Y"
+          ],
+          "output": [
+            "5",
+            "85"
+          ],
+          "note": "express on a free order still costs £5"
+        }
+      ],
+      "model": "int orderValue = Convert.ToInt32(Console.ReadLine()); // @C\nint items = Convert.ToInt32(Console.ReadLine()); // @C\nstring express = Console.ReadLine(); // @D\nint charge;\nif (orderValue >= 50) // @E\n{\n   charge = 0; // @E\n}\nelse if (items >= 10) // @F\n{\n   charge = 9;\n}\nelse if (items >= 4) // @F\n{\n   charge = 6;\n}\nelse\n{\n   charge = 4;\n}\nif (express == \"Y\") // @G\n{\n   charge = charge + 5; // @G\n}\nConsole.WriteLine(charge); // @H\nConsole.WriteLine(orderValue + charge); // @H",
+      "wrong": [
+        {
+          "code": "int orderValue = Convert.ToInt32(Console.ReadLine());\nint items = Convert.ToInt32(Console.ReadLine());\nstring express = Console.ReadLine();\nint charge;\nif (orderValue >= 50)\n{\n   charge = 0;\n}\nelse if (items >= 4)\n{\n   charge = 6;\n}\nelse if (items >= 10)\n{\n   charge = 9;\n}\nelse\n{\n   charge = 4;\n}\nif (express == \"Y\")\n{\n   charge = charge + 5;\n}\nConsole.WriteLine(charge);\nConsole.WriteLine(orderValue + charge);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "band-order",
+          "why": "Every order of 10 items or more is also 4 or more, so `items >= 4` catches it first and the £9 band is never reached. Check the biggest band first, or give each band both ends. The 2025 examiner report found this exact slip costing the last mark."
+        },
+        {
+          "code": "int orderValue = Convert.ToInt32(Console.ReadLine());\nint items = Convert.ToInt32(Console.ReadLine());\nstring express = Console.ReadLine();\nint charge;\nif (orderValue >= 50)\n{\n   charge = 0;\n}\nelse if (items >= 10)\n{\n   charge = 9;\n}\nelse if (items >= 4)\n{\n   charge = 6;\n}\nelse\n{\n   charge = 4;\n}\nif (express == \"Y\" && charge > 0)\n{\n   charge = charge + 5;\n}\nConsole.WriteLine(charge);\nConsole.WriteLine(orderValue + charge);",
+          "loses": [
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The task says “even when delivery was free”. Adding `&& charge > 0` leaves a free express order at £0. Tick each bullet off as you write it."
+        }
+      ],
+      "mistakes": [
+        "band-order",
+        "boundary",
+        "missed-requirement",
+        "output-placement"
+      ]
+    }
+  ]
+}

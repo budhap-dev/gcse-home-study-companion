@@ -679,6 +679,20 @@ figure[data-diagram] {
 }
 .rich-text :not(pre) > code { background: var(--color-panel); border-radius: 0.3rem; padding: 0.05rem 0.35rem; }
 
+/* C# programming tasks (section 17). A model answer's rows stretch to the longest line, so the
+   panel scrolls sideways as one; the mark letters sit at the end of the row they label. */
+.code-view code { display: block; }
+.mark-letter { display: inline-flex; align-items: center; justify-content: center; min-width: 1.35rem; height: 1.35rem; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: var(--subject); }
+/* The answer box: the exam's answer grid draws a vertical line for each level of indentation.
+   Here a faint line every three characters, from the left edge of the text, scrolling with it.
+   16px, because a phone zooms the page into any smaller text box it is typing in. */
+.code-answer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.5; tab-size: 3;
+  background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(to right, color-mix(in srgb, var(--color-rule) 80%, transparent) 0 1px, transparent 1px 3ch);
+  background-position: 0.75rem 0; background-repeat: repeat; background-attachment: local;
+}
+
 /* Markdown tables in lesson text. marked has always rendered these as real tables, but
    nothing styled them, so cells ran together with no padding: a Music tempo table read
    "103Allegro". Styled to match the table diagram, and wrapped in .rich-table so a wide

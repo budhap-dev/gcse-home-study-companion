@@ -43,8 +43,22 @@ const COVERED_BY = new Map([
   ['td', /\.rich-text [^{]*\btd\b/],
 ])
 
+/**
+ * C# in the programming tasks is shown by CodeView, never by RichText, and a hint's
+ * skeleton line that is only `___` (a gap to fill) would read as a Markdown rule here.
+ */
+const CODE_FIELDS = new Set(['model', 'given', 'support', 'code', 'input', 'output', 'call', 'returns', 'values'])
+function prose(file: string): unknown {
+  const data = JSON.parse(readFileSync(file, 'utf8'))
+  if (!file.includes(join('seed', 'programming'))) return data
+  return JSON.parse(JSON.stringify(data, (key, v) =>
+    CODE_FIELDS.has(key) && typeof v !== 'object' ? undefined
+      : key === 'hints' ? [v[0]] // the text hint is RichText, the skeleton is code
+        : v))
+}
+
 describe('every markdown feature the pack uses is styled', () => {
-  const rendered = jsonFiles(SEED).flatMap((f) => strings(JSON.parse(readFileSync(f, 'utf8'))))
+  const rendered = jsonFiles(SEED).flatMap((f) => strings(prose(f)))
     .filter((s) => /[*_>|#`[-]/.test(s))
     .map((s) => renderRichText(s))
 

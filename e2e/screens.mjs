@@ -87,6 +87,12 @@ const ROUTES = [
   '/resources/computer-science/logic-gates',
   // The press picks a family, fading the rest of the table: the faded cells must still pass.
   { path: '/resources/chemistry/periodic-table', press: 'figure button.rounded-full' },
+  // C# programming (section 17): the list, a task with a table of subroutines, and a task
+  // taken to its marking: the model answer with its mark letters beside the student's own,
+  // the hand-check table and the scheme, the widest the screen gets.
+  '/subjects/computer-science/programming',
+  '/subjects/computer-science/programming/seat-booking',
+  { path: '/subjects/computer-science/programming/first-frost', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
   // Turn the card, then send it off the deck: the flight must stay within the page.
   { path: '/subjects/physics/topics/behaviour-of-gases/flashcards', tap: ['.flashcard', 'button:has-text("Got it")'] },
 ]
@@ -128,6 +134,11 @@ function sampleProgress() {
   return {
     attempts, lessons, activities: [], minutes, time: {}, dailyGoalMinutes: 25, daysOff: [], badges: {}, milestones: {}, deeds,
     profile: { year: 10, setupAt: daysAgo(20) },
+    // Two marked C# tasks sharing a mistake, so the Programming page shows its repeated mistakes.
+    programming: [
+      { id: 'p1', taskId: 'swim-price', topicId: 'selection-iteration-and-tracing', ticked: ['A', 'B', 'C', 'D'], worked: false, score: 4, marks: 7, mistakes: ['boundary'], at: daysAgo(2) },
+      { id: 'p2', taskId: 'strong-password', topicId: 'strings-and-file-handling', ticked: ['A', 'B', 'C', 'E', 'F'], worked: false, score: 5, marks: 6, mistakes: ['boundary', 'output-placement'], at: daysAgo(1) },
+    ],
   }
 }
 

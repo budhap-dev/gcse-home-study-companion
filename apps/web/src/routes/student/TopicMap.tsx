@@ -1,4 +1,4 @@
-import { examPapers, getSubject, NO_PAPER_SPLIT, specPlace, specPoints, subsection, STATUS_LABEL, SYLLABUS, TOPIC_STATUSES } from '@study/shared'
+import { examPapers, getSubject, NO_PAPER_SPLIT, PROGRAMMING_SUBJECT, specPlace, specPoints, subsection, STATUS_LABEL, SYLLABUS, TOPIC_STATUSES } from '@study/shared'
 import type { Subject, SyllabusBlock } from '@study/shared'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -151,6 +151,11 @@ function SubjectHeader({ subject, squares, spec }: { subject: Subject; squares: 
         <Link to={`/subjects/${subject.id}/make-worksheet`} className="lift flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-rule bg-surface px-5 font-bold accent-ink">
           <span aria-hidden>⊞</span> Make a worksheet
         </Link>
+        {subject.id === PROGRAMMING_SUBJECT && (
+          <Link to={`/subjects/${subject.id}/programming`} className="lift flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-rule bg-surface px-5 font-bold accent-ink">
+            <span aria-hidden>⌨</span> C# programming
+          </Link>
+        )}
         {challengeProblems(topicsForSubject(subject.id)).length >= CHALLENGE_SET && <ChallengeLink subjectId={subject.id} />}
       </div>
     </header>

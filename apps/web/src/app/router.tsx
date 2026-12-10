@@ -13,6 +13,7 @@ import { screen } from './screens.ts'
 const study = () => import('../routes/study.ts')
 const lookup = () => import('../routes/lookup.ts')
 const reference = () => import('../routes/reference.ts')
+const programming = () => import('../routes/programming.ts')
 const Topic = screen(study, 'Topic')
 const Lesson = screen(study, 'Lesson')
 const Quiz = screen(study, 'Quiz')
@@ -37,6 +38,8 @@ const Resources = screen(reference, 'Resources')
 const ResourcePage = screen(reference, 'ResourcePage')
 const PastPapers = screen(reference, 'PastPapers')
 const Specification = screen(reference, 'Specification')
+const Programming = screen(programming, 'Programming')
+const ProgrammingTask = screen(programming, 'ProgrammingTask')
 const Family = screen(() => import('../routes/parent/Family.tsx'), 'Family')
 
 /**
@@ -61,6 +64,8 @@ export const router = createBrowserRouter([
       { path: 'subjects/:subjectId/exam-technique', element: <SubjectTheme><ExamTechnique /></SubjectTheme> },
       { path: 'subjects/:subjectId/past-papers', element: <SubjectTheme><PastPapers /></SubjectTheme> },
       { path: 'subjects/:subjectId/specification', element: <SubjectTheme><Specification /></SubjectTheme> },
+      { path: 'subjects/:subjectId/programming', element: <SubjectTheme><Programming /></SubjectTheme> },
+      { path: 'subjects/:subjectId/programming/:taskId', element: <SubjectTheme><ProgrammingTask /></SubjectTheme> },
       { path: 'subjects/:subjectId/topics/:topicId', element: <SubjectTheme><Topic /></SubjectTheme> },
       { path: 'subjects/:subjectId/topics/:topicId/why', element: <SubjectTheme><WhyItExists /></SubjectTheme> },
       { path: 'subjects/:subjectId/topics/:topicId/lesson', element: <SubjectTheme><Lesson /></SubjectTheme> },

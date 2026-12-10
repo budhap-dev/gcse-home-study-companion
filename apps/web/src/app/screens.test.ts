@@ -96,6 +96,7 @@ describe('the first download', () => {
       'routes/study.ts', 'routes/lookup.ts', 'routes/reference.ts', 'routes/parent/Family.tsx',
       'routes/student/Lesson.tsx', 'routes/student/Quiz.tsx', 'routes/student/Mistakes.tsx', 'routes/student/Glossary.tsx', 'routes/student/Resources.tsx',
       'components/Visual.tsx', 'components/RichText.tsx', 'components/questions/QuestionInput.tsx', 'content/load.ts', 'content/resources.ts',
+      'routes/programming.ts', 'routes/student/ProgrammingTask.tsx', 'content/programming.ts',
     ]
     // Each must exist, or the list has gone stale and checks nothing.
     for (const file of heavy) expect(existsSync(join(import.meta.dirname, '..', file)), file).toBe(true)

@@ -1,0 +1,313 @@
+{
+  "tasks": [
+    {
+      "id": "first-frost",
+      "title": "The first frost",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.1.3",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "linear-and-binary-search"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A weather station keeps the lowest temperature of each day of a month in an array. Day 1 is at index 0.",
+      "values": [
+        {
+          "name": "temps",
+          "type": "int[]",
+          "about": "the lowest temperature of each day, in °C, day 1 first; it can be any length"
+        }
+      ],
+      "requirements": [
+        "search the array, one item at a time, for the first day whose temperature was below 0",
+        "output the day number of that day (day 1, day 2 …), or `No frost` if no day was below 0",
+        "output only one line, and never look past the end of the array."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to go through the array."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a loop that can reach every item and never goes past the last one."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for comparing each item with 0 using `<`."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for keeping the first day found, not a later one."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the day number (index + 1) or `No frost` once, after the search."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Loop while you have not found one and are still inside the array. The day number is the index plus 1.",
+        "int i = 0;\nbool found = false;\nwhile (!found && i < ___)\n{\n   if (temps[i] < 0)\n   {\n      found = true;\n   }\n   else\n   {\n      i = i + 1;\n   }\n}\nif (found)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "temps": "{3, 1, -2, 4, -5}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "temps": "{-1, 2, 6}"
+          },
+          "note": "frost on the first day"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "temps": "{5, 3, -1}"
+          },
+          "note": "frost on the last day"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "No frost"
+          ],
+          "values": {
+            "temps": "{4, 2, 0}"
+          },
+          "note": "0 is not below 0"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "No frost"
+          ],
+          "values": {
+            "temps": "{}"
+          },
+          "note": "an empty month"
+        }
+      ],
+      "model": "int i = 0;\nbool found = false;\nwhile (!found && i < temps.Length) // @B,C\n{\n   if (temps[i] < 0) // @D\n   {\n      found = true; // @E\n   }\n   else\n   {\n      i = i + 1;\n   }\n}\nif (found)\n{\n   Console.WriteLine(i + 1); // @F\n}\nelse\n{\n   Console.WriteLine(\"No frost\"); // @F\n}",
+      "alternative": {
+        "code": "int day = 0;\nfor (int i = 0; i < temps.Length; i++)\n{\n   if (temps[i] < 0 && day == 0)\n   {\n      day = i + 1;\n   }\n}\nif (day == 0)\n{\n   Console.WriteLine(\"No frost\");\n}\nelse\n{\n   Console.WriteLine(day);\n}",
+        "note": "A `for` loop through every item, keeping the day only while none has been kept yet (`day == 0`), so a later frost cannot replace the first."
+      },
+      "wrong": [
+        {
+          "code": "int day = 0;\nfor (int i = 0; i <= temps.Length; i++)\n{\n   if (temps[i] < 0 && day == 0)\n   {\n      day = i + 1;\n   }\n}\nif (day == 0)\n{\n   Console.WriteLine(\"No frost\");\n}\nelse\n{\n   Console.WriteLine(day);\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "out-of-range",
+          "why": "The last index is `temps.Length - 1`, so `i <= temps.Length` looks one past the end. The loop always reaches `temps[temps.Length]`, so the program crashes whatever the temperatures. Use `i < temps.Length`."
+        },
+        {
+          "code": "for (int i = 0; i < temps.Length; i++)\n{\n   if (temps[i] < 0)\n   {\n      Console.WriteLine(i + 1);\n   }\n   else\n   {\n      Console.WriteLine(\"No frost\");\n   }\n}",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "Output inside the loop prints a line for every day, and every frosty day after the first. Find first, output once after the loop."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "output-placement",
+        "off-by-one",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "cheapest-quote",
+      "title": "The cheapest quote",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 6,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.7"
+      ],
+      "scenario": "A family asks builders to quote for a new kitchen. The quotes are kept in an array in the order they arrived, so quote 1 is at index 0.",
+      "values": [
+        {
+          "name": "quotes",
+          "type": "int[]",
+          "about": "each quote in whole pounds, quote 1 first; there is always at least one quote"
+        }
+      ],
+      "requirements": [
+        "find the cheapest quote",
+        "if two quotes share the lowest price, the one that arrived first counts",
+        "output the cheapest price, then on the next line which quote it was (1 for the first quote, 2 for the second …)",
+        "compare the quotes yourself: do not use a built-in method such as `Min`, and do not sort the array."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to compare the quotes."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for starting the cheapest price at the first quote (or a value larger than any quote), not at 0."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for comparing each quote with the cheapest so far and replacing it only when strictly smaller. Not given for a built-in method such as `Min` or a sort."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for keeping the number of the cheapest quote as it changes."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the price and the quote number once, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Begin with quote 1 as the cheapest so far, then look at the rest. `<` (not `<=`) keeps the earlier quote when two tie.",
+        "int cheapest = quotes[0];\nint cheapestQuote = 1;\nfor (int i = 1; i < quotes.Length; i++)\n{\n   if (quotes[i] ___ cheapest)\n   {\n      cheapest = ___;\n      cheapestQuote = ___;\n   }\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "7900",
+            "3"
+          ],
+          "values": {
+            "quotes": "{8400, 8250, 7900, 9100}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "6500",
+            "1"
+          ],
+          "values": {
+            "quotes": "{6500, 7000, 7200}"
+          },
+          "note": "the first quote is the cheapest"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "5800",
+            "4"
+          ],
+          "values": {
+            "quotes": "{7400, 6900, 6100, 5800}"
+          },
+          "note": "the last quote is the cheapest"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "7000",
+            "2"
+          ],
+          "values": {
+            "quotes": "{7300, 7000, 8800, 7000}"
+          },
+          "note": "a tie: the earlier quote counts"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "9950",
+            "1"
+          ],
+          "values": {
+            "quotes": "{9950}"
+          },
+          "note": "only one quote"
+        }
+      ],
+      "model": "int cheapest = quotes[0]; // @C\nint cheapestQuote = 1;\nfor (int i = 1; i < quotes.Length; i++) // @B\n{\n   if (quotes[i] < cheapest) // @D\n   {\n      cheapest = quotes[i]; // @D\n      cheapestQuote = i + 1; // @E\n   }\n}\nConsole.WriteLine(cheapest); // @F\nConsole.WriteLine(cheapestQuote); // @F",
+      "wrong": [
+        {
+          "code": "int cheapest = 0;\nint cheapestQuote = 0;\nfor (int i = 0; i < quotes.Length; i++)\n{\n   if (quotes[i] < cheapest)\n   {\n      cheapest = quotes[i];\n      cheapestQuote = i + 1;\n   }\n}\nConsole.WriteLine(cheapest);\nConsole.WriteLine(cheapestQuote);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "start-at-zero",
+          "why": "No quote is cheaper than £0, so nothing ever replaces it and the answer is always 0. The 2025 examiner report saw this often: start at the first item."
+        },
+        {
+          "code": "int cheapest = quotes[0];\nint cheapestQuote = 1;\nfor (int i = 1; i < quotes.Length; i++)\n{\n   if (quotes[i] <= cheapest)\n   {\n      cheapest = quotes[i];\n      cheapestQuote = i + 1;\n   }\n}\nConsole.WriteLine(cheapest);\nConsole.WriteLine(cheapestQuote);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "With `<=` a later quote at the same price takes over, so a tie gives the later quote. The task says the one that arrived first counts."
+        }
+      ],
+      "mistakes": [
+        "start-at-zero",
+        "boundary",
+        "off-by-one",
+        "output-placement"
+      ]
+    }
+  ]
+}

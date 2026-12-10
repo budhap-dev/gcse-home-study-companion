@@ -1,0 +1,299 @@
+{
+  "tasks": [
+    {
+      "id": "door-code",
+      "title": "Door code",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 5,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.7",
+        "3.2.11"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "scenario": "A door opens with the code `2718`, typed on a keypad.",
+      "requirements": [
+        "get the user to enter a code",
+        "keep getting the user to enter a code until they enter `2718`",
+        "count how many codes were entered, the right one included",
+        "when the right code is entered, output `Open`, then on the next line the number of codes entered."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using an indefinite (condition-controlled) loop."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for getting a code from the user inside the loop, so a new one is read each time round."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for a loop condition that stops exactly when `2718` is entered."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for counting every code entered, the right one included."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting `Open` and the count once, after the loop."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "A `do … while` reads first and checks after, which is what “keep asking until” means. A `while` works too if you read one code before it.",
+        "string code;\nint tries = 0;\ndo\n{\n   code = ___;\n   tries = ___;\n} while (code != ___);\nConsole.WriteLine(\"Open\");\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "1234",
+            "2718"
+          ],
+          "output": [
+            "Open",
+            "2"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2718"
+          ],
+          "output": [
+            "Open",
+            "1"
+          ],
+          "note": "right first time: the count is 1, not 0"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "0000",
+            "2717",
+            "2719",
+            "2718"
+          ],
+          "output": [
+            "Open",
+            "4"
+          ],
+          "note": "2717 and 2719 are either side of the code"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "door",
+            "",
+            "2718"
+          ],
+          "output": [
+            "Open",
+            "3"
+          ],
+          "note": "text and an empty line are just wrong codes"
+        }
+      ],
+      "model": "string code;\nint tries = 0;\ndo // @A\n{\n   code = Console.ReadLine(); // @B\n   tries = tries + 1; // @D\n} while (code != \"2718\"); // @C\nConsole.WriteLine(\"Open\"); // @E\nConsole.WriteLine(tries); // @E",
+      "alternative": {
+        "code": "string code = Console.ReadLine();\nint tries = 1;\nwhile (code != \"2718\")\n{\n   code = Console.ReadLine();\n   tries = tries + 1;\n}\nConsole.WriteLine(\"Open\");\nConsole.WriteLine(tries);",
+        "note": "A `while` loop with one code read before it, so the count starts at 1. Storing the code as text means a typed word is just a wrong code; `Convert.ToInt32` would crash on it."
+      },
+      "wrong": [
+        {
+          "code": "string code = Console.ReadLine();\nint tries = 1;\nif (code != \"2718\")\n{\n   code = Console.ReadLine();\n   tries = tries + 1;\n}\nConsole.WriteLine(\"Open\");\nConsole.WriteLine(tries);",
+          "loses": [
+            "A",
+            "B",
+            "C"
+          ],
+          "mistake": "no-loop",
+          "why": "An `if` asks again only once. “Keep getting … until” needs a loop: the examiner reports call a missing loop the most common mistake, year after year."
+        }
+      ],
+      "mistakes": [
+        "no-loop",
+        "off-by-one",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "three-tries-login",
+      "title": "Log in with three tries",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 7,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "A school’s homework site lets one user in. Their username is `amir` and their password is `k9p2`.",
+      "requirements": [
+        "get the user to enter a username and then a password",
+        "if both are right, output `Welcome` and stop asking",
+        "if either is wrong, ask for both again",
+        "output nothing after a wrong try",
+        "allow at most three tries: after three wrong tries, output `Locked` and stop asking."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop controlled by a condition, with selection inside or after it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the username and the password inside the loop."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a condition that checks the username and the password together, each against its own value."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting the tries so that no more than three are allowed."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting `Welcome` once, after the tries end, when the user got in."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting `Locked` once, after the tries end, when the user did not get in."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Loop while the user is not yet in *and* fewer than three tries are used. After the loop, one `if` decides which message.",
+        "int tries = 0;\nbool loggedIn = false;\nwhile (!loggedIn && tries < ___)\n{\n   string username = Console.ReadLine();\n   string password = Console.ReadLine();\n   tries = tries + 1;\n   if (___ && ___)\n   {\n      loggedIn = true;\n   }\n}\nif (loggedIn)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "amir",
+            "k9p2"
+          ],
+          "output": [
+            "Welcome"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "amir",
+            "k9p3",
+            "amir",
+            "k9p2"
+          ],
+          "output": [
+            "Welcome"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "x",
+            "x",
+            "y",
+            "y",
+            "amir",
+            "k9p2"
+          ],
+          "output": [
+            "Welcome"
+          ],
+          "note": "right on the third and last try"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "x",
+            "x",
+            "y",
+            "y",
+            "z",
+            "z",
+            "amir",
+            "k9p2"
+          ],
+          "output": [
+            "Locked"
+          ],
+          "note": "three wrong tries: the fourth pair is never read"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "amir",
+            "wrong",
+            "beth",
+            "k9p2",
+            "Amir",
+            "k9p2"
+          ],
+          "output": [
+            "Locked"
+          ],
+          "note": "a right username with a wrong password, the reverse, and the wrong case"
+        }
+      ],
+      "model": "int tries = 0;\nbool loggedIn = false;\nwhile (!loggedIn && tries < 3) // @B,E\n{\n   string username = Console.ReadLine(); // @C\n   string password = Console.ReadLine(); // @C\n   tries = tries + 1; // @E\n   if (username == \"amir\" && password == \"k9p2\") // @D\n   {\n      loggedIn = true;\n   }\n}\nif (loggedIn)\n{\n   Console.WriteLine(\"Welcome\"); // @F\n}\nelse\n{\n   Console.WriteLine(\"Locked\"); // @G\n}",
+      "wrong": [
+        {
+          "code": "int tries = 0;\nbool loggedIn = false;\nwhile (!loggedIn && tries < 3)\n{\n   string username = Console.ReadLine();\n   string password = Console.ReadLine();\n   tries = tries + 1;\n   if (username == \"amir\" || password == \"k9p2\")\n   {\n      loggedIn = true;\n   }\n}\nif (loggedIn)\n{\n   Console.WriteLine(\"Welcome\");\n}\nelse\n{\n   Console.WriteLine(\"Locked\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "or-not-tested",
+          "why": "With `||` a right username and any password gets in. Both must be right, so it is `&&`, and each part names its own variable: `username == \"amir\" && password == \"k9p2\"`."
+        },
+        {
+          "code": "int tries = 0;\nbool loggedIn = false;\nwhile (!loggedIn && tries <= 3)\n{\n   string username = Console.ReadLine();\n   string password = Console.ReadLine();\n   tries = tries + 1;\n   if (username == \"amir\" && password == \"k9p2\")\n   {\n      loggedIn = true;\n   }\n}\nif (loggedIn)\n{\n   Console.WriteLine(\"Welcome\");\n}\nelse\n{\n   Console.WriteLine(\"Locked\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "Starting at 0 with `tries <= 3` runs the loop for tries 0, 1, 2 and 3: four tries. Count the times by hand: start at 0, `< 3` gives three."
+        }
+      ],
+      "mistakes": [
+        "or-not-tested",
+        "off-by-one",
+        "no-loop",
+        "output-placement"
+      ]
+    }
+  ]
+}

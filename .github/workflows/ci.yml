@@ -43,6 +43,22 @@ jobs:
           path: apps/web/dist
           retention-days: 7
 
+  csharp:
+    # The C# programming tasks (backlog section 17): every model answer compiled and run by
+    # real .NET against its hand-check table, and every common wrong answer shown to fail a
+    # row. The app runs no code, so this is where the answers are known to be right.
+    name: C# answers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node supabase/scripts/check-programming.mjs
+
   browser:
     # The built app in a real browser at phone and desktop width: diagrams or pages that
     # scroll sideways, lines drawn through diagram labels, script errors, and lesson checks

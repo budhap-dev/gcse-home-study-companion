@@ -14,13 +14,13 @@ import { topicsForSubject } from '../../content/index.ts'
 /** One glyph per kind, shared with the dashboard's Recent work so the two read alike. */
 export const STUDY_EMOJI: Record<StudyKind, string> = {
   quiz: '⚡', worksheet: '📝', review: '🔁', recap: '🧠', lesson: '📖', flashcards: '🃏',
-  'cheat-sheet': '📋', why: '🌍', 'exam-technique': '🎓',
+  'cheat-sheet': '📋', why: '🌍', 'exam-technique': '🎓', programming: '⌨️',
 }
 
 /** Mid-tone fills that read on the light and the dark surface alike. */
 const KIND_COLOUR: Record<StudyKind, string> = {
   lesson: '#3b82c4', quiz: '#d9822b', worksheet: '#8a5cc2', review: '#b8860b', recap: '#5f8f1f', flashcards: '#2e9e6a',
-  'cheat-sheet': '#c2475f', why: '#1f9bb0', 'exam-technique': '#7a7f8c',
+  'cheat-sheet': '#c2475f', why: '#1f9bb0', 'exam-technique': '#7a7f8c', programming: '#4a6fa5',
 }
 
 const day = (iso: string) => new Date(iso.length > 10 ? iso : iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })

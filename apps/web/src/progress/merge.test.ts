@@ -58,5 +58,15 @@ describe('mergeProgress', () => {
     // A state from before box 6 has none.
     expect(mergeProgress({}, {}).pastPapers).toEqual([])
   })
+  it('unites programming markings by id, and one taken back on either device stays taken back', () => {
+    const log = (id: string, at: string, removed?: boolean) => ({ id, taskId: 'door-code', topicId: 'selection-iteration-and-tracing', ticked: ['A', 'B'], worked: false, score: 2, marks: 5, mistakes: ['no-loop'], at, ...(removed ? { removed } : {}) })
+    const a = { programming: [log('x', '2026-12-10T10:00:00Z'), log('y', '2026-12-10T11:00:00Z', true)] }
+    const b = { programming: [log('y', '2026-12-10T11:00:00Z'), log('z', '2026-12-09T09:00:00Z')] }
+    const m = mergeProgress(a, b)
+    expect(m.programming.map((x) => x.id)).toEqual(['z', 'x', 'y'])
+    expect(m.programming.find((x) => x.id === 'y')!.removed).toBe(true)
+    // A state from before section 17 has none.
+    expect(mergeProgress({}, {}).programming).toEqual([])
+  })
 })
 

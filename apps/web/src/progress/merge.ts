@@ -65,9 +65,16 @@ export function mergeProgress(a: Partial<ProgressState>, b: Partial<ProgressStat
     const prev = pastPapers.get(x.id)
     pastPapers.set(x.id, prev ? { ...prev, ...(prev.removed || x.removed ? { removed: true } : {}) } : x)
   }
+  // Programming markings: the same rule as past paper scores.
+  const programming = new Map<string, ProgressState['programming'][number]>()
+  for (const x of [...A.programming, ...B.programming]) {
+    const prev = programming.get(x.id)
+    programming.set(x.id, prev ? { ...prev, ...(prev.removed || x.removed ? { removed: true } : {}) } : x)
+  }
   return {
     targets,
     pastPapers: [...pastPapers.values()].sort((x, y) => x.at.localeCompare(y.at)),
+    programming: [...programming.values()].sort((x, y) => x.at.localeCompare(y.at)),
     attempts: [...attempts.values()].sort((x, y) => x.completedAt.localeCompare(y.completedAt)),
     lessons,
     activities: [...activities.values()].sort((x, y) => x.at.localeCompare(y.at)),

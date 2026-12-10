@@ -1803,7 +1803,12 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
 
 ### Boxes (one PR each, stopping after each for the owner)
 
-- [ ] **1. The task screen and page.** Schema `ProgrammingTask`:
+- [x] **1. The task screen and page.** Shipped 10 December 2026 (10.171.0): the page, the
+  task screen and ten tasks. Every model, alternative and wrong answer is compiled and run
+  on real .NET by `supabase/scripts/check-programming.mjs`, in the CI job "C# answers". A
+  reviewer read the tasks against AQA's papers. Two of them were too close to real
+  questions (2024 Q14.2 and 2025 Q10.3), so they were rewritten before shipping. Schema
+  `ProgrammingTask`:
   - prompt, givens, marks, kind, spec points, difficulty;
   - lettered scheme, model answer with its letters, alternative route;
   - the common wrong answer with the mark it loses;

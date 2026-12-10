@@ -1,0 +1,264 @@
+{
+  "tasks": [
+    {
+      "id": "club-username",
+      "title": "Username for a club",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 4,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.7"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "scenario": "A chess club makes each member a username from their name and the year they were born.",
+      "requirements": [
+        "get the user to enter their first name, their surname and their year of birth (four digits)",
+        "make the username from: the first three letters of the surname, then the first letter of the first name, then the last two digits of the year",
+        "assign the username to a variable called `username` and output it."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the first name, surname and year from the user and storing them."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for taking the first three letters of the surname, counted from 0."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for taking the first letter of the first name and the last two digits of the year."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for joining the three parts with `+` in the right order into `username`, and outputting it."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "`Substring(start, length)` counts from 0: `Substring(0, 3)` is the first three characters. Keep the year as text, so you can take part of it.",
+        "string firstName = Console.ReadLine();\nstring surname = Console.ReadLine();\nstring year = Console.ReadLine();\nstring username = surname.Substring(___, ___) + firstName.Substring(___, ___) + year.Substring(___, ___);\nConsole.WriteLine(username);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "Priya",
+            "Sharma",
+            "2011"
+          ],
+          "output": [
+            "ShaP11"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "Tom",
+            "Okafor",
+            "2010"
+          ],
+          "output": [
+            "OkaT10"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Li",
+            "Ngo",
+            "2009"
+          ],
+          "output": [
+            "NgoL09"
+          ],
+          "note": "a surname exactly three letters long"
+        }
+      ],
+      "model": "string firstName = Console.ReadLine(); // @A\nstring surname = Console.ReadLine(); // @A\nstring year = Console.ReadLine(); // @A\nstring username = surname.Substring(0, 3) + firstName.Substring(0, 1) + year.Substring(2, 2); // @B,C,D\nConsole.WriteLine(username); // @D",
+      "alternative": {
+        "code": "string firstName = Console.ReadLine();\nstring surname = Console.ReadLine();\nstring year = Console.ReadLine();\nstring username = surname.Substring(0, 3) + firstName[0] + year.Substring(2);\nConsole.WriteLine(username);",
+        "note": "`firstName[0]` is the first character, and `Substring(2)` with one number runs from position 2 to the end."
+      },
+      "wrong": [
+        {
+          "code": "string firstName = Console.ReadLine();\nstring surname = Console.ReadLine();\nstring year = Console.ReadLine();\nstring username = surname.Substring(1, 3) + firstName.Substring(1, 1) + year.Substring(3, 2);\nConsole.WriteLine(username);",
+          "loses": [
+            "B",
+            "C"
+          ],
+          "mistake": "substring-from-1",
+          "why": "Positions count from 0, so `Substring(1, 3)` starts at the second letter (“har”), and `year.Substring(3, 2)` runs past the end of a four-digit year: the program crashes. In 2024 only 20% of students got all the marks on the string question, and many who knew `Substring` counted from 1."
+        }
+      ],
+      "mistakes": [
+        "substring-from-1",
+        "out-of-range",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "strong-password",
+      "title": "Is the password strong?",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.2",
+        "3.2.11"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6",
+        "1.8"
+      ],
+      "scenario": "A website only accepts a password that is long enough and has a digit in it.",
+      "requirements": [
+        "get the user to enter a password",
+        "check that it is at least 8 characters long",
+        "check, one character at a time, that at least one character is a digit from `0` to `9`; do not use a built-in method that does this for you",
+        "output `Strong` if both checks are passed, and `Weak` if not."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to look at each character in turn."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the password from the user and storing it."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a correct length check: 8 or more passes."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for checking each character against `0` to `9` and recording that a digit was found. Not given for a built-in method that finds digits."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting `Strong` or `Weak` once, after the loop, and `Strong` only when both checks pass."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "A Boolean that starts `false` and becomes `true` when a digit turns up. The answer is decided after the loop, not inside it.",
+        "string password = Console.ReadLine();\nbool hasDigit = false;\nforeach (char c in password)\n{\n   if (c >= ___ && c <= ___)\n   {\n      hasDigit = true;\n   }\n}\nif (password.Length ___ && hasDigit)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "sunflower7"
+          ],
+          "output": [
+            "Strong"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "sunflower"
+          ],
+          "output": [
+            "Weak"
+          ],
+          "note": "long enough, no digit"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "abcdefg1"
+          ],
+          "output": [
+            "Strong"
+          ],
+          "note": "8 characters, the shortest allowed"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "abcdef1"
+          ],
+          "output": [
+            "Weak"
+          ],
+          "note": "7 characters, one too short"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "12345678"
+          ],
+          "output": [
+            "Strong"
+          ]
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            ""
+          ],
+          "output": [
+            "Weak"
+          ],
+          "note": "nothing typed"
+        }
+      ],
+      "model": "string password = Console.ReadLine(); // @C\nbool hasDigit = false;\nforeach (char c in password) // @B\n{\n   if (c >= '0' && c <= '9') // @E\n   {\n      hasDigit = true; // @E\n   }\n}\nif (password.Length >= 8 && hasDigit) // @D,F\n{\n   Console.WriteLine(\"Strong\"); // @F\n}\nelse\n{\n   Console.WriteLine(\"Weak\"); // @F\n}",
+      "alternative": {
+        "code": "string password = Console.ReadLine();\nbool hasDigit = false;\nfor (int i = 0; i < password.Length; i++)\n{\n   if (password[i] >= '0' && password[i] <= '9')\n   {\n      hasDigit = true;\n   }\n}\nif (password.Length >= 8 && hasDigit)\n{\n   Console.WriteLine(\"Strong\");\n}\nelse\n{\n   Console.WriteLine(\"Weak\");\n}",
+        "note": "A `for` loop over the positions instead of `foreach`: `password[i]` is the character at position `i`."
+      },
+      "wrong": [
+        {
+          "code": "string password = Console.ReadLine();\nbool hasDigit = false;\nforeach (char c in password)\n{\n   if (c >= '0' && c <= '9')\n   {\n      hasDigit = true;\n   }\n}\nif (password.Length > 8 && hasDigit)\n{\n   Console.WriteLine(\"Strong\");\n}\nelse\n{\n   Console.WriteLine(\"Weak\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "“At least 8” includes 8, so it is `>= 8`. With `> 8` an 8-character password with a digit is called weak."
+        },
+        {
+          "code": "string password = Console.ReadLine();\nforeach (char c in password)\n{\n   if (c >= '0' && c <= '9' && password.Length >= 8)\n   {\n      Console.WriteLine(\"Strong\");\n   }\n   else\n   {\n      Console.WriteLine(\"Weak\");\n   }\n}",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "The output is inside the loop, so it prints a word for every character, and nothing at all for an empty password. Record what you find in the loop, then decide once after it."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "output-placement",
+        "or-not-tested",
+        "missed-requirement"
+      ]
+    }
+  ]
+}
