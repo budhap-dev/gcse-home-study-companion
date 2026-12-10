@@ -1651,6 +1651,275 @@ examiner errors, common-trap steps. A writer chooses them; nothing is marked aut
   derivative is negative~~ the ball is falling". Checked in a browser as for Maths. **Box 3 is
   complete:** every subject's lessons now carry their strikes and carets.
 
+## 17. C# programming practice for Paper 1 (10 December 2026)
+
+Asked 10 December 2026: "Let's focus on computer science. I want the student to get prepared
+with programming knowledge and practice, lots of practice. Check the past papers and find a
+pattern of mark schemes focusing on programming. Then create a plan to add a section just for
+programming practice and their answers. The target is to prepare the student for higher level
+and beyond that on programming confidence on C#." **Plan only, not started:** it waits for the
+owner's answers to the four questions at the end.
+
+### Where things stand
+
+The Computer Science pack has **589 questions, and 9 of them ask the student to write code.
+None asks for C#.** The 9 ask for AQA pseudo-code or "code", and are self-marked. The pack's
+programming topics teach in AQA pseudo-code, and its 52 generators trace pseudo-code
+(`computer-science/pseudo.ts`). The Past papers page links the C# Paper 1 (8525/1A) and the
+family's Learn C# app, which has lessons and a glossary but cannot run code.
+
+Paper 1 is where the C# is examined. It is taken in C# because the school enters 8525/1A. AQA's
+update for first exams in 2027 changes only sections 3.3 to 3.5 (sound, the CPU, storage,
+networks), so programming (3.1 and 3.2) is unchanged for this student's exams in 2028.
+
+### What the past papers show
+
+Read on 10 December 2026: the five C# Paper 1s AQA publishes (June 2022, 2023, 2024 and 2025,
+and Sample set 1), their mark schemes, the four examiner reports, AQA's *Marking guidance: C#*
+and *Teaching guide: C#* (both September 2025), and the specification. Extracted text and
+counts are in the session scratchpad `csp/`.
+
+**1. The mark split never moves.** Every paper is 90 marks: **AO1 8, AO2 36, AO3 46**. AO3 is
+designing, writing, refining and testing code: 42 to 46 marks on every paper, about half the
+paper. Each paper has five to nine questions that ask for C#, worth 2 to 11 marks each. The last
+question is always the biggest: 8 marks (2022), 11 (2023), 8 (2024), 10 (2025), 8 (sample).
+
+**2. Seven kinds of program come back every year.** Every long coding question on the five
+papers is one of these:
+
+| Kind | What it asks | Seen on |
+|---|---|---|
+| A. Calculate in tiers | input, a charge or score worked out by bands, a floor or a cap, output | every paper: a bonus, a group charge, an essay total, a coaching fee, a taxi fare, a braking distance (6–8 marks) |
+| B. Repeat until right | keep asking until a password, a payment or a puzzle is right | every paper: a card position, a password, a bill, a puzzle, a dice game (4–11 marks) |
+| C. Work with strings | characters by position, `Substring`, `Length`, building a code from parts | every paper (4–10 marks) |
+| D. Work through an array | your own linear search, the smallest item, a run of consecutive values, moving along a row without going off the end | 2022–2025 (6–8 marks) |
+| E. Subroutines | write one with a parameter that returns a value, or call ones described in a table | 2022, 2024, 2025 (4–10 marks) |
+| F. Two-dimensional arrays | a grid: count, check a row, find a cell | 2022, 2023, 2024 |
+| G. Random numbers | `rGen.Next(a, b)`, where b is never returned | 2023, 2024 |
+
+Around them, the smaller items: fill the gaps in a C# program; rewrite a loop as another kind
+of loop; name the syntax error and the logic error in a line; complete a test plan with
+normal, boundary and erroneous data; records, asked in pseudo-code. The AO2 marks are reading
+code: two trace tables a paper (3 to 6 marks each), the output for a given input, the purpose
+of a program, and tracing one subroutine calling another.
+
+**3. How a coding answer is marked.** Every mark scheme uses the same pattern:
+- **Lettered marks.** One or two **design** marks come first (A, B): meaningful variable names
+  throughout, and choosing the right structure (a selection, a loop, nested selection). They
+  are given "whether the syntax of programming language statements is correct or not and
+  regardless of whether the solution works". Then the **logic** marks (C onwards), roughly one
+  for each bullet in the question: the input stored as a number, each condition, each
+  calculation, the output in the right place.
+- **"Maximum N − 1 marks if any errors in code."** The last mark needs an answer that works
+  completely. On 2025's 8-mark fee question, over 60% of students reached 7 and only 30% scored 8.
+- **Forgiven on paper:** case, spaces, indentation in C# (braces decide), a missing `;`,
+  `using` and `static`, missing declarations (taken as 0, "" or false), input prompts, `Write`
+  for `WriteLine`. The 2025 guidance also accepts `≥`, `=>` and `=` for `==`, and
+  `int a = Console.ReadLine();`, which a compiler would refuse.
+- **Never forgiven:** outputting a value the question says to return, or the reverse;
+  a missing `$` before an interpolated string; an index that can run off the end of an array;
+  any calculation after the final output; a built-in search when the question says to write
+  your own (capped at 5 of 7 in 2023).
+
+**4. Where students lose marks, year after year.** From the four examiner reports; most of
+these are named in two or more years:
+- no loop when the question says "repeat until" ("the most common mistake made, as with
+  previous years");
+- `username == "Yusuf5" || "Mary80"`: a condition that does not test the variable each time;
+- `>` and `<` swapped, and "inclusive" misread, so boundaries are wrong; checking > 15 before
+  > 25, so the 25 band is never reached;
+- `OUTPUT` instead of `Console.WriteLine`; answering in pseudo-code or another language;
+- printing a value instead of returning it, and the reverse; using a subroutine's local
+  variable outside it; `solved = solved()`;
+- loops one too many or one too few, and arrays indexed past the end;
+- `Substring` counted from 1, not 0; a comma used to join strings;
+- types: "real" is not a C# type, money stored in an `int`, input not converted;
+- the smallest value started at 0 instead of the first item;
+- tracing through two or three subroutines (under a third and under a quarter right in 2024);
+- records (17% to 40% right in 2023–2025);
+- leaving the long coding questions blank (17% to 25% on some), when the design marks are
+  there for any genuine attempt.
+
+**What this means for practice.** Half of Paper 1 is writing C# on paper, with no compiler to
+catch a slip, in seven recurring shapes. The marks are lost on a short, stable list of
+mistakes. So the practice should be: many programs in those seven shapes, a way to run them
+while learning, a way to write them without running them, marking done the way AQA marks, and
+the student's own repeated mistakes pointed out.
+
+### What the student sees
+
+A **Programming** page for Computer Science (`/subjects/computer-science/programming`),
+linked from the subject header like Past papers and Challenge sets, and from each programming
+topic ("Practise this in C#"). It is laid out as a ladder:
+
+1. **Building blocks:** short tasks of one to three lines.
+2. **Exam programs:** tasks in the seven kinds above, each the size of a real question.
+3. **Final questions:** 8 to 11 marks, the size and mix of the paper's last question.
+4. **Reading C#:** trace tables and outputs of C# code.
+5. **Beyond GCSE:** C# the exam does not ask for, and small projects.
+
+Each task screen has:
+- **The task**, written in the exam's shape: a scenario, the bullet list of requirements, the
+  marks, and anything the program is given (variables, a subroutine table, an array).
+  Scenarios are our own: the papers belong to AQA and this repository is public. The real
+  questions stay one link away on the Past papers page.
+- **An answer grid**, a code box with the exam's vertical indentation guides, three spaces a
+  level, no autocomplete. On a phone, a key bar of `{ } ( ) [ ] ; " == != && ||`. It never
+  opens the keyboard by itself.
+- **Run.** Runs the code in the page, with input typed in, and shows the output. If the code
+  will not run, the message says why in plain English. For example: "`OUTPUT` is pseudo-code.
+  In C# write `Console.WriteLine(…)`."
+- **Check.** Runs the code against the task's tests: normal, boundary (either side of every
+  limit) and erroneous data. Each test shows what was typed, what was expected and what came
+  out.
+- **Mark it like AQA.** The task's lettered scheme (A design, B design, C logic…). The student
+  ticks the points they met. If any test failed, the "maximum N − 1" cap applies by itself.
+  The score is saved like any other self-marked result.
+- **The answer.** A model C# answer with each line labelled by its mark letter, the way AQA's
+  schemes print theirs. A second correct route where one exists. The common wrong answer from
+  the examiner reports, with the mark it loses.
+- **Hints before the answer:** first which structure to use, then a skeleton with gaps.
+- **Two modes.** *Practice:* run as often as you like. *Exam:* no Run button. Write it, Check
+  it once, then mark it. The exam is on paper, so this is the mode that counts; it becomes the
+  default in Year 11.
+- **Spec numbers** (3.2.1 to 3.2.11, 3.1.3) and a difficulty label on every task, as elsewhere
+  in the pack. Where a Learn C# lesson teaches the construct, a link to it.
+
+### How code runs: a C# interpreter in the page
+
+The app is static and works offline, so the code cannot go to a server. Running real .NET in
+the browser (WebAssembly) means downloading tens of megabytes and a slow first run. The
+proposal is a **small interpreter for exactly the C# AQA teaches**, in TypeScript like the
+pseudo-code one (`csharp.ts`). It covers the AQA *Teaching guide: C#*:
+- `int`, `double`, `string`, `char`, `bool`, `const`, `var`;
+- arithmetic including integer `/` and `%`; relational, `&&`, `||` and `!` operators;
+  `CompareTo`;
+- `if` / `else if` / `else`, `while`, `do … while`, `for`, `foreach`, `break`;
+- arrays and `int[,]` grids, `.Length` and `GetLength`; records as a `struct` with a
+  constructor;
+- `static` subroutines with parameters and `return`, and local scope;
+- `Console.ReadLine`, `Write`, `WriteLine`, `$"…{x}…"`;
+- `Convert.ToInt32`, `ToDouble`, `ToString` and `ToChar`; `Length`, `Substring`, `IndexOf`,
+  string indexing `s[i]`;
+- `Random` with `Next(a, b)`, seeded in tests so results repeat.
+
+The Beyond GCSE box adds `List<T>`, `Dictionary<K, V>`, simple classes, `int.TryParse`,
+`try` / `catch`, `Split`, `ToUpper` and `Contains`.
+
+The interpreter must agree with real C#. CI runs every model answer and every test through the
+real `dotnet` compiler (GitHub's Ubuntu runners include the .NET SDK) and through the interpreter, and
+fails if any output differs, or if one runs code the other refuses. That is the second route
+for every answer.
+
+**Strict, but honest about AQA.** The interpreter refuses what a compiler refuses. Where
+AQA's marking guidance would still give the mark on paper (`≥`, `=` for `==`,
+`int a = Console.ReadLine()`), the message says so: "AQA accepts this on paper, but it will not
+compile. Write `>=`." The student learns C# that really runs, and does not panic in the exam.
+
+**An examiner's eye.** Before running, a checker looks for the mistakes on the examiner
+reports' list: `OUTPUT`, `x == "A" || "B"`, `0 < x <= 100`, `Substring` that looks counted from
+1, a "repeat until" task with no loop, `Console.WriteLine` where the task says return. Each
+time one is found it is counted. The Programming page then shows **"Your repeated mistakes"**,
+with a task to practise each.
+
+### Volume
+
+About 150 tasks that ask the student to write C#, plus generated reading questions:
+
+| Part | Tasks | Marks each |
+|---|---|---|
+| Building blocks | 60 | 1–3 |
+| Exam programs, kinds A–G | 48 | 4–8 |
+| Final questions | 12 | 8–11 |
+| Beyond GCSE | 24 tasks and 8 projects | — |
+| Reading C# | about 12 generators (new numbers on every try) | 1–6 |
+
+Each task's tests come from two places: a fixed set written by hand (every boundary either
+side), and random inputs whose expected output comes from running the model answer. So a
+test set grows without more writing.
+
+### Boxes (one PR each, stopping after each for the owner)
+
+- [ ] **1. The engine.** `csharp.ts` in `packages/shared`: tokenizer, parser and interpreter
+  for the subset above. Error messages in plain English with the line number. A step limit so
+  an endless loop stops. Plus the examiner's-eye checker. Its own tests, and the CI job that
+  compares it with real `dotnet` on a suite of programs covering every feature, including
+  programs that must fail to compile. No screens yet.
+- [ ] **2. The task screen and page.** Schema `ProgrammingTask` (prompt, givens, marks, kind,
+  spec points, difficulty, lettered scheme, model answer with letters, alternative, common
+  wrong answer with its lost mark, hints, tests). Content in
+  `supabase/seed/programming/*.json`. The Programming page, the answer grid and key bar, Run,
+  Check, the two modes, marking with the automatic cap, and progress saved in the browser like
+  other results. The first 10 tasks, two of each of A–E, to prove the screen. Checked on a
+  phone and a laptop in the browser walk.
+- [ ] **3. Building blocks (60).**
+  - Input, convert and store; output with `+` and with `$"…"`.
+  - `/` against `%`; `Random.Next` with the right bounds; `Substring`, `Length`, `IndexOf` and
+    indexing.
+  - One condition, two conditions, a range check; each kind of loop.
+  - Fill the gaps in a program; name and fix the syntax error and the logic error; rewrite a
+    `while` as a `for` (and back); complete a test plan.
+- [ ] **4. Exam programs: A and B (16).** Tiers, floors and caps; repeat until valid, with
+  attempts counted and locked out.
+- [ ] **5. Exam programs: C and D (16).** Building codes from strings, checking a format, your
+  own linear search, the smallest and largest, consecutive runs, moving along a row.
+- [ ] **6. Exam programs: E, F, G and records (16).** Write a subroutine that returns; call
+  subroutines given in a table; grids; dice and games; a `struct` record. Records are also
+  asked in pseudo-code, as the paper asks them.
+- [ ] **7. Final questions (12).** 8 to 11 marks, mixing kinds as the last question does. For
+  example, a game on a board using given subroutines, or a simulation with random numbers and a
+  loop that stops on either of two conditions.
+- [ ] **8. Reading C#.** Generators whose code is printed in C# and run by the interpreter:
+  trace tables (including output inside a loop), the output for an input, the purpose of a
+  program, one subroutine calling another and a third, off-by-one loops. They join the
+  existing CS topics' question banks, so they reach quizzes, worksheets and unit tests
+  without new screens.
+- [ ] **9. Timed sets and print.**
+  - **A Paper 1 coding set:** about 45 marks of tasks from boxes 4 to 7 in 60 minutes, in
+    exam mode, logged like a past paper.
+  - **Print as an exam booklet,** with the indentation grid, for writing on paper.
+  - Spaced review brings back tasks the student marked low.
+  - A line in the parent view: programming marks by kind, and the repeated mistakes.
+- [ ] **10. Beyond GCSE.**
+  - 24 stretch tasks: lists and dictionaries, a class with methods, `TryParse` validation,
+    `try` / `catch`, recursion, writing your own bubble sort and binary search, string
+    splitting.
+  - 8 projects, each built in milestones with tests: hangman, a quiz from a list of
+    questions, noughts and crosses on a grid, a bank account class, stock control with
+    records, a dice game, a text adventure, a grade book.
+  - Projects are meant for a real editor: a one-page guide sets up VS Code and the .NET SDK,
+    and each project names the Learn C# lessons it uses. AQA's A-level Computer Science
+    (7517) can be taken in C#, so this is the bridge to it.
+
+### How each task is checked before it ships
+
+From this pack's own lessons:
+- Every model answer passes all its tests in the interpreter **and** in real `dotnet`.
+- The scheme's marks add up to the task's marks.
+- Every common wrong answer fails at least one test, so the tests can tell it apart. If the
+  "checks > 15 before > 25" answer passes, a boundary test is missing.
+- Boundary tests sit either side of every limit.
+- The task stands alone: everything it needs is in its own text.
+- No string indexing in pseudo-code tasks, and `RETURN` only inside a `SUBROUTINE`.
+- Any claim about what AQA asks or accepts traces to the marking guidance, the teaching guide
+  or a mark scheme.
+- A reviewer agent reads each box against AQA's C# teaching guide.
+- The screens are walked on a phone and a laptop.
+
+### Questions for the owner
+
+1. **Run code in the page?** Recommended: yes, with the interpreter above (box 1 is the
+   biggest single piece of work). The cheaper option is self-marking only, against the
+   lettered scheme and model answer, with no Run or Check. That loses the instant feedback
+   that builds confidence.
+2. **Phone or laptop?** Writing code on a phone is slow even with a key bar. Recommended: the
+   editor works on both, but the page says a laptop is the place for it; on a phone, exam mode
+   is "write it on paper, then mark it".
+3. **Beyond GCSE now or later?** Recommended: after box 9, so the exam strand is complete
+   first.
+4. **Order against the open work.** This is a new section. Nothing else is in progress
+   (section 16 box 3 finished 8 December). Recommended: start box 1 when approved.
+
 ## 3. Product features (not planned)
 
 Checked story by story against the code on 23 September 2026. Of the 46 stories, 10 are
