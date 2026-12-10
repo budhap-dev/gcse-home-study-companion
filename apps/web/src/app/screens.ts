@@ -4,12 +4,13 @@ import { lazy, useSyncExternalStore, type ComponentType, type LazyExoticComponen
  * The screens that are fetched when first opened, not with the app.
  *
  * Home, the subject list, a subject's map, Progress and Settings come with the first
- * download. The rest come in four groups: the screens reached from a topic (the lesson,
+ * download. The rest come in five groups: the screens reached from a topic (the lesson,
  * the quiz, a worksheet), which carry every question type and every diagram between them;
  * the glossary and the search page, which are the first to set maths and bring the library
- * that does it; the reference pages, with their own drawings and tables; and the parent's
- * page. Together that is most of the app's code, and none of it is needed to show Home. A
- * group is fetched when one of its screens is opened, and all four quietly once the app is
+ * that does it; the reference pages, with their own drawings and tables; Computer Science's
+ * C# programming tasks; and the parent's page. Together that is most of the app's code, and
+ * none of it is needed to show Home. A group is fetched when one of its screens is opened,
+ * and all five quietly once the app is
  * idle, so that opening one later waits for nothing.
  */
 type Load = () => Promise<Record<string, unknown>>

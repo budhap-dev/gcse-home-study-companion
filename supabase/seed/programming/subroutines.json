@@ -1,0 +1,322 @@
+{
+  "tasks": [
+    {
+      "id": "count-passes",
+      "title": "Count the passes",
+      "kind": "subroutines",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.10",
+        "3.2.2"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.9",
+        "1.6"
+      ],
+      "scenario": "A teacher types in test marks one at a time and wants to know how many students passed. The pass mark changes from test to test. The marks are whole numbers from 0 upwards, and the teacher enters -1 when there are no more.",
+      "requirements": [
+        "write a subroutine with the identifier `countPasses`",
+        "it has one parameter: the pass mark for this test",
+        "it gets the user to enter marks until they enter -1, which is not a mark and is not counted",
+        "it counts how many of the marks are at or above the pass mark",
+        "it returns the count."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite (condition-controlled) loop, or similar."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a subroutine called `countPasses` with one integer parameter and an integer return type."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for getting a new mark each time round and stopping when -1 is entered, without counting the -1."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting the marks at or above the parameter."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for returning the count after the loop (not outputting it)."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "You do not know how many marks are coming, so the loop runs until -1 turns up. Get the first mark before the loop and the next one at the end of it, so the -1 is never counted. The count goes back with `return`.",
+        "int countPasses(int passMark)\n{\n   int passes = 0;\n   int mark = Convert.ToInt32(Console.ReadLine());\n   while (mark != ___)\n   {\n      if (mark ___)\n      {\n         passes = passes + 1;\n      }\n      mark = ___;\n   }\n   ___\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "39",
+            "40",
+            "75",
+            "-1"
+          ],
+          "output": [],
+          "call": "countPasses(40)",
+          "returns": "2"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "40",
+            "-1"
+          ],
+          "output": [],
+          "call": "countPasses(40)",
+          "returns": "1",
+          "note": "a mark equal to the pass mark passes"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "39",
+            "-1"
+          ],
+          "output": [],
+          "call": "countPasses(40)",
+          "returns": "0",
+          "note": "one below the pass mark fails"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "-1"
+          ],
+          "output": [],
+          "call": "countPasses(50)",
+          "returns": "0",
+          "note": "no marks at all: the count is 0"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "55",
+            "61",
+            "80",
+            "90",
+            "-1"
+          ],
+          "output": [],
+          "call": "countPasses(60)",
+          "returns": "3",
+          "note": "a different pass mark"
+        }
+      ],
+      "model": "int countPasses(int passMark) // @C\n{\n   int passes = 0;\n   int mark = Convert.ToInt32(Console.ReadLine()); // @D\n   while (mark != -1) // @B,D\n   {\n      if (mark >= passMark) // @E\n      {\n         passes = passes + 1; // @E\n      }\n      mark = Convert.ToInt32(Console.ReadLine()); // @D\n   }\n   return passes; // @F\n}",
+      "wrong": [
+        {
+          "code": "void countPasses(int passMark)\n{\n   int passes = 0;\n   int mark = Convert.ToInt32(Console.ReadLine());\n   while (mark != -1)\n   {\n      if (mark >= passMark)\n      {\n         passes = passes + 1;\n      }\n      mark = Convert.ToInt32(Console.ReadLine());\n   }\n   Console.WriteLine(passes);\n}",
+          "loses": [
+            "C",
+            "F"
+          ],
+          "mistake": "output-vs-return",
+          "compiles": false,
+          "why": "The task says *returns*. Printing the count is not returning it: a `void` subroutine gives nothing back, so `int n = countPasses(40);` will not even compile. The examiner reports name this every year."
+        },
+        {
+          "code": "int countPasses(int passMark)\n{\n   int passes = 0;\n   int mark = Convert.ToInt32(Console.ReadLine());\n   while (mark != -1)\n   {\n      if (mark > passMark)\n      {\n         passes = passes + 1;\n      }\n      mark = Convert.ToInt32(Console.ReadLine());\n   }\n   return passes;\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "boundary",
+          "why": "“At or above the pass mark” includes the pass mark itself, so it is `>=`. With `>` a student who scores exactly the pass mark is counted as a fail."
+        }
+      ],
+      "mistakes": [
+        "output-vs-return",
+        "boundary",
+        "no-convert",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "seat-booking",
+      "title": "Book a seat",
+      "kind": "subroutines",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.10",
+        "3.2.2",
+        "3.2.7"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.9",
+        "1.6"
+      ],
+      "scenario": "A small theatre has rows numbered 1 to 3 and seats numbered 1 to 4 in each row. The program uses two subroutines that are already written.",
+      "subroutines": [
+        {
+          "signature": "isFree(row, seat)",
+          "purpose": "Returns `true` if the seat in that row is not booked yet. Otherwise returns `false`."
+        },
+        {
+          "signature": "book(row, seat)",
+          "purpose": "Books the seat in that row. Returns nothing."
+        }
+      ],
+      "support": "bool[,] taken = { { false, true, false, false }, { false, false, false, false }, { true, true, false, false } };\nbool isFree(int row, int seat)\n{\n   return !taken[row - 1, seat - 1];\n}\nvoid book(int row, int seat)\n{\n   taken[row - 1, seat - 1] = true;\n}",
+      "requirements": [
+        "get the user to enter a row number",
+        "while the row number is not 0: get the user to enter a seat number; if that seat is free, book it and output `Booked`, otherwise output `Taken`; then get the next row number",
+        "stop when the user enters 0 for the row, without asking for a seat",
+        "you must use the subroutines `isFree` and `book`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting a new row number each time round, before a seat is asked for."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a loop that stops when the row number is 0, with no seat asked for then."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for getting the seat number inside the loop."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for calling `isFree(row, seat)` in a condition, with the row and seat the user entered."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for calling `book(row, seat)` and outputting `Booked` only when the seat is free, and `Taken` otherwise."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Read the row before the loop and again at the bottom of it, so the loop test always sees the newest row. `isFree` gives true or false, so it can be the `if` condition itself.",
+        "int row = Convert.ToInt32(Console.ReadLine());\nwhile (row != ___)\n{\n   int seat = Convert.ToInt32(Console.ReadLine());\n   if (isFree(___, ___))\n   {\n      ___\n      Console.WriteLine(\"Booked\");\n   }\n   else\n   {\n      Console.WriteLine(\"Taken\");\n   }\n   row = ___;\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "2",
+            "3",
+            "0"
+          ],
+          "output": [
+            "Booked"
+          ],
+          "note": "row 2, seat 3 starts free"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "1",
+            "2",
+            "0"
+          ],
+          "output": [
+            "Taken"
+          ],
+          "note": "row 1, seat 2 starts booked"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "2",
+            "1",
+            "2",
+            "1",
+            "0"
+          ],
+          "output": [
+            "Booked",
+            "Taken"
+          ],
+          "note": "the same seat twice: booked, then taken"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [],
+          "note": "0 at once: no seat is asked for and nothing is output"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "3",
+            "4",
+            "3",
+            "1",
+            "0"
+          ],
+          "output": [
+            "Booked",
+            "Taken"
+          ],
+          "note": "the last seat of the last row, then the first"
+        }
+      ],
+      "model": "int row = Convert.ToInt32(Console.ReadLine()); // @C\nwhile (row != 0) // @B,D\n{\n   int seat = Convert.ToInt32(Console.ReadLine()); // @E\n   if (isFree(row, seat)) // @F\n   {\n      book(row, seat); // @G\n      Console.WriteLine(\"Booked\"); // @G\n   }\n   else\n   {\n      Console.WriteLine(\"Taken\"); // @G\n   }\n   row = Convert.ToInt32(Console.ReadLine()); // @C\n}",
+      "wrong": [
+        {
+          "code": "int row = Convert.ToInt32(Console.ReadLine());\nwhile (row != 0)\n{\n   int seat = Convert.ToInt32(Console.ReadLine());\n   book(row, seat);\n   Console.WriteLine(\"Booked\");\n   row = Convert.ToInt32(Console.ReadLine());\n}",
+          "loses": [
+            "F",
+            "G"
+          ],
+          "mistake": "given-not-used",
+          "why": "Without `isFree`, a booked seat is booked again and called `Booked`. The task gives the subroutine and says to use it: in 2024 many students lost marks by not using the ones given."
+        },
+        {
+          "code": "int row = Convert.ToInt32(Console.ReadLine());\nwhile (row != 0)\n{\n   int seat = Convert.ToInt32(Console.ReadLine());\n   if (isFree(row, seat))\n   {\n      book(row, seat);\n      Console.WriteLine(\"Booked\");\n   }\n   else\n   {\n      Console.WriteLine(\"Taken\");\n   }\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The row is read once, before the loop, and never again, so the loop can never see a 0: it asks for seats for ever. Read the next row at the end of the loop."
+        }
+      ],
+      "mistakes": [
+        "given-not-used",
+        "no-loop",
+        "missed-requirement",
+        "output-placement"
+      ]
+    }
+  ]
+}

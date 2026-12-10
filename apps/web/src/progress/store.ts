@@ -107,7 +107,7 @@ export interface ActivityRecord {
 }
 
 /** Every kind of study screen, for time spent. The marked ones and the unmarked ones together. */
-export type StudyKind = 'lesson' | 'quiz' | 'worksheet' | 'review' | 'recap' | 'flashcards' | 'cheat-sheet' | 'why' | 'exam-technique'
+export type StudyKind = 'lesson' | 'quiz' | 'worksheet' | 'review' | 'recap' | 'flashcards' | 'cheat-sheet' | 'why' | 'exam-technique' | 'programming'
 
 /** Where a minute of study was spent. `topicId` is absent on the subject-wide exam technique page. */
 export interface StudyPlace {
@@ -166,6 +166,28 @@ export interface PastPaperLog {
   removed?: boolean
 }
 
+/**
+ * A C# programming task the student marked (section 17): the letters of the scheme they ticked,
+ * whether their program gave every row of the hand-check table, the score that makes, and the
+ * examiner-report mistakes they said they made. Each marking is its own entry, oldest first, so
+ * the page can show the latest score and count mistakes across tasks.
+ */
+export interface ProgrammingLog {
+  id: string
+  taskId: string
+  /** The task's home topic, for minutes and the parent's view. */
+  topicId: string
+  ticked: string[]
+  worked: boolean
+  score: number
+  marks: number
+  mistakes: string[]
+  /** ISO time it was marked. */
+  at: string
+  /** Taken back: kept, so a device that still has it does not bring it back. */
+  removed?: boolean
+}
+
 export interface ProgressState {
   attempts: AttemptRecord[]
   lessons: Record<string, LessonRecord>
@@ -208,6 +230,8 @@ export interface ProgressState {
   targets: Record<string, TargetGrade>
   /** Board past papers the student has logged a score for (box 6), oldest first. */
   pastPapers: PastPaperLog[]
+  /** C# programming tasks the student has marked (section 17), oldest first. */
+  programming: ProgrammingLog[]
 }
 
 export interface TargetGrade {
@@ -271,7 +295,7 @@ const OLD_DEFAULT_WEEKLY_GOAL = 180
 const clampDailyGoal = (m: number) => Math.max(10, Math.min(240, Math.round(m)))
 
 export function emptyState(): ProgressState {
-  return { attempts: [], lessons: {}, activities: [], minutes: {}, time: {}, dailyGoalMinutes: DEFAULT_DAILY_GOAL, daysOff: [], badges: {}, milestones: {}, deeds: {}, profile: {}, targets: {}, pastPapers: [] }
+  return { attempts: [], lessons: {}, activities: [], minutes: {}, time: {}, dailyGoalMinutes: DEFAULT_DAILY_GOAL, daysOff: [], badges: {}, milestones: {}, deeds: {}, profile: {}, targets: {}, pastPapers: [], programming: [] }
 }
 
 /**
@@ -287,7 +311,7 @@ export function fromStored(stored: Partial<ProgressState> & { goalMinutes?: numb
   return {
     ...emptyState(), ...rest,
     // A state written before these existed has none, and every reader iterates them.
-    activities: rest.activities ?? [], time: rest.time ?? {}, milestones: rest.milestones ?? {}, deeds: rest.deeds ?? {}, targets: rest.targets ?? {}, pastPapers: rest.pastPapers ?? [],
+    activities: rest.activities ?? [], time: rest.time ?? {}, milestones: rest.milestones ?? {}, deeds: rest.deeds ?? {}, targets: rest.targets ?? {}, pastPapers: rest.pastPapers ?? [], programming: rest.programming ?? [],
     dailyGoalMinutes: daily,
     profile: withoutSubjects(rest.profile),
   }
@@ -477,6 +501,20 @@ export function logPastPaper(entry: Omit<PastPaperLog, 'id' | 'at'>, at = new Da
 export function removePastPaper(id: string) {
   const state = getState()
   replaceState({ ...state, pastPapers: state.pastPapers.map((x) => (x.id === id ? { ...x, removed: true } : x)) })
+}
+
+/** Records a marked programming task (section 17). */
+export function logProgramming(entry: Omit<ProgrammingLog, 'id' | 'at'>, at = new Date().toISOString()): ProgrammingLog {
+  const log: ProgrammingLog = { ...entry, id: crypto.randomUUID(), at }
+  const state = getState()
+  replaceState({ ...state, programming: [...state.programming, log] })
+  return log
+}
+
+/** Takes a marking back; it stays, marked, so a merge does not restore it. */
+export function removeProgramming(id: string) {
+  const state = getState()
+  replaceState({ ...state, programming: state.programming.map((x) => (x.id === id ? { ...x, removed: true } : x)) })
 }
 
 export function setDailyGoal(minutes: number) {
