@@ -1,0 +1,580 @@
+{
+  "items": [
+    {
+      "id": "whole-number-division",
+      "title": "Divide two whole numbers",
+      "specPoints": [
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "question": {
+        "id": "whole-number-division",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nConsole.WriteLine(17 / 5);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "integer division",
+        "calculator": "non-calculator",
+        "solution": "Both numbers are `int`s, so `/` gives a whole number and throws the remainder away: 17 ÷ 5 is 3 remainder 2, so it prints **3**. This is what AQA's pseudo-code writes as `DIV`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "3"
+          }
+        ],
+        "answer": 3,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "Console.WriteLine(17 / 5);",
+        "output": [
+          "3"
+        ]
+      },
+      "mistake": "whole-division"
+    },
+    {
+      "id": "remainder",
+      "title": "The remainder",
+      "specPoints": [
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "question": {
+        "id": "remainder",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nConsole.WriteLine(17 % 5);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "modulus",
+        "calculator": "non-calculator",
+        "solution": "`%` gives the remainder after dividing: 17 ÷ 5 is 3 remainder **2**. This is AQA pseudo-code's `MOD`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "2"
+          }
+        ],
+        "answer": 2,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "Console.WriteLine(17 % 5);",
+        "output": [
+          "2"
+        ]
+      },
+      "mistake": "whole-division"
+    },
+    {
+      "id": "decimal-division",
+      "title": "Divide with a decimal",
+      "specPoints": [
+        "3.2.3",
+        "3.2.1"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "question": {
+        "id": "decimal-division",
+        "type": "multiple-choice",
+        "prompt": "What does this print?\n\n```csharp\nConsole.WriteLine(17.0 / 5);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "real division",
+        "calculator": "non-calculator",
+        "solution": "`17.0` is a `double`, so the division keeps its decimals: 17 ÷ 5 = **3.4**. One `double` in a division is enough; `17 / 5` with two `int`s would print 3.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "3.4"
+          }
+        ],
+        "options": [
+          "3.4",
+          "3",
+          "2",
+          "3.5"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "code": "Console.WriteLine(17.0 / 5);",
+        "output": [
+          "3.4"
+        ]
+      },
+      "mistake": "whole-division"
+    },
+    {
+      "id": "even-or-odd",
+      "title": "Even or odd",
+      "specPoints": [
+        "3.2.3",
+        "3.2.4"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "question": {
+        "id": "even-or-odd",
+        "type": "short-text",
+        "prompt": "This should print `Even` for an even number and `Odd` for an odd one. What goes in the gap?\n\n```csharp\nint n = Convert.ToInt32(Console.ReadLine());\nif (n ___ 2 == 0)\n{\n   Console.WriteLine(\"Even\");\n}\nelse\n{\n   Console.WriteLine(\"Odd\");\n}\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "testing for even numbers",
+        "calculator": "non-calculator",
+        "solution": "An even number leaves no remainder when it is divided by 2, and `%` gives the remainder: `n % 2 == 0` is true for 4, 10 and 0, and false for 7. With `/`, `4 / 2` is 2, not 0, so 4 would be called odd.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`%`"
+          }
+        ],
+        "accepted": [
+          "%"
+        ]
+      },
+      "run": {
+        "code": "int n = Convert.ToInt32(Console.ReadLine());\nif (n ___ 2 == 0)\n{\n   Console.WriteLine(\"Even\");\n}\nelse\n{\n   Console.WriteLine(\"Odd\");\n}",
+        "input": [
+          "4"
+        ],
+        "output": [
+          "Even"
+        ]
+      },
+      "mistake": "whole-division",
+      "wrongFills": [
+        "/"
+      ]
+    },
+    {
+      "id": "precedence",
+      "title": "Which comes first",
+      "specPoints": [
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "question": {
+        "id": "precedence",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nConsole.WriteLine(2 + 3 * 4);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "order of operations",
+        "calculator": "non-calculator",
+        "solution": "Multiplication comes before addition, as in maths: 3 × 4 = 12, then 2 + 12 = **14**. Brackets change the order: `(2 + 3) * 4` is 20.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "14"
+          }
+        ],
+        "answer": 14,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "Console.WriteLine(2 + 3 * 4);",
+        "output": [
+          "14"
+        ]
+      }
+    },
+    {
+      "id": "hours-and-minutes",
+      "title": "Hours and minutes",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.3",
+        "3.2.7"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "scenario": "A film's running time is kept in minutes. A cinema's website shows it in hours and minutes.",
+      "requirements": [
+        "work out the whole hours and the minutes left over, using `/` and `%`",
+        "output them in the form `2 h 15 min`, which is what 135 minutes should give."
+      ],
+      "values": [
+        {
+          "name": "minutes",
+          "type": "int",
+          "about": "the running time in minutes, such as `135`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for `minutes / 60` for the hours and `minutes % 60` for the minutes left over."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for outputting both in the form `2 h 15 min`."
+          }
+        ]
+      },
+      "hints": [
+        "How many whole 60s fit into the minutes is `/`; what is left over is `%`.",
+        "int hours = minutes ___ 60;\nint left = minutes ___ 60;\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "minutes": "135"
+          },
+          "input": [],
+          "output": [
+            "2 h 15 min"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "minutes": "200"
+          },
+          "input": [],
+          "output": [
+            "3 h 20 min"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "minutes": "60"
+          },
+          "input": [],
+          "output": [
+            "1 h 0 min"
+          ],
+          "note": "exactly one hour"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "minutes": "59"
+          },
+          "input": [],
+          "output": [
+            "0 h 59 min"
+          ],
+          "note": "one minute short of an hour"
+        }
+      ],
+      "model": "int hours = minutes / 60; // @A\nint left = minutes % 60; // @A\nConsole.WriteLine(hours + \" h \" + left + \" min\"); // @B",
+      "alternative": {
+        "code": "Console.WriteLine($\"{minutes / 60} h {minutes % 60} min\");",
+        "note": "The sums can go straight inside the braces of an interpolated string."
+      },
+      "wrong": [
+        {
+          "code": "Console.WriteLine(minutes % 60 + \" h \" + minutes / 60 + \" min\");",
+          "loses": [
+            "A"
+          ],
+          "mistake": "whole-division",
+          "why": "`/` gives how many whole 60s there are, and `%` gives what is left over. Swapped, 135 minutes prints `15 h 2 min`."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "join"
+      ]
+    },
+    {
+      "id": "dice-roll",
+      "title": "Roll a dice",
+      "specPoints": [
+        "3.2.9"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.10"
+      ],
+      "question": {
+        "id": "dice-roll",
+        "type": "multiple-choice",
+        "prompt": "`rGen` is a `Random` object. A game rolls a dice: a whole number from 1 to 6, each as likely as the others. Which fills the gap?\n\n```csharp\nint roll = rGen.Next(___);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "random numbers in a range",
+        "calculator": "non-calculator",
+        "solution": "`rGen.Next(a, b)` gives a whole number from `a` up to, **but not including**, `b`. For 1 to 6, `b` has to be one more than 6: `rGen.Next(1, 7)`. `rGen.Next(1, 6)` never rolls a 6, and `rGen.Next(6)` gives 0 to 5.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`1, 7`"
+          }
+        ],
+        "options": [
+          "`1, 7`",
+          "`1, 6`",
+          "`0, 6`",
+          "`6`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "Random rGen = new Random(8525);\nint lowest = 100;\nint highest = 0;\nfor (int t = 0; t < 2000; t++)\n{",
+        "code": "int roll = rGen.Next(___);",
+        "after": "   lowest = Math.Min(lowest, roll);\n   highest = Math.Max(highest, roll);\n}\nConsole.WriteLine(lowest + \" to \" + highest);",
+        "output": [
+          "1 to 6"
+        ]
+      },
+      "mistake": "random-bounds"
+    },
+    {
+      "id": "random-question-number",
+      "title": "A random number from 10 to 20",
+      "specPoints": [
+        "3.2.9"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.10"
+      ],
+      "question": {
+        "id": "random-question-number",
+        "type": "numeric",
+        "prompt": "A quiz picks a question number from 10 to 20, both included, at random. `rGen` is a `Random` object. What number goes in the gap?\n\n```csharp\nint pick = rGen.Next(10, ___);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "random numbers in a range",
+        "calculator": "non-calculator",
+        "solution": "The second number is never returned, so it must be one more than the largest number wanted: 20 + 1 = **21**. `rGen.Next(10, 20)` would never pick question 20.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "21"
+          }
+        ],
+        "answer": 21,
+        "tolerance": 0
+      },
+      "run": {
+        "setup": "Random rGen = new Random(8525);\nint lowest = 100;\nint highest = 0;\nfor (int t = 0; t < 2000; t++)\n{",
+        "code": "int pick = rGen.Next(10, ___);",
+        "after": "   lowest = Math.Min(lowest, pick);\n   highest = Math.Max(highest, pick);\n}\nConsole.WriteLine(lowest + \" to \" + highest);",
+        "output": [
+          "10 to 20"
+        ]
+      },
+      "mistake": "random-bounds",
+      "wrongFills": [
+        "20"
+      ]
+    },
+    {
+      "id": "cars-needed",
+      "title": "Cars for a trip",
+      "rung": "blocks",
+      "marks": 3,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.3",
+        "3.2.2"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "A youth club is taking its members on a trip. Each car holds 4 members, and no one is left behind, so a car that is only partly full still counts.",
+      "requirements": [
+        "work out how many cars are needed",
+        "output the number of cars."
+      ],
+      "values": [
+        {
+          "name": "members",
+          "type": "int",
+          "about": "how many members are going, such as `9`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for dividing by 4 with whole-number division (`/` on two `int`s)."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for one more car when there is a remainder (`members % 4 > 0`), and only then."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for outputting the number of cars."
+          }
+        ]
+      },
+      "hints": [
+        "`/` on two `int`s rounds down; `%` tells you whether anyone is left over.",
+        "int cars = members ___ 4;\nif (members ___ 4 > 0)\n{\n   cars = ___;\n}\nConsole.WriteLine(cars);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "members": "9"
+          },
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "note": "one member over two full cars"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "members": "8"
+          },
+          "input": [],
+          "output": [
+            "2"
+          ],
+          "note": "exactly two full cars"
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "members": "1"
+          },
+          "input": [],
+          "output": [
+            "1"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "members": "0"
+          },
+          "input": [],
+          "output": [
+            "0"
+          ],
+          "note": "nobody going"
+        }
+      ],
+      "model": "int cars = members / 4; // @A\nif (members % 4 > 0) // @B\n{\n   cars = cars + 1; // @B\n}\nConsole.WriteLine(cars); // @C",
+      "alternative": {
+        "code": "int cars = (members + 3) / 4;\nConsole.WriteLine(cars);",
+        "note": "Adding 3 before dividing by 4 rounds any remainder up in one step."
+      },
+      "wrong": [
+        {
+          "code": "int cars = members / 4;\nConsole.WriteLine(cars);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Whole-number division rounds down, so 9 members gives 2 cars and leaves one member behind."
+        },
+        {
+          "code": "int cars = members / 4 + 1;\nConsole.WriteLine(cars);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "boundary",
+          "why": "Always adding a car is right for 9 members but wrong for 8, who fit exactly into 2 cars."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "boundary",
+        "whole-division"
+      ]
+    },
+    {
+      "id": "mean-of-two",
+      "title": "A mean that loses its half",
+      "specPoints": [
+        "3.2.3",
+        "3.2.1"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "question": {
+        "id": "mean-of-two",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\ndouble average = (5 + 6) / 2;\nConsole.WriteLine(average);\n```",
+        "marks": 1,
+        "gradeBand": "8-9",
+        "skill": "integer division",
+        "calculator": "non-calculator",
+        "solution": "`5 + 6` and `2` are all `int`s, so `11 / 2` is whole-number division: 5, with the remainder thrown away. Only then is 5 put into the `double`, too late to get the half back. To keep it, make one number a `double`: `(5 + 6) / 2.0` gives 5.5.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "5"
+          }
+        ],
+        "answer": 5,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "double average = (5 + 6) / 2;\nConsole.WriteLine(average);",
+        "output": [
+          "5"
+        ]
+      },
+      "mistake": "whole-division"
+    }
+  ]
+}

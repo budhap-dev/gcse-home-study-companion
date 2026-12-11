@@ -1,0 +1,637 @@
+{
+  "items": [
+    {
+      "id": "string-in-an-int",
+      "title": "Why it will not compile",
+      "specPoints": [
+        "3.2.1",
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.2",
+        "1.11"
+      ],
+      "question": {
+        "id": "string-in-an-int",
+        "type": "multiple-choice",
+        "prompt": "This line will not compile:\n\n```csharp\nint count = \"5\";\n```\n\nWhy not?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "finding an error",
+        "calculator": "non-calculator",
+        "solution": "The quote marks make `\"5\"` text. C# will not put text into an `int` unless it is told to convert it: `int count = 5;`, or `int count = Convert.ToInt32(\"5\");`. The compiler refuses the line before the program can run at all.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "a string cannot be stored in an int"
+          }
+        ],
+        "options": [
+          "`\"5\"` is text, a `string`, and a `string` cannot be stored in an `int`",
+          "`count` is a word C# keeps for itself, so it cannot be used as a name",
+          "A variable has to be declared on one line and given its value on the next",
+          "A line that gives a variable a value must also print it to the screen"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "code": "int count = \"5\";",
+        "compiles": false
+      },
+      "mistake": "wrong-type"
+    },
+    {
+      "id": "mean-logic-error",
+      "title": "A mean that comes out too big",
+      "specPoints": [
+        "3.2.3",
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.11"
+      ],
+      "question": {
+        "id": "mean-logic-error",
+        "type": "multiple-choice",
+        "prompt": "This should print the mean of three test marks, the `int`s `a`, `b` and `c`. For the marks 6, 6 and 9 it prints 15 instead of 7.\n\n```csharp\ndouble mean = a + b + c / 3;\nConsole.WriteLine(mean);\n```\n\nWhat is wrong?",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "finding a logic error",
+        "calculator": "non-calculator",
+        "solution": "Division comes before addition, so this works out 6 + 6 + (9 ÷ 3) = 6 + 6 + 3 = 15. Brackets make the sum happen first: `(a + b + c) / 3`. This is a logic error: the program runs, but gives the wrong answer. With `int` marks, `(a + b + c) / 3.0` also keeps any decimals.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "the brackets"
+          }
+        ],
+        "options": [
+          "Only `c` is divided by 3: the sum needs brackets, `(a + b + c) / 3`",
+          "It should divide by 2, as there are only two `+` signs in the sum",
+          "`mean` should have been an `int`, since every mark is an `int`",
+          "Each mark needs `Convert.ToDouble` before it can be added up"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "int a = 6;\nint b = 6;\nint c = 9;",
+        "code": "double mean = a + b + c / 3;\nConsole.WriteLine(mean);",
+        "output": [
+          "15"
+        ],
+        "answer": "stated"
+      }
+    },
+    {
+      "id": "count-the-votes",
+      "title": "Count the votes",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "count-the-votes",
+        "type": "short-text",
+        "prompt": "This program counts the `Y` votes among the 5 votes typed in. What one statement goes in the gap?\n\n```csharp\nint yes = 0;\nfor (int i = 0; i < 5; i++)\n{\n   string vote = Console.ReadLine();\n   if (vote == \"Y\")\n   {\n      ___;\n   }\n}\nConsole.WriteLine(yes);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "filling a gap",
+        "calculator": "non-calculator",
+        "solution": "Each `Y` adds one to the count: `yes = yes + 1;`, or either short form, `yes++;` or `yes += 1;`. `yes = 1` would set the count back to 1 each time, and `yes + 1` on its own works out a number and does nothing with it, so it will not compile.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`yes = yes + 1` or `yes++`"
+          }
+        ],
+        "accepted": [
+          "yes = yes + 1",
+          "yes++",
+          "yes += 1",
+          "++yes",
+          "yes = 1 + yes"
+        ]
+      },
+      "run": {
+        "code": "int yes = 0;\nfor (int i = 0; i < 5; i++)\n{\n   string vote = Console.ReadLine();\n   if (vote == \"Y\")\n   {\n      ___;\n   }\n}\nConsole.WriteLine(yes);",
+        "input": [
+          "Y",
+          "N",
+          "Y",
+          "Y",
+          "N"
+        ],
+        "output": [
+          "3"
+        ]
+      },
+      "wrongFills": [
+        "yes + 1",
+        "yes = 1"
+      ]
+    },
+    {
+      "id": "while-to-for",
+      "title": "Rewrite a while loop",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "scenario": "This loop prints the square numbers from 1 × 1 up to `n` × `n`:\n\n```csharp\nint i = 1;\nwhile (i <= n)\n{\n   Console.WriteLine(i * i);\n   i = i + 1;\n}\n```",
+      "requirements": [
+        "rewrite the code above using a `for` loop instead of a `while` loop, so that it prints exactly the same."
+      ],
+      "values": [
+        {
+          "name": "n",
+          "type": "int",
+          "about": "how many squares to print"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a `for` loop with `i` starting at 1, running while `i <= n`, and going up by 1."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for outputting `i * i` inside it, with no other change to `i`."
+          }
+        ]
+      },
+      "hints": [
+        "A `for` loop's brackets hold the three parts the `while` loop has on separate lines: where `i` starts, the test, and the step.",
+        "for (int i = ___; i ___ n; ___)\n{\n   Console.WriteLine(i * i);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "n": "5"
+          },
+          "input": [],
+          "output": [
+            "1",
+            "4",
+            "9",
+            "16",
+            "25"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "n": "1"
+          },
+          "input": [],
+          "output": [
+            "1"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "n": "0"
+          },
+          "input": [],
+          "output": [],
+          "note": "the while loop prints nothing"
+        }
+      ],
+      "model": "for (int i = 1; i <= n; i++) // @A\n{\n   Console.WriteLine(i * i); // @B\n}",
+      "wrong": [
+        {
+          "code": "for (int i = 1; i < n; i++)\n{\n   Console.WriteLine(i * i);\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "off-by-one",
+          "why": "The `while` loop tests `i <= n`. With `<` the last square, `n` × `n`, is never printed."
+        },
+        {
+          "code": "for (int i = 1; i <= n; i++)\n{\n   Console.WriteLine(i * i);\n   i = i + 1;\n}",
+          "loses": [
+            "B"
+          ],
+          "mistake": "off-by-one",
+          "why": "The `for` loop already adds 1 to `i`. Keeping `i = i + 1` adds 2 each pass, so only 1, 9 and 25 are printed."
+        }
+      ],
+      "mistakes": [
+        "off-by-one"
+      ]
+    },
+    {
+      "id": "for-to-while",
+      "title": "Rewrite a for loop",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "scenario": "This loop counts down in twos from `start`:\n\n```csharp\nfor (int i = start; i > 0; i = i - 2)\n{\n   Console.WriteLine(i);\n}\n```",
+      "requirements": [
+        "rewrite the code above using a `while` loop instead of a `for` loop, so that it prints exactly the same."
+      ],
+      "values": [
+        {
+          "name": "start",
+          "type": "int",
+          "about": "the number to count down from"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for setting `i` to `start` before the loop, and a `while` condition of `i > 0`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for printing `i` and then taking 2 off it, inside the loop."
+          }
+        ]
+      },
+      "hints": [
+        "The step happens at the end of each pass of a `for` loop, after the body: put it last inside the `while`.",
+        "int i = ___;\nwhile (i ___ 0)\n{\n   Console.WriteLine(i);\n   ___;\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "start": "10"
+          },
+          "input": [],
+          "output": [
+            "10",
+            "8",
+            "6",
+            "4",
+            "2"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "start": "9"
+          },
+          "input": [],
+          "output": [
+            "9",
+            "7",
+            "5",
+            "3",
+            "1"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "start": "1"
+          },
+          "input": [],
+          "output": [
+            "1"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "start": "0"
+          },
+          "input": [],
+          "output": [],
+          "note": "the for loop prints nothing"
+        }
+      ],
+      "model": "int i = start; // @A\nwhile (i > 0) // @A\n{\n   Console.WriteLine(i); // @B\n   i = i - 2; // @B\n}",
+      "wrong": [
+        {
+          "code": "int i = start;\nwhile (i > 0)\n{\n   i = i - 2;\n   Console.WriteLine(i);\n}",
+          "loses": [
+            "B"
+          ],
+          "mistake": "output-placement",
+          "why": "Taking 2 off before printing skips the first number and prints one too low: 10 gives 8, 6, 4, 2 and 0."
+        },
+        {
+          "code": "int i = start;\nwhile (i >= 0)\n{\n   Console.WriteLine(i);\n   i = i - 2;\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "off-by-one",
+          "why": "The `for` loop stops when `i` is no longer more than 0. With `>=`, starting from 10 prints a 0 as well."
+        }
+      ],
+      "mistakes": [
+        "output-placement",
+        "off-by-one"
+      ]
+    },
+    {
+      "id": "boundary-pair",
+      "title": "Boundary test data",
+      "specPoints": [
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming"
+      ],
+      "learn": [],
+      "question": {
+        "id": "boundary-pair",
+        "type": "multiple-choice",
+        "prompt": "A club's program accepts ages from 11 to 16, both included. Which pair of test values checks the boundary at the top of the range?",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "boundary data",
+        "calculator": "non-calculator",
+        "solution": "Boundary data sits on either side of a limit: the last value that should be accepted, 16, and the first that should be rejected, 17. A program written with `age < 16` by mistake would pass a test of 15, but fail the test of 16.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "16 and 17"
+          }
+        ],
+        "options": [
+          "16 and 17",
+          "15 and 16",
+          "11 and 16",
+          "17 and 100"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "mistake": "boundary"
+    },
+    {
+      "id": "erroneous-data",
+      "title": "Erroneous test data",
+      "specPoints": [
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming"
+      ],
+      "learn": [],
+      "question": {
+        "id": "erroneous-data",
+        "type": "multiple-choice",
+        "prompt": "A club's program accepts ages from 11 to 16, typed in as whole numbers. Which value is erroneous data, which the program should reject?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "erroneous data",
+        "calculator": "non-calculator",
+        "solution": "`twelve` is the wrong type of data: words, where a whole number was expected. The program should reject it without crashing. 12 is normal data, and 11 and 16 are boundary values that should be accepted.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`twelve`"
+          }
+        ],
+        "options": [
+          "`twelve`",
+          "`12`",
+          "`16`",
+          "`11`"
+        ],
+        "correct": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "test-plan-row",
+      "title": "Complete a test plan",
+      "specPoints": [
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "test-plan-row",
+        "type": "short-text",
+        "prompt": "This program checks an age for a club that takes ages 11 to 16. Complete the test plan: what should it output when `17` is entered?\n\n```csharp\nint age = Convert.ToInt32(Console.ReadLine());\nif (age >= 11 && age <= 16)\n{\n   Console.WriteLine(\"Accepted\");\n}\nelse\n{\n   Console.WriteLine(\"Rejected\");\n}\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "expected results",
+        "calculator": "non-calculator",
+        "solution": "17 is one more than the top of the range, so `age <= 16` is false, and the `else` runs: **Rejected**. In a test plan this row is boundary data, the first value outside the range.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`Rejected`"
+          }
+        ],
+        "accepted": [
+          "Rejected"
+        ]
+      },
+      "run": {
+        "code": "int age = Convert.ToInt32(Console.ReadLine());\nif (age >= 11 && age <= 16)\n{\n   Console.WriteLine(\"Accepted\");\n}\nelse\n{\n   Console.WriteLine(\"Rejected\");\n}",
+        "input": [
+          "17"
+        ],
+        "output": [
+          "Rejected"
+        ]
+      },
+      "mistake": "boundary"
+    },
+    {
+      "id": "largest-from-zero",
+      "title": "A largest value that is not there",
+      "specPoints": [
+        "3.2.6",
+        "3.2.11"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.7",
+        "1.11"
+      ],
+      "question": {
+        "id": "largest-from-zero",
+        "type": "multiple-choice",
+        "prompt": "This should print the largest value in the array `temps`. For `{ -3, -8, -1 }` it prints `0`.\n\n```csharp\nint largest = 0;\nfor (int i = 0; i < temps.Length; i++)\n{\n   if (temps[i] > largest)\n   {\n      largest = temps[i];\n   }\n}\nConsole.WriteLine(largest);\n```\n\nWhich change fixes it?",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "finding a logic error",
+        "calculator": "non-calculator",
+        "solution": "No temperature is above 0, so `largest` never changes from the 0 it started at, a value that is not in the array. Starting from the first item, `temps[0]`, means the answer is always one of the values: here −1. The loop can then start at 1, but starting at 0 does no harm.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "start with `temps[0]`"
+          }
+        ],
+        "options": [
+          "Start with `int largest = temps[0];`",
+          "Change `>` to `>=` in the `if`",
+          "Change `i < temps.Length` to `i <= temps.Length`",
+          "Start the loop at `i = 1` instead of 0"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "int[] temps = { -3, -8, -1 };",
+        "code": "int largest = 0;\nfor (int i = 0; i < temps.Length; i++)\n{\n   if (temps[i] > largest)\n   {\n      largest = temps[i];\n   }\n}\nConsole.WriteLine(largest);",
+        "output": [
+          "0"
+        ],
+        "answer": "stated"
+      },
+      "mistake": "start-at-zero"
+    },
+    {
+      "id": "fix-two-errors",
+      "title": "Fix two syntax errors",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.11",
+        "3.2.7"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.3",
+        "1.11"
+      ],
+      "scenario": "A student wrote this to print `Pass` when `score` is over 50, but it has two syntax errors, so it will not compile:\n\n```csharp\nif (score > 50)\n{\n   Console.Writeline(\"Pass\")\n}\n```",
+      "requirements": [
+        "rewrite the code so that it compiles, and prints `Pass` when `score` is over 50."
+      ],
+      "values": [
+        {
+          "name": "score",
+          "type": "int",
+          "about": "a score, such as `72`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for `WriteLine` with a capital L: C# names are case-sensitive."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for the `;` at the end of the statement."
+          }
+        ]
+      },
+      "hints": [
+        "AQA forgives both of these slips on paper, but a compiler does not, and a question about errors is asking what the compiler would refuse. Look at the capital letters, then the end of the line.",
+        "if (score > 50)\n{\n   Console.___(\"Pass\")___\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "score": "72"
+          },
+          "input": [],
+          "output": [
+            "Pass"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "score": "51"
+          },
+          "input": [],
+          "output": [
+            "Pass"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "score": "50"
+          },
+          "input": [],
+          "output": [],
+          "note": "not over 50: nothing printed"
+        }
+      ],
+      "model": "if (score > 50)\n{\n   Console.WriteLine(\"Pass\"); // @A,B\n}",
+      "wrong": [
+        {
+          "code": "if (score > 50)\n{\n   Console.Writeline(\"Pass\");\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The `;` is fixed, but `Writeline` is still not a name C# knows: it is `WriteLine`, with a capital L.",
+          "compiles": false
+        }
+      ],
+      "mistakes": [
+        "missed-requirement"
+      ]
+    }
+  ]
+}

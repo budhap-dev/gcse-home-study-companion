@@ -93,6 +93,11 @@ const ROUTES = [
   '/subjects/computer-science/programming',
   '/subjects/computer-science/programming/seat-booking',
   { path: '/subjects/computer-science/programming/first-frost', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
+  // Building blocks (box 2): a question with C# in its prompt, one answered with options that
+  // are lines of code, and a block task taken to its marking, whose table runs to twelve lines.
+  '/subjects/computer-science/programming/even-or-odd',
+  { path: '/subjects/computer-science/programming/interpolate-name-age', tap: ['[data-option="1"]', 'button:has-text("Check answer")'] },
+  { path: '/subjects/computer-science/programming/times-table', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
   // Turn the card, then send it off the deck: the flight must stay within the page.
   { path: '/subjects/physics/topics/behaviour-of-gases/flashcards', tap: ['.flashcard', 'button:has-text("Got it")'] },
 ]

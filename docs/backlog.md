@@ -1659,7 +1659,7 @@ pattern of mark schemes focusing on programming. Then create a plan to add a sec
 programming practice and their answers. The target is to prepare the student for higher level
 and beyond that on programming confidence on C#." **Answered 10 December 2026:** no code
 running in the page (self-marked tasks), Beyond GCSE kept for later; see the owner's answers at
-the end. Not started.
+the end. Box 1 shipped 10 December 2026, box 2 on 11 December.
 
 ### Where things stand
 
@@ -1819,7 +1819,15 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
   hints, answer), with progress saved in the browser like other results. It ships with the
   first 10 tasks, two of each of kinds A–E, to prove the screen. Checked on a phone and a
   laptop in the browser walk.
-- [ ] **2. Building blocks (60).**
+- [x] **2. Building blocks (60).** Shipped 11 December 2026 (10.172.0): 60 blocks in six groups
+  (input, output and types; division, remainder and random; strings; conditions; loops; gaps,
+  errors and test plans). 44 have one right answer and are asked and marked as any question
+  in the pack is (`ProgrammingQuestion`, a block's `question`); 16 are short tasks written and
+  marked by hand on the box 1 screen. Every block's code is run by .NET in CI: each accepted
+  answer put in its gap must print the stated output, and each wrong fill or option must not
+  (or must not compile). The app's marker is held to the same outputs, so "what does this
+  print" questions mark what the code really prints. A missed block adds its mistake to the
+  student's repeated mistakes; four slips the blocks practise joined the list.
   - Input, convert and store; output with `+` and with `$"…"`.
   - `/` against `%`; `Random.Next` with the right bounds; `Substring`, `Length`, `IndexOf` and
     indexing.
