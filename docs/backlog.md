@@ -1827,7 +1827,7 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
   answer put in its gap must print the stated output, and each wrong fill or option must not
   (or must not compile). The app's marker is held to the same outputs, so "what does this
   print" questions mark what the code really prints. A missed block adds its mistake to the
-  student's repeated mistakes; four slips the blocks practise joined the list.
+  student's repeated mistakes; five slips the blocks practise joined the list.
   - Input, convert and store; output with `+` and with `$"…"`.
   - `/` against `%`; `Random.Next` with the right bounds; `Substring`, `Length`, `IndexOf` and
     indexing.

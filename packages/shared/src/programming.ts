@@ -80,8 +80,8 @@ export const RUNG_INFO: Record<ProgrammingRung, { label: string; about: string }
 }
 
 /**
- * The mistakes AQA's examiner reports name, June 2022 to June 2025, then four the building
- * blocks practise (from `whole-division` on): the slips behind them, rather than a line the
+ * The mistakes AQA's examiner reports name, June 2022 to June 2025, then five the building
+ * blocks practise (from `wrong-type` on): the slips behind them, rather than a line the
  * reports quote. While marking, the student ticks the ones they made, and a building block
  * missed adds its own; the Programming page counts them across tasks.
  */
