@@ -1659,7 +1659,7 @@ pattern of mark schemes focusing on programming. Then create a plan to add a sec
 programming practice and their answers. The target is to prepare the student for higher level
 and beyond that on programming confidence on C#." **Answered 10 December 2026:** no code
 running in the page (self-marked tasks), Beyond GCSE kept for later; see the owner's answers at
-the end. Box 1 shipped 10 December 2026, box 2 on 11 December, box 3 on 12 December.
+the end. Box 1 shipped 10 December 2026, box 2 on 11 December, box 3 and box 4 on 12 December.
 
 ### Where things stand
 
@@ -1854,8 +1854,25 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
   - Scenarios were checked against the five C# Paper 1s before writing: none of the bonus,
     group charge, essay total, coaching fee, taxi fare, braking distance, car park, card
     position, password, restaurant bill, dice or word game questions is reused.
-- [ ] **4. Exam programs: C and D (16).** Building codes from strings, checking a format, your
-  own linear search, the smallest and largest, consecutive runs, moving along a row.
+- [x] **4. Exam programs: C and D (16).** Shipped 12 December 2026 (10.174.0): eight more of
+  each kind, so the Programming page has ten of each.
+  - **Work with strings:** a train seat label with a leading 0, counting vowels, hiding a
+    phone number of any length, initials from a full name, a palindrome check, a locker code
+    format (two capitals, three digits), a time in `HH:MM`, and a shift cipher with character
+    codes that wraps after `z`.
+  - **Work through an array:** counting passes, total and mean (whole-number division), the
+    top score and how many got it (scores can be below 0), your own search of a shelf that
+    stops at the first copy, two equal readings side by side, the longest streak of goal
+    days, the biggest rise from one day to the next, and a counter following the numbers on
+    a board until it is trapped or leaves the end.
+  - 4 to 8 marks: four tasks at grades 4–5, seven at 6–7 and five at 8–9. Every array task
+    has a row with the smallest array it allows: empty, one item, or two days for the price
+    rise. .NET runs every model and wrong answer against the table.
+  - Scenarios were checked against the five C# Paper 1s: none of the car registration, grid
+    reference, stock code, username, name length, lowercase, email, word game, run of five
+    cards, row of cells with Xs, fastest time, or fruit and animal search questions is reused.
+    2024's last question is a row of cells, so "moving along a row" here is a different
+    game: each square says how far to move.
 - [ ] **5. Exam programs: E, F, G and records (16).** Write a subroutine that returns; call
   subroutines given in a table; grids; dice and games; a `struct` record. Records are also
   asked in pseudo-code, as the paper asks them.

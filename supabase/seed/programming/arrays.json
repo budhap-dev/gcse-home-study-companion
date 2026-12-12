@@ -308,6 +308,1372 @@
         "off-by-one",
         "output-placement"
       ]
+    },
+    {
+      "id": "how-many-passed",
+      "title": "How many passed?",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A teacher keeps a class’s test marks in an array. The pass mark is 50.",
+      "values": [
+        {
+          "name": "marks",
+          "type": "int[]",
+          "about": "Each student’s mark, a whole number. The array can be any length."
+        }
+      ],
+      "requirements": [
+        "count how many marks in `marks` are 50 or more",
+        "work with any length of array",
+        "output the count."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop that looks at every item and never goes past the last one."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for comparing each mark with 50 so that 50 itself is a pass."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for adding 1 to a count for each pass."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting the count once, after the loop."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "`marks.Length` is how many items there are, so a `for` loop from 0 while `i < marks.Length` visits each one.",
+        "int passes = 0;\nfor (int i = 0; i < ___; i++)\n{\n   if (marks[i] ___ 50)\n   {\n      passes = ___;\n   }\n}\nConsole.WriteLine(passes);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "marks": "{62, 48, 50, 91}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "marks": "{49, 50}"
+          },
+          "note": "49 fails and 50 passes"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "0"
+          ],
+          "values": {
+            "marks": "{10, 20}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "marks": "{50}"
+          },
+          "note": "one mark"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "0"
+          ],
+          "values": {
+            "marks": "{}"
+          },
+          "note": "no marks at all"
+        }
+      ],
+      "model": "int passes = 0;\nfor (int i = 0; i < marks.Length; i++) // @A\n{\n   if (marks[i] >= 50) // @B\n   {\n      passes = passes + 1; // @C\n   }\n}\nConsole.WriteLine(passes); // @D",
+      "alternative": {
+        "code": "int passes = 0;\nforeach (int mark in marks)\n{\n   if (mark >= 50)\n   {\n      passes = passes + 1;\n   }\n}\nConsole.WriteLine(passes);",
+        "note": "`foreach` gives each mark in turn and cannot go past the end."
+      },
+      "wrong": [
+        {
+          "code": "int passes = 0;\nfor (int i = 0; i < marks.Length; i++)\n{\n   if (marks[i] > 50)\n   {\n      passes = passes + 1;\n   }\n}\nConsole.WriteLine(passes);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "boundary",
+          "why": "“50 or more” includes 50, so it is `>= 50`. With `> 50` a student on exactly 50 is counted as a fail."
+        },
+        {
+          "code": "int passes = 0;\nfor (int i = 0; i <= marks.Length; i++)\n{\n   if (marks[i] >= 50)\n   {\n      passes = passes + 1;\n   }\n}\nConsole.WriteLine(passes);",
+          "loses": [
+            "A"
+          ],
+          "mistake": "out-of-range",
+          "why": "The last item is at `marks.Length - 1`, so `i <= marks.Length` reads one past the end and the program crashes. Use `<`."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "out-of-range",
+        "off-by-one",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "homework-minutes",
+      "title": "Minutes of homework",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 5,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.6",
+        "3.2.3",
+        "3.2.1"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.7"
+      ],
+      "scenario": "A student logs how many minutes of homework they did each day. There is always at least one day.",
+      "values": [
+        {
+          "name": "minutes",
+          "type": "int[]",
+          "about": "The minutes for each day, whole numbers. There is at least one day, and the number of days can vary."
+        }
+      ],
+      "requirements": [
+        "add up all the minutes in `minutes`",
+        "output the total",
+        "then, on the next line, output the mean minutes per day, with its decimals, for example `37.5`",
+        "work with any number of days."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop that visits every item and never goes past the last one."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for adding each item to a total that starts at 0."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for dividing so the decimals are kept: a `double` on one side of the `/`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for dividing by `minutes.Length`, not a number written into the code."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting the total and then the mean, after the loop."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "`/` between two `int`s throws the decimals away: 75 / 2 is 37. Turn one side into a `double` first.",
+        "int total = 0;\nfor (int i = 0; i < minutes.Length; i++)\n{\n   total = ___;\n}\ndouble mean = Convert.ToDouble(total) / ___;\nConsole.WriteLine(total);\nConsole.WriteLine(mean);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "75",
+            "37.5"
+          ],
+          "values": {
+            "minutes": "{30, 45}"
+          }
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "75",
+            "18.75"
+          ],
+          "values": {
+            "minutes": "{10, 15, 20, 30}"
+          }
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "60",
+            "20"
+          ],
+          "values": {
+            "minutes": "{20, 20, 20}"
+          },
+          "note": "a whole-number mean prints with no decimals"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "45",
+            "45"
+          ],
+          "values": {
+            "minutes": "{45}"
+          },
+          "note": "one day"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1",
+            "0.25"
+          ],
+          "values": {
+            "minutes": "{0, 0, 1, 0}"
+          },
+          "note": "a mean below 1"
+        }
+      ],
+      "model": "int total = 0;\nfor (int i = 0; i < minutes.Length; i++) // @A\n{\n   total = total + minutes[i]; // @B\n}\ndouble mean = Convert.ToDouble(total) / minutes.Length; // @C,D\nConsole.WriteLine(total); // @E\nConsole.WriteLine(mean); // @E",
+      "alternative": {
+        "code": "double total = 0;\nforeach (int day in minutes)\n{\n   total = total + day;\n}\nConsole.WriteLine(total);\nConsole.WriteLine(total / minutes.Length);",
+        "note": "Keep the total as a `double` from the start, so the division keeps its decimals. A whole-number `double` still prints with no decimal point."
+      },
+      "wrong": [
+        {
+          "code": "int total = 0;\nfor (int i = 0; i < minutes.Length; i++)\n{\n   total = total + minutes[i];\n}\ndouble mean = total / minutes.Length;\nConsole.WriteLine(total);\nConsole.WriteLine(mean);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "whole-division",
+          "why": "`total / minutes.Length` divides two `int`s, so the answer is worked out as a whole number before it is stored: 75 / 2 gives 37, not 37.5. Storing it in a `double` afterwards is too late."
+        },
+        {
+          "code": "int total = 0;\nfor (int i = 0; i < minutes.Length; i++)\n{\n   total = total + minutes[i];\n}\ndouble mean = Convert.ToDouble(total) / 7;\nConsole.WriteLine(total);\nConsole.WriteLine(mean);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "fixed-position",
+          "why": "Dividing by 7 assumes a week of days. The task says any number of days, so divide by `minutes.Length`."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "fixed-position",
+        "out-of-range",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "top-score",
+      "title": "The top score",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A games club keeps the scores from one round in an array. A score can be below 0, because players lose points for fouls.",
+      "values": [
+        {
+          "name": "scores",
+          "type": "int[]",
+          "about": "Each player’s score, a whole number that can be below 0. There is at least one score."
+        }
+      ],
+      "requirements": [
+        "find the highest score in `scores`; do not use a built-in method such as `Max`, and do not sort the array",
+        "count how many players got that highest score",
+        "output the highest score, then on the next line how many players got it."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to go through the array."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for starting the highest at the first score, not at 0."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for replacing the highest when a bigger score is found. Not given for a built-in method or a sort."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting every score equal to the highest, the first included."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the highest and the count once each, after the loops."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Two passes are easiest: one loop finds the highest, a second loop counts the scores equal to it.",
+        "int highest = scores[0];\nfor (int i = 1; i < scores.Length; i++)\n{\n   if (scores[i] > highest)\n   {\n      highest = ___;\n   }\n}\nint count = 0;\nfor (int i = ___; i < scores.Length; i++)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "30",
+            "2"
+          ],
+          "values": {
+            "scores": "{12, 30, 7, 30}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "40",
+            "1"
+          ],
+          "values": {
+            "scores": "{40, 12, 3}"
+          },
+          "note": "the first score is the highest"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "50",
+            "1"
+          ],
+          "values": {
+            "scores": "{1, 2, 50}"
+          },
+          "note": "the last score is the highest"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "-2",
+            "1"
+          ],
+          "values": {
+            "scores": "{-4, -2, -9}"
+          },
+          "note": "every score is below 0"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "9",
+            "3"
+          ],
+          "values": {
+            "scores": "{9, 9, 9}"
+          },
+          "note": "everyone ties"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "5",
+            "1"
+          ],
+          "values": {
+            "scores": "{5}"
+          },
+          "note": "one player"
+        }
+      ],
+      "model": "int highest = scores[0]; // @C\nfor (int i = 1; i < scores.Length; i++) // @B\n{\n   if (scores[i] > highest) // @D\n   {\n      highest = scores[i]; // @D\n   }\n}\nint count = 0;\nfor (int i = 0; i < scores.Length; i++)\n{\n   if (scores[i] == highest) // @E\n   {\n      count = count + 1; // @E\n   }\n}\nConsole.WriteLine(highest); // @F\nConsole.WriteLine(count); // @F",
+      "alternative": {
+        "code": "int highest = scores[0];\nint count = 1;\nfor (int i = 1; i < scores.Length; i++)\n{\n   if (scores[i] > highest)\n   {\n      highest = scores[i];\n      count = 1;\n   }\n   else if (scores[i] == highest)\n   {\n      count = count + 1;\n   }\n}\nConsole.WriteLine(highest);\nConsole.WriteLine(count);",
+        "note": "One pass: a new highest starts the count again at 1, and a tie adds 1."
+      },
+      "wrong": [
+        {
+          "code": "int highest = 0;\nfor (int i = 0; i < scores.Length; i++)\n{\n   if (scores[i] > highest)\n   {\n      highest = scores[i];\n   }\n}\nint count = 0;\nfor (int i = 0; i < scores.Length; i++)\n{\n   if (scores[i] == highest)\n   {\n      count = count + 1;\n   }\n}\nConsole.WriteLine(highest);\nConsole.WriteLine(count);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "start-at-zero",
+          "why": "When every score is below 0, none is bigger than 0, so the program says the top score is 0 and that nobody got it. Start at the first score, which is always a real one."
+        },
+        {
+          "code": "int highest = scores[0];\nfor (int i = 1; i < scores.Length; i++)\n{\n   if (scores[i] > highest)\n   {\n      highest = scores[i];\n   }\n}\nint count = 0;\nfor (int i = 1; i < scores.Length; i++)\n{\n   if (scores[i] == highest)\n   {\n      count = count + 1;\n   }\n}\nConsole.WriteLine(highest);\nConsole.WriteLine(count);",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "The counting loop was copied from the first one and starts at 1, so the first score is never counted: when it is the highest, the count is 0. Counting has to look at every item, from 0."
+        }
+      ],
+      "mistakes": [
+        "start-at-zero",
+        "off-by-one",
+        "out-of-range",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "find-a-book",
+      "title": "Find a book on the shelf",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.1.3",
+        "3.2.7"
+      ],
+      "topics": [
+        "linear-and-binary-search",
+        "arrays-and-records"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A library keeps the titles of the books on one shelf in an array, left to right. The book on the far left is at index 0. The same title can be on the shelf more than once.",
+      "values": [
+        {
+          "name": "shelf",
+          "type": "string[]",
+          "about": "The titles on the shelf, left to right. The shelf can be empty."
+        }
+      ],
+      "requirements": [
+        "get the user to enter a title",
+        "search `shelf` from left to right, one title at a time, and stop as soon as the title is found; do not use a built-in method such as `IndexOf` or `Contains`",
+        "output the position of the book, counting the far left as 1, or `Not on this shelf` if it is not there."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a condition-controlled loop that stops when the title is found or the end of the shelf is reached."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the title from the user and storing it."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for comparing each title on the shelf with the one entered. Not given for a built-in search."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for giving the position as the index plus 1, of the first copy found."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the position or `Not on this shelf` once, after the search."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Loop while not found and still on the shelf. Move on only when this title is not the one.",
+        "string title = Console.ReadLine();\nint i = 0;\nbool found = false;\nwhile (!found && i < ___)\n{\n   if (shelf[i] == title)\n   {\n      found = true;\n   }\n   else\n   {\n      i = ___;\n   }\n}\nif (found)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "Holes"
+          ],
+          "output": [
+            "2"
+          ],
+          "values": {
+            "shelf": "{\"Matilda\", \"Holes\", \"Wonder\"}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Matilda"
+          ],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "shelf": "{\"Matilda\", \"Holes\", \"Wonder\"}"
+          },
+          "note": "the first book"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Wonder"
+          ],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "shelf": "{\"Matilda\", \"Holes\", \"Wonder\"}"
+          },
+          "note": "the last book"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "Coraline"
+          ],
+          "output": [
+            "Not on this shelf"
+          ],
+          "values": {
+            "shelf": "{\"Matilda\", \"Holes\", \"Wonder\"}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Holes"
+          ],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "shelf": "{\"Holes\", \"Wonder\", \"Holes\"}"
+          },
+          "note": "two copies: the search stops at the first"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Holes"
+          ],
+          "output": [
+            "Not on this shelf"
+          ],
+          "values": {
+            "shelf": "{}"
+          },
+          "note": "an empty shelf"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "holes"
+          ],
+          "output": [
+            "Not on this shelf"
+          ],
+          "values": {
+            "shelf": "{\"Matilda\", \"Holes\", \"Wonder\"}"
+          },
+          "note": "the wrong case is a different title"
+        }
+      ],
+      "model": "string title = Console.ReadLine(); // @C\nint i = 0;\nbool found = false;\nwhile (!found && i < shelf.Length) // @B\n{\n   if (shelf[i] == title) // @D\n   {\n      found = true;\n   }\n   else\n   {\n      i = i + 1;\n   }\n}\nif (found)\n{\n   Console.WriteLine(i + 1); // @E,F\n}\nelse\n{\n   Console.WriteLine(\"Not on this shelf\"); // @F\n}",
+      "wrong": [
+        {
+          "code": "string title = Console.ReadLine();\nint position = 0;\nfor (int i = 0; i < shelf.Length; i++)\n{\n   if (shelf[i] == title)\n   {\n      position = i + 1;\n   }\n}\nif (position == 0)\n{\n   Console.WriteLine(\"Not on this shelf\");\n}\nelse\n{\n   Console.WriteLine(position);\n}",
+          "loses": [
+            "B",
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The `for` loop carries on after a match, so a second copy further along replaces the first: two copies of `Holes` give 3, not 1. The task says stop as soon as it is found."
+        },
+        {
+          "code": "string title = Console.ReadLine();\nfor (int i = 0; i < shelf.Length; i++)\n{\n   if (shelf[i] == title)\n   {\n      Console.WriteLine(i + 1);\n   }\n   else\n   {\n      Console.WriteLine(\"Not on this shelf\");\n   }\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "Inside the loop, every book that is not the one prints `Not on this shelf`, and an empty shelf prints nothing. Search first; say once, afterwards, what was found."
+        },
+        {
+          "code": "string title = Console.ReadLine();\nint i = 0;\nbool found = false;\nwhile (!found && i < shelf.Length)\n{\n   if (shelf[i] == title)\n   {\n      found = true;\n   }\n   else\n   {\n      i = i + 1;\n   }\n}\nif (found)\n{\n   Console.WriteLine(i);\n}\nelse\n{\n   Console.WriteLine(\"Not on this shelf\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "`i` is the index, which counts from 0, so the far-left book comes out as 0. The task counts from 1: output `i + 1`."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "output-placement",
+        "off-by-one",
+        "out-of-range"
+      ]
+    },
+    {
+      "id": "stuck-sensor",
+      "title": "Is the sensor stuck?",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A sensor takes a reading every minute and stores it in an array. Minute 1 is at index 0. If two readings next to each other are the same, the sensor may be stuck.",
+      "values": [
+        {
+          "name": "readings",
+          "type": "int[]",
+          "about": "One reading a minute, minute 1 first. It can hold any number of readings, even 0 or 1."
+        }
+      ],
+      "requirements": [
+        "compare each reading in `readings` with the one after it",
+        "output the minute number of the first reading that is the same as the one after it, or `No repeats` if there is no such pair",
+        "never look past the end of the array."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to go through the array."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for stopping the loop one item early, so that `i + 1` is never past the end (or starting at 1 and looking back)."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for comparing each reading with the next one."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for keeping the first pair found, as a minute number (index + 1)."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the minute or `No repeats` once, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "The last pair is the last two readings, so the loop goes while `i < readings.Length - 1`. A minute of 0 can mean “none found yet”, because minutes start at 1.",
+        "int minute = 0;\nfor (int i = 0; i < readings.Length - ___; i++)\n{\n   if (readings[i] == readings[___] && minute == 0)\n   {\n      minute = ___;\n   }\n}\nif (minute == 0)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "2"
+          ],
+          "values": {
+            "readings": "{4, 7, 7, 2}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "readings": "{5, 5, 1}"
+          },
+          "note": "the first pair"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "readings": "{1, 2, 3, 3}"
+          },
+          "note": "the last pair"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "No repeats"
+          ],
+          "values": {
+            "readings": "{1, 2, 1, 2}"
+          },
+          "note": "repeats, but never side by side"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "readings": "{3, 3, 3}"
+          },
+          "note": "two pairs: the first counts"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "No repeats"
+          ],
+          "values": {
+            "readings": "{8}"
+          },
+          "note": "one reading: no pairs"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "No repeats"
+          ],
+          "values": {
+            "readings": "{}"
+          },
+          "note": "no readings"
+        }
+      ],
+      "model": "int minute = 0;\nfor (int i = 0; i < readings.Length - 1; i++) // @B,C\n{\n   if (readings[i] == readings[i + 1] && minute == 0) // @D,E\n   {\n      minute = i + 1; // @E\n   }\n}\nif (minute == 0)\n{\n   Console.WriteLine(\"No repeats\"); // @F\n}\nelse\n{\n   Console.WriteLine(minute); // @F\n}",
+      "wrong": [
+        {
+          "code": "int minute = 0;\nfor (int i = 0; i < readings.Length; i++)\n{\n   if (readings[i] == readings[i + 1] && minute == 0)\n   {\n      minute = i + 1;\n   }\n}\nif (minute == 0)\n{\n   Console.WriteLine(\"No repeats\");\n}\nelse\n{\n   Console.WriteLine(minute);\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "out-of-range",
+          "why": "On the last item, `readings[i + 1]` is one past the end, so the program crashes on any array that has a reading in it. The last reading has no partner after it: stop at `Length - 1`."
+        },
+        {
+          "code": "int minute = 0;\nfor (int i = 0; i < readings.Length - 1; i++)\n{\n   if (readings[i] == readings[i + 1])\n   {\n      minute = i + 1;\n   }\n}\nif (minute == 0)\n{\n   Console.WriteLine(\"No repeats\");\n}\nelse\n{\n   Console.WriteLine(minute);\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Each pair found replaces the one before, so this gives the last pair, not the first: `3, 3, 3` gives 2. Keep only the first, or stop the loop when one is found."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "missed-requirement",
+        "off-by-one",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "longest-streak",
+      "title": "The longest streak",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 6,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A fitness app keeps the steps walked each day in an array, day 1 first. A day of 10000 steps or more meets the goal.",
+      "values": [
+        {
+          "name": "steps",
+          "type": "int[]",
+          "about": "The steps for each day, day 1 first. It can be any length."
+        }
+      ],
+      "requirements": [
+        "find the longest streak in `steps`: the most days in a row that all met the goal",
+        "output the length of the longest streak, or `0` if no day met the goal",
+        "work with any length of array; do not sort it."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for adding 1 to the current streak on each day of 10000 or more."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for setting the current streak back to 0 on a day that missed the goal."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for keeping the longest streak so far whenever the current one is longer, so that a streak running to the last day counts."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the longest streak once, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Two counters: the streak you are in now, and the best so far. Update the best straight after adding to the streak, not only when a streak ends.",
+        "int current = 0;\nint longest = 0;\nfor (int i = 0; i < steps.Length; i++)\n{\n   if (steps[i] >= ___)\n   {\n      current = ___;\n      if (current > longest)\n      {\n         ___\n      }\n   }\n   else\n   {\n      ___\n   }\n}\nConsole.WriteLine(longest);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "steps": "{12000, 9000, 10500, 11000, 10000, 3000}"
+          }
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "2"
+          ],
+          "values": {
+            "steps": "{10000, 10000, 2, 10000}"
+          },
+          "note": "the first streak is the longest"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "steps": "{1, 10000, 10000, 10000}"
+          },
+          "note": "the longest streak runs to the last day"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "steps": "{10000}"
+          },
+          "note": "exactly 10000 meets the goal"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "0"
+          ],
+          "values": {
+            "steps": "{9999}"
+          },
+          "note": "9999 misses it"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "0"
+          ],
+          "values": {
+            "steps": "{}"
+          },
+          "note": "no days"
+        }
+      ],
+      "model": "int current = 0;\nint longest = 0;\nfor (int i = 0; i < steps.Length; i++) // @B\n{\n   if (steps[i] >= 10000) // @C\n   {\n      current = current + 1; // @C\n      if (current > longest) // @E\n      {\n         longest = current; // @E\n      }\n   }\n   else\n   {\n      current = 0; // @D\n   }\n}\nConsole.WriteLine(longest); // @F",
+      "wrong": [
+        {
+          "code": "int current = 0;\nint longest = 0;\nfor (int i = 0; i < steps.Length; i++)\n{\n   if (steps[i] >= 10000)\n   {\n      current = current + 1;\n   }\n   else\n   {\n      if (current > longest)\n      {\n         longest = current;\n      }\n      current = 0;\n   }\n}\nConsole.WriteLine(longest);",
+          "loses": [
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The best is only updated when a streak ends with a missed day. A streak that runs to the last day never ends inside the loop, so it is never counted: `1, 10000, 10000, 10000` gives 0."
+        },
+        {
+          "code": "int current = 0;\nint longest = 0;\nfor (int i = 0; i < steps.Length; i++)\n{\n   if (steps[i] >= 10000)\n   {\n      current = current + 1;\n      if (current > longest)\n      {\n         longest = current;\n      }\n   }\n}\nConsole.WriteLine(longest);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Without setting the streak back to 0, a missed day does not break it, so this counts every goal day: the first row gives 4, not 3. “In a row” needs the reset."
+        },
+        {
+          "code": "int current = 0;\nint longest = 0;\nfor (int i = 0; i < steps.Length; i++)\n{\n   if (steps[i] > 10000)\n   {\n      current = current + 1;\n      if (current > longest)\n      {\n         longest = current;\n      }\n   }\n   else\n   {\n      current = 0;\n   }\n}\nConsole.WriteLine(longest);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "boundary",
+          "why": "“10000 steps or more” includes 10000, so it is `>=`. With `>`, a day of exactly 10000 breaks the streak."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "boundary",
+        "start-at-zero",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "biggest-rise",
+      "title": "The biggest price rise",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.3"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A website records the price of a games console each day, in whole pounds. Day 1 is at index 0. There are always at least two days.",
+      "values": [
+        {
+          "name": "prices",
+          "type": "int[]",
+          "about": "The price on each day, day 1 first. There are at least two days."
+        }
+      ],
+      "requirements": [
+        "find the biggest rise in `prices` from one day to the next",
+        "output the size of that rise, then on the next line the day number of the later day of the pair",
+        "if two rises are the same size, the earlier one counts",
+        "if the price never went up from one day to the next, output only `No rise`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to go through the pairs of days."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a loop that keeps both days of each pair inside the array (start at 1 and look back, or stop one early)."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for working out each rise as the later price take away the earlier one."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for keeping the biggest rise and its day number (index + 1), replacing them only for a strictly bigger rise."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting `No rise` when no rise was bigger than 0."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the rise and the day once each, after the loop, only when there was one."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Here starting the biggest rise at 0 is right: a rise has to be more than 0, so anything that is not ends up as `No rise`. Start the loop at 1 and compare each day with the day before.",
+        "int biggest = 0;\nint day = 0;\nfor (int i = 1; i < prices.Length; i++)\n{\n   int rise = prices[i] - prices[___];\n   if (rise > biggest)\n   {\n      biggest = rise;\n      day = ___;\n   }\n}\nif (biggest == 0)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "25",
+            "4"
+          ],
+          "values": {
+            "prices": "{200, 210, 205, 230, 228}"
+          }
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "No rise"
+          ],
+          "values": {
+            "prices": "{300, 290, 280}"
+          },
+          "note": "the price only fell"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "No rise"
+          ],
+          "values": {
+            "prices": "{100, 100}"
+          },
+          "note": "no change is not a rise"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1",
+            "2"
+          ],
+          "values": {
+            "prices": "{100, 101}"
+          },
+          "note": "the smallest rise there can be"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "10",
+            "2"
+          ],
+          "values": {
+            "prices": "{50, 60, 50, 60}"
+          },
+          "note": "two rises the same size: the earlier counts"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "35",
+            "3"
+          ],
+          "values": {
+            "prices": "{10, 5, 40}"
+          },
+          "note": "a rise straight after a fall"
+        }
+      ],
+      "model": "int biggest = 0;\nint day = 0;\nfor (int i = 1; i < prices.Length; i++) // @B,C\n{\n   int rise = prices[i] - prices[i - 1]; // @D\n   if (rise > biggest) // @E\n   {\n      biggest = rise; // @E\n      day = i + 1; // @E\n   }\n}\nif (biggest == 0)\n{\n   Console.WriteLine(\"No rise\"); // @F\n}\nelse\n{\n   Console.WriteLine(biggest); // @G\n   Console.WriteLine(day); // @G\n}",
+      "wrong": [
+        {
+          "code": "int biggest = 0;\nint day = 0;\nfor (int i = 1; i < prices.Length; i++)\n{\n   int rise = prices[i] - prices[i - 1];\n   if (rise >= biggest)\n   {\n      biggest = rise;\n      day = i + 1;\n   }\n}\nif (biggest == 0)\n{\n   Console.WriteLine(\"No rise\");\n}\nelse\n{\n   Console.WriteLine(biggest);\n   Console.WriteLine(day);\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "boundary",
+          "why": "With `>=`, a later rise of the same size takes over, so `50, 60, 50, 60` gives day 4. The task says the earlier one counts, so only a strictly bigger rise replaces it: `>`."
+        },
+        {
+          "code": "int biggest = 0;\nint day = 0;\nfor (int i = 0; i < prices.Length; i++)\n{\n   int rise = prices[i] - prices[i - 1];\n   if (rise > biggest)\n   {\n      biggest = rise;\n      day = i + 1;\n   }\n}\nif (biggest == 0)\n{\n   Console.WriteLine(\"No rise\");\n}\nelse\n{\n   Console.WriteLine(biggest);\n   Console.WriteLine(day);\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "out-of-range",
+          "why": "Starting at 0 means the first pass reads `prices[-1]`, which does not exist, and the program crashes every time. Day 1 has no day before it, so start at 1."
+        },
+        {
+          "code": "int biggest = 0;\nint day = 0;\nfor (int i = 1; i < prices.Length; i++)\n{\n   int rise = prices[i] - prices[i - 1];\n   if (rise > biggest)\n   {\n      biggest = rise;\n      day = i;\n   }\n}\nif (biggest == 0)\n{\n   Console.WriteLine(\"No rise\");\n}\nelse\n{\n   Console.WriteLine(biggest);\n   Console.WriteLine(day);\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "`i` is the index of the later day, and day numbers start at 1, so the day is `i + 1`. Output `i` and every answer is a day early."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "out-of-range",
+        "off-by-one",
+        "start-at-zero"
+      ]
+    },
+    {
+      "id": "follow-the-arrows",
+      "title": "Follow the arrows",
+      "kind": "arrays",
+      "rung": "exam",
+      "marks": 8,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.5"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "In a board game, a counter starts on square 0 of a row of squares. Each square holds a number saying how many squares to move forward from it. A square holding 0 traps the counter. For example, with `board` holding `2, 3, 1, 1, 4`, the counter moves from square 0 to 2, then 3, then 4, then off the end.",
+      "values": [
+        {
+          "name": "board",
+          "type": "int[]",
+          "about": "The number on each square, square 0 first. Each number is 0 or more, and the board has at least one square."
+        }
+      ],
+      "requirements": [
+        "start the counter on square 0, and keep moving it forward by the number on the square it is on",
+        "after each move, if the counter is still on the board, output the number of the square it landed on",
+        "if the counter is on a square holding 0, output `Trapped` and stop",
+        "if the counter moves past the last square, output `Off the board after` and the number of moves on one line, for example `Off the board after 4`, and stop",
+        "never look past the end of the array."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a condition-controlled loop that stops on either of two conditions."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for moving the counter forward by the number on its square."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for counting the moves."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for checking the position is less than `board.Length` before reading the square there."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting each square landed on, and only those still on the board."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for stopping with `Trapped` on a square holding 0, the starting square included."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting `Off the board after` and the moves once, at the end, only when the counter left the board."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "The loop goes on while the counter is on the board and not trapped. Inside it, look at the square first: 0 means trapped; anything else, move.",
+        "int position = 0;\nint moves = 0;\nbool trapped = false;\nwhile (!trapped && position < ___)\n{\n   if (board[position] == 0)\n   {\n      trapped = true;\n   }\n   else\n   {\n      position = ___;\n      moves = ___;\n      if (position < ___)\n      ...\n   }\n}\nif (trapped)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "2",
+            "3",
+            "4",
+            "Off the board after 4"
+          ],
+          "values": {
+            "board": "{2, 3, 1, 1, 4}"
+          }
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "1",
+            "Trapped"
+          ],
+          "values": {
+            "board": "{1, 0, 5}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Trapped"
+          ],
+          "values": {
+            "board": "{0, 3}"
+          },
+          "note": "trapped on the starting square, with no move made"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "2",
+            "Off the board after 2"
+          ],
+          "values": {
+            "board": "{2, 9, 1}"
+          },
+          "note": "lands on the last square, then moves to one past it"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Off the board after 1"
+          ],
+          "values": {
+            "board": "{3, 1, 1}"
+          },
+          "note": "the first move lands exactly one past the end"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Off the board after 1"
+          ],
+          "values": {
+            "board": "{5}"
+          },
+          "note": "a board of one square"
+        }
+      ],
+      "model": "int position = 0;\nint moves = 0;\nbool trapped = false;\nwhile (!trapped && position < board.Length) // @B,E\n{\n   if (board[position] == 0) // @G\n   {\n      trapped = true; // @G\n   }\n   else\n   {\n      position = position + board[position]; // @C\n      moves = moves + 1; // @D\n      if (position < board.Length) // @F\n      {\n         Console.WriteLine(position); // @F\n      }\n   }\n}\nif (trapped)\n{\n   Console.WriteLine(\"Trapped\"); // @G\n}\nelse\n{\n   Console.WriteLine(\"Off the board after \" + moves); // @H\n}",
+      "wrong": [
+        {
+          "code": "int position = 0;\nint moves = 0;\nbool trapped = false;\nwhile (!trapped && position <= board.Length)\n{\n   if (board[position] == 0)\n   {\n      trapped = true;\n   }\n   else\n   {\n      position = position + board[position];\n      moves = moves + 1;\n      if (position <= board.Length)\n      {\n         Console.WriteLine(position);\n      }\n   }\n}\nif (trapped)\n{\n   Console.WriteLine(\"Trapped\");\n}\nelse\n{\n   Console.WriteLine(\"Off the board after \" + moves);\n}",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "out-of-range",
+          "why": "Position `board.Length` is one past the last square, but `<=` lets the loop read `board[board.Length]`, and the program crashes when the counter lands exactly there. On the board means `position < board.Length`."
+        },
+        {
+          "code": "int position = 0;\nint moves = 0;\nbool trapped = false;\nwhile (!trapped && position < board.Length)\n{\n   if (board[position] == 0)\n   {\n      trapped = true;\n   }\n   else\n   {\n      position = position + board[position];\n      moves = moves + 1;\n      Console.WriteLine(position);\n   }\n}\nif (trapped)\n{\n   Console.WriteLine(\"Trapped\");\n}\nelse\n{\n   Console.WriteLine(\"Off the board after \" + moves);\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "The square is printed before anyone checks it is on the board, so the last move prints a square that does not exist (8 on a board of 5). Check the position, then print."
+        },
+        {
+          "code": "int position = 0;\nint moves = 0;\nwhile (position < board.Length)\n{\n   position = position + board[position];\n   moves = moves + 1;\n   if (position < board.Length)\n   {\n      Console.WriteLine(position);\n   }\n}\nConsole.WriteLine(\"Off the board after \" + moves);",
+          "loses": [
+            "B",
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Nothing checks for a 0, so a counter on a 0 square moves 0 forward, forever: the loop never ends. A loop that can stop for two reasons needs both in its condition."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "output-placement",
+        "missed-requirement",
+        "off-by-one"
+      ]
     }
   ]
 }
