@@ -294,6 +294,1386 @@
         "no-loop",
         "output-placement"
       ]
+    },
+    {
+      "id": "kitchen-timer",
+      "title": "Set a kitchen timer",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.4",
+        "1.6"
+      ],
+      "scenario": "A kitchen timer can be set from 5 to 60 minutes, in steps of 5 minutes: 5, 10, 15 and so on up to 60.",
+      "requirements": [
+        "get the user to enter a number of minutes, as a whole number",
+        "keep getting the user to enter the minutes until the number is from 5 to 60 inclusive and is a multiple of 5",
+        "output the time in seconds, for example `900` for 15 minutes."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using an indefinite (condition-controlled) loop."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for getting the minutes inside the loop and storing them as a number."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for a loop condition that rejects below 5, above 60, and anything that is not a multiple of 5 (using `%`)."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting the minutes times 60 once, after the loop."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "A `do … while` reads first and checks after. A number is a multiple of 5 when `minutes % 5` is 0, so the loop goes round again when it is not 0.",
+        "int minutes;\ndo\n{\n   minutes = ___;\n} while (minutes < ___ || minutes > ___ || ___);\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "15"
+          ],
+          "output": [
+            "900"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "7",
+            "10"
+          ],
+          "output": [
+            "600"
+          ],
+          "note": "7 is in range but not a multiple of 5"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4",
+            "5"
+          ],
+          "output": [
+            "300"
+          ],
+          "note": "4 is one below the shortest time; 5 is the shortest"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "65",
+            "61",
+            "60"
+          ],
+          "output": [
+            "3600"
+          ],
+          "note": "65 is a multiple of 5 but too long; 60 is the longest"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "0",
+            "-5",
+            "12",
+            "20"
+          ],
+          "output": [
+            "1200"
+          ],
+          "note": "0 and −5 are multiples of 5 but out of range"
+        }
+      ],
+      "model": "int minutes;\ndo // @A\n{\n   minutes = Convert.ToInt32(Console.ReadLine()); // @B\n} while (minutes < 5 || minutes > 60 || minutes % 5 != 0); // @C\nConsole.WriteLine(minutes * 60); // @D",
+      "alternative": {
+        "code": "int minutes = Convert.ToInt32(Console.ReadLine());\nwhile (minutes < 5 || minutes > 60 || minutes % 5 != 0)\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(minutes * 60);",
+        "note": "A `while` loop needs one number read before it, and the same line again inside it."
+      },
+      "wrong": [
+        {
+          "code": "int minutes;\ndo\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n} while (minutes < 5 || minutes > 60);\nConsole.WriteLine(minutes * 60);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The range is checked, but not the steps of 5, so 7 minutes is accepted and prints 420. The task has two rules and the loop condition needs both."
+        },
+        {
+          "code": "int minutes;\ndo\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n} while (minutes <= 5 || minutes >= 60 || minutes % 5 != 0);\nConsole.WriteLine(minutes * 60);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "boundary",
+          "why": "“From 5 to 60 inclusive” allows 5 and 60, but `<= 5` and `>= 60` send them round the loop again. The loop repeats on what is wrong, so it is `< 5` and `> 60`."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "boundary",
+        "no-loop",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "concert-tickets",
+      "title": "Tickets for a concert",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 5,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "A concert website sells tickets at £28 each. One order can be for 1 to 6 tickets.",
+      "requirements": [
+        "get the user to enter how many tickets they want, as a whole number",
+        "while the number is less than 1 or more than 6, output `Choose 1 to 6` and get the user to enter the number again",
+        "output the cost of the tickets in pounds, for example `56`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using a condition-controlled loop."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for getting the number as a number, before the loop and again inside it."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for a condition that repeats below 1 and above 6, and accepts 1 and 6."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting `Choose 1 to 6` once for each number that is not allowed."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting the number times 28 once, after the loop."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "Read one number before a `while` loop. Inside the loop: the message, then read again.",
+        "int tickets = Convert.ToInt32(Console.ReadLine());\nwhile (___ || ___)\n{\n   Console.WriteLine(\"Choose 1 to 6\");\n   tickets = ___;\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "2"
+          ],
+          "output": [
+            "56"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "4"
+          ],
+          "output": [
+            "112"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "1"
+          ],
+          "output": [
+            "Choose 1 to 6",
+            "28"
+          ],
+          "note": "0 is one too few; 1 is the fewest allowed"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "7",
+            "6"
+          ],
+          "output": [
+            "Choose 1 to 6",
+            "168"
+          ],
+          "note": "7 is one too many; 6 is the most allowed"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "-3",
+            "10",
+            "3"
+          ],
+          "output": [
+            "Choose 1 to 6",
+            "Choose 1 to 6",
+            "84"
+          ],
+          "note": "two wrong numbers in a row: a message for each"
+        }
+      ],
+      "model": "int tickets = Convert.ToInt32(Console.ReadLine()); // @B\nwhile (tickets < 1 || tickets > 6) // @A,C\n{\n   Console.WriteLine(\"Choose 1 to 6\"); // @D\n   tickets = Convert.ToInt32(Console.ReadLine()); // @B\n}\nConsole.WriteLine(tickets * 28); // @E",
+      "wrong": [
+        {
+          "code": "int tickets = Convert.ToInt32(Console.ReadLine());\nwhile (tickets < 1 || > 6)\n{\n   Console.WriteLine(\"Choose 1 to 6\");\n   tickets = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(tickets * 28);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "or-not-tested",
+          "compiles": false,
+          "why": "`|| > 6` does not say what is more than 6. Each side of `||` is a whole comparison that names the variable: `tickets < 1 || tickets > 6`. A compiler refuses it. The examiner reports of 2023 and 2024 both name this mistake."
+        },
+        {
+          "code": "int tickets = Convert.ToInt32(Console.ReadLine());\nif (tickets < 1 || tickets > 6)\n{\n   Console.WriteLine(\"Choose 1 to 6\");\n   tickets = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(tickets * 28);",
+          "loses": [
+            "A"
+          ],
+          "mistake": "no-loop",
+          "why": "An `if` asks again only once, so −3 then 10 buys 10 tickets for £280. “While the number is…” means a loop, which keeps asking for as long as it takes."
+        }
+      ],
+      "mistakes": [
+        "or-not-tested",
+        "no-loop",
+        "boundary",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "rainfall-log",
+      "title": "A rainfall log",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.11"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "scenario": "A weather club records the rainfall for each day, in whole millimetres. Rainfall can be 0 but never below 0.",
+      "requirements": [
+        "keep getting the user to enter a day’s rainfall until they enter `-1`, which means there are no more days",
+        "`-1` is not a day: do not count it or add it to the total",
+        "any other number below 0 is a mistake: output `Invalid` and do not count it or add it",
+        "after the last day, output the number of days recorded, then on the next line the total rainfall."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a condition-controlled loop that stops when `-1` is entered."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting each rainfall as a number, a new one each time round."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting `Invalid` for a number below 0 that is not `-1`, and not counting it."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting the days and adding up the rainfall for valid days only, `-1` left out."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the count and the total once each, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Read the first number before a `while` loop and the next one at the end of it. Then `-1` is checked by the loop before anything is counted.",
+        "int days = 0;\nint total = 0;\nint rainfall = Convert.ToInt32(Console.ReadLine());\nwhile (rainfall != ___)\n{\n   if (rainfall < 0)\n   {\n      ___\n   }\n   else\n   {\n      ___\n   }\n   rainfall = ___;\n}\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "4",
+            "0",
+            "12",
+            "-1"
+          ],
+          "output": [
+            "3",
+            "16"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "7",
+            "7",
+            "7",
+            "7",
+            "7",
+            "-1"
+          ],
+          "output": [
+            "5",
+            "35"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "-1"
+          ],
+          "output": [
+            "0",
+            "0"
+          ],
+          "note": "no days at all"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "-1"
+          ],
+          "output": [
+            "1",
+            "0"
+          ],
+          "note": "0 mm is a dry day, and still a day"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "5",
+            "-2",
+            "3",
+            "-1"
+          ],
+          "output": [
+            "Invalid",
+            "2",
+            "8"
+          ],
+          "note": "−2 is one below −1"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "-5",
+            "-1"
+          ],
+          "output": [
+            "Invalid",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "model": "int days = 0;\nint total = 0;\nint rainfall = Convert.ToInt32(Console.ReadLine()); // @C\nwhile (rainfall != -1) // @B\n{\n   if (rainfall < 0) // @D\n   {\n      Console.WriteLine(\"Invalid\"); // @D\n   }\n   else\n   {\n      days = days + 1; // @E\n      total = total + rainfall; // @E\n   }\n   rainfall = Convert.ToInt32(Console.ReadLine()); // @C\n}\nConsole.WriteLine(days); // @F\nConsole.WriteLine(total); // @F",
+      "wrong": [
+        {
+          "code": "int days = 0;\nint total = 0;\nint rainfall;\ndo\n{\n   rainfall = Convert.ToInt32(Console.ReadLine());\n   if (rainfall < 0 && rainfall != -1)\n   {\n      Console.WriteLine(\"Invalid\");\n   }\n   else\n   {\n      days = days + 1;\n      total = total + rainfall;\n   }\n} while (rainfall != -1);\nConsole.WriteLine(days);\nConsole.WriteLine(total);",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "The loop only checks for `-1` at the bottom, after the `-1` has been counted as a day and added: three days of 4, 0 and 12 come out as 4 days and 15 mm. Check for the stop value before using it."
+        },
+        {
+          "code": "int days = 0;\nint total = 0;\nint rainfall = Convert.ToInt32(Console.ReadLine());\nwhile (rainfall != -1)\n{\n   if (rainfall < 0)\n   {\n      Console.WriteLine(\"Invalid\");\n   }\n   else\n   {\n      days = days + 1;\n      total = total + rainfall;\n   }\n   Console.WriteLine(days);\n   Console.WriteLine(total);\n   rainfall = Convert.ToInt32(Console.ReadLine());\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "The outputs are inside the loop, so a running count comes out after every day, and nothing at all when the first number is `-1`. “After the last day” means after the loop."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "output-placement",
+        "no-loop",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "capital-quiz",
+      "title": "Three tries at a quiz question",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 7,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.5",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "A geography quiz asks: what is the capital of Canada? The answer is `Ottawa`, spelt with a capital O. The player has three tries, and scores fewer points the more tries they need.",
+      "requirements": [
+        "get the player to enter an answer",
+        "keep getting answers until the player enters `Ottawa` or has had three tries",
+        "output `Wrong` after each wrong answer",
+        "score 3 points for the right answer on the first try, 2 on the second and 1 on the third; all three wrong scores 0",
+        "if all three tries were wrong, output `The answer is Ottawa`",
+        "then output the score."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop that stops on either of two conditions: the right answer, or three tries."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting an answer inside the loop."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for counting the tries so that no more than three are allowed."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting `Wrong` after each wrong answer, and not after the right one."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for scoring 3, 2 or 1 from the number of tries when the answer was right, and 0 when it was not."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting `The answer is Ottawa` only when all three were wrong, then the score, after the loop."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Loop while the answer is not right *and* fewer than three tries are used. After the loop, the last answer tells you whether they got it, and the tries tell you the score.",
+        "string answer = \"\";\nint tries = 0;\nwhile (answer != \"Ottawa\" && tries < ___)\n{\n   answer = Console.ReadLine();\n   tries = ___;\n   if (___)\n   {\n      Console.WriteLine(\"Wrong\");\n   }\n}\nint score = 0;\nif (answer == \"Ottawa\")\n{\n   score = ___;\n}\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "Ottawa"
+          ],
+          "output": [
+            "3"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "Toronto",
+            "Ottawa"
+          ],
+          "output": [
+            "Wrong",
+            "2"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Paris",
+            "Rome",
+            "Ottawa"
+          ],
+          "output": [
+            "Wrong",
+            "Wrong",
+            "1"
+          ],
+          "note": "right on the third and last try"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Paris",
+            "Rome",
+            "Oslo",
+            "Ottawa"
+          ],
+          "output": [
+            "Wrong",
+            "Wrong",
+            "Wrong",
+            "The answer is Ottawa",
+            "0"
+          ],
+          "note": "three wrong: the fourth answer is never read"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "ottawa",
+            "OTTAWA",
+            "Ottawa"
+          ],
+          "output": [
+            "Wrong",
+            "Wrong",
+            "1"
+          ],
+          "note": "the wrong case is a wrong answer"
+        }
+      ],
+      "model": "string answer = \"\";\nint tries = 0;\nwhile (answer != \"Ottawa\" && tries < 3) // @B,D\n{\n   answer = Console.ReadLine(); // @C\n   tries = tries + 1; // @D\n   if (answer != \"Ottawa\") // @E\n   {\n      Console.WriteLine(\"Wrong\"); // @E\n   }\n}\nint score = 0;\nif (answer == \"Ottawa\") // @F\n{\n   score = 4 - tries; // @F\n}\nelse\n{\n   Console.WriteLine(\"The answer is Ottawa\"); // @G\n}\nConsole.WriteLine(score); // @G",
+      "wrong": [
+        {
+          "code": "string answer = \"\";\nint tries = 0;\nwhile (answer != \"Ottawa\" && tries < 3)\n{\n   answer = Console.ReadLine();\n   tries = tries + 1;\n   if (answer != \"Ottawa\")\n   {\n      Console.WriteLine(\"Wrong\");\n   }\n}\nint score = 0;\nif (answer == \"Ottawa\")\n{\n   score = 3 - tries;\n}\nelse\n{\n   Console.WriteLine(\"The answer is Ottawa\");\n}\nConsole.WriteLine(score);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "off-by-one",
+          "why": "Right first time leaves `tries` at 1, so `3 - tries` scores 2, not 3. Try the sum with each row: tries 1, 2 and 3 must give 3, 2 and 1, which is `4 - tries`."
+        },
+        {
+          "code": "string answer = \"\";\nint tries = 0;\nwhile (answer != \"Ottawa\" && tries < 3)\n{\n   answer = Console.ReadLine();\n   tries = tries + 1;\n   if (answer != \"Ottawa\")\n   {\n      Console.WriteLine(\"Wrong\");\n   }\n}\nif (tries == 3)\n{\n   Console.WriteLine(\"The answer is Ottawa\");\n}\nConsole.WriteLine(4 - tries);",
+          "loses": [
+            "F",
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Three tries does not mean three wrong answers: right on the third try is told the answer and scores 1, and three wrong answers also score 1, not 0. Decide from the last answer whether they got it, not from the tries alone."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "missed-requirement",
+        "output-placement",
+        "no-loop"
+      ]
+    },
+    {
+      "id": "higher-or-lower",
+      "title": "Higher or lower",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 7,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4",
+        "3.2.5",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "In a guessing game, the number to guess is already stored in the variable `secret`. The player has at most seven guesses to find it.",
+      "values": [
+        {
+          "name": "secret",
+          "type": "int",
+          "about": "The number to guess, a whole number from 1 to 100."
+        }
+      ],
+      "requirements": [
+        "get the player to enter a guess, as a whole number",
+        "after each wrong guess, output `Higher` if `secret` is higher than the guess, or `Lower` if it is lower",
+        "keep getting guesses until the player guesses `secret` or has had seven guesses",
+        "if they guessed it, output `Got it in` and the number of guesses on one line, for example `Got it in 4`",
+        "if all seven guesses were wrong, output `Out of guesses`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop that stops on either of two conditions, with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting each guess inside the loop and storing it as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for `Higher` and `Lower` the right way round, and neither for the right guess."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting the guesses so that no more than seven are allowed."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting `Got it in` and the count on one line, after the loop."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting `Out of guesses` after the loop, only when the number was not found."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "A `bool` such as `found` makes the loop condition easy to read: keep going while not found and fewer than seven guesses are used.",
+        "int guesses = 0;\nbool found = false;\nwhile (!found && guesses < ___)\n{\n   int guess = Convert.ToInt32(Console.ReadLine());\n   guesses = guesses + 1;\n   if (guess == secret)\n   {\n      found = true;\n   }\n   else if (secret > guess)\n   {\n      ___\n   }\n   ...\n}\nif (found)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "50",
+            "25",
+            "42"
+          ],
+          "output": [
+            "Lower",
+            "Higher",
+            "Got it in 3"
+          ],
+          "values": {
+            "secret": "42"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "42"
+          ],
+          "output": [
+            "Got it in 1"
+          ],
+          "values": {
+            "secret": "42"
+          },
+          "note": "right first time"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "42"
+          ],
+          "output": [
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Got it in 7"
+          ],
+          "values": {
+            "secret": "42"
+          },
+          "note": "right on the seventh and last guess"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "42"
+          ],
+          "output": [
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Higher",
+            "Out of guesses"
+          ],
+          "values": {
+            "secret": "42"
+          },
+          "note": "seven wrong: the eighth guess is never read"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "99",
+            "100"
+          ],
+          "output": [
+            "Higher",
+            "Got it in 2"
+          ],
+          "values": {
+            "secret": "100"
+          },
+          "note": "the highest number there can be"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2",
+            "1"
+          ],
+          "output": [
+            "Lower",
+            "Got it in 2"
+          ],
+          "values": {
+            "secret": "1"
+          },
+          "note": "the lowest number there can be"
+        }
+      ],
+      "model": "int guesses = 0;\nbool found = false;\nwhile (!found && guesses < 7) // @B,E\n{\n   int guess = Convert.ToInt32(Console.ReadLine()); // @C\n   guesses = guesses + 1; // @E\n   if (guess == secret)\n   {\n      found = true;\n   }\n   else if (secret > guess) // @D\n   {\n      Console.WriteLine(\"Higher\");\n   }\n   else\n   {\n      Console.WriteLine(\"Lower\"); // @D\n   }\n}\nif (found)\n{\n   Console.WriteLine(\"Got it in \" + guesses); // @F\n}\nelse\n{\n   Console.WriteLine(\"Out of guesses\"); // @G\n}",
+      "wrong": [
+        {
+          "code": "int guesses = 0;\nbool found = false;\nwhile (!found && guesses < 7)\n{\n   int guess = Convert.ToInt32(Console.ReadLine());\n   guesses = guesses + 1;\n   if (guess == secret)\n   {\n      found = true;\n   }\n   else if (guess > secret)\n   {\n      Console.WriteLine(\"Higher\");\n   }\n   else\n   {\n      Console.WriteLine(\"Lower\");\n   }\n}\nif (found)\n{\n   Console.WriteLine(\"Got it in \" + guesses);\n}\nelse\n{\n   Console.WriteLine(\"Out of guesses\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "The comparison is the wrong way round: a guess of 50 for 42 says `Higher`, sending the player away from it. Read the condition aloud: “the secret is higher than the guess” is `secret > guess`."
+        },
+        {
+          "code": "int guesses = 0;\nbool found = false;\nwhile (!found && guesses <= 7)\n{\n   int guess = Convert.ToInt32(Console.ReadLine());\n   guesses = guesses + 1;\n   if (guess == secret)\n   {\n      found = true;\n   }\n   else if (secret > guess)\n   {\n      Console.WriteLine(\"Higher\");\n   }\n   else\n   {\n      Console.WriteLine(\"Lower\");\n   }\n}\nif (found)\n{\n   Console.WriteLine(\"Got it in \" + guesses);\n}\nelse\n{\n   Console.WriteLine(\"Out of guesses\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "Starting at 0 with `guesses <= 7` allows guesses 1 to 8: eight, not seven. Count it by hand: from 0, `< 7` stops after the seventh."
+        },
+        {
+          "code": "int guesses = 0;\nbool found = false;\nwhile (!found && guesses < 7)\n{\n   int guess = Convert.ToInt32(Console.ReadLine());\n   guesses = guesses + 1;\n   if (guess == secret)\n   {\n      found = true;\n   }\n   else if (secret > guess)\n   {\n      Console.WriteLine(\"Higher\");\n   }\n   else\n   {\n      Console.WriteLine(\"Lower\");\n   }\n}\nif (found)\n{\n   Console.WriteLine(\"Got it in \", guesses);\n}\nelse\n{\n   Console.WriteLine(\"Out of guesses\");\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "join",
+          "why": "A comma does not join text in C#. This compiles, but prints only `Got it in ` with no number. Join with `+`, or write `$\"Got it in {guesses}\"`."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "off-by-one",
+        "join",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "lift-limit",
+      "title": "Room in the lift",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.5"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "A lift can carry at most 8 people and at most 630 kg. People waiting step in one at a time.",
+      "requirements": [
+        "get the user to enter the weight in kg of the next person waiting, as a whole number",
+        "if that person can step in without the total going over 630 kg, add their weight to the total and count them in",
+        "keep doing this until the next person would take the total over 630 kg, or there are 8 people in the lift",
+        "the person who would take the total over 630 kg does not step in, and no more weights are entered",
+        "output the number of people in the lift, then on the next line the total weight."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a condition-controlled loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting each weight inside the loop and storing it as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for checking the total plus the new weight against 630 before adding it, with exactly 630 allowed."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for adding the weight and counting the person only when they step in."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for stopping at 8 people, so that no ninth weight is read."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the count and the total once each, after the loop."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "A `bool` such as `full` ends the loop when a person would not fit. The loop also needs a second condition for 8 people.",
+        "int people = 0;\nint total = 0;\nbool full = false;\nwhile (!full && people < ___)\n{\n   int weight = Convert.ToInt32(Console.ReadLine());\n   if (total + weight > ___)\n   {\n      full = true;\n   }\n   else\n   {\n      ___\n   }\n}\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "70",
+            "80",
+            "90",
+            "700"
+          ],
+          "output": [
+            "3",
+            "240"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "600",
+            "30",
+            "1"
+          ],
+          "output": [
+            "2",
+            "630"
+          ],
+          "note": "exactly 630 kg is allowed; 631 is not"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "600",
+            "31"
+          ],
+          "output": [
+            "1",
+            "600"
+          ],
+          "note": "631 kg would be 1 kg over"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "70",
+            "70",
+            "70",
+            "70",
+            "70",
+            "70",
+            "70",
+            "70"
+          ],
+          "output": [
+            "8",
+            "560"
+          ],
+          "note": "the eighth person fills the lift: no ninth weight is read"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "80",
+            "80",
+            "80",
+            "80",
+            "80",
+            "80",
+            "80",
+            "80"
+          ],
+          "output": [
+            "7",
+            "560"
+          ],
+          "note": "the eighth person would make 640 kg"
+        }
+      ],
+      "model": "int people = 0;\nint total = 0;\nbool full = false;\nwhile (!full && people < 8) // @B,F\n{\n   int weight = Convert.ToInt32(Console.ReadLine()); // @C\n   if (total + weight > 630) // @D\n   {\n      full = true;\n   }\n   else\n   {\n      total = total + weight; // @E\n      people = people + 1; // @E\n   }\n}\nConsole.WriteLine(people); // @G\nConsole.WriteLine(total); // @G",
+      "wrong": [
+        {
+          "code": "int people = 0;\nint total = 0;\nwhile (total <= 630 && people < 8)\n{\n   int weight = Convert.ToInt32(Console.ReadLine());\n   total = total + weight;\n   people = people + 1;\n}\nConsole.WriteLine(people);\nConsole.WriteLine(total);",
+          "loses": [
+            "D",
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The weight is added before it is checked, so the person who goes over is already in: 70, 80, 90 and 700 gives 4 people and 940 kg. Test `total + weight` first, and add only if it fits."
+        },
+        {
+          "code": "int people = 0;\nint total = 0;\nbool full = false;\nwhile (!full && people < 8)\n{\n   int weight = Convert.ToInt32(Console.ReadLine());\n   if (total + weight >= 630)\n   {\n      full = true;\n   }\n   else\n   {\n      total = total + weight;\n      people = people + 1;\n   }\n}\nConsole.WriteLine(people);\nConsole.WriteLine(total);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "“At most 630 kg” allows exactly 630, but `>= 630` turns away the person who would make it 630. “Over” is `>`."
+        },
+        {
+          "code": "int people = 0;\nint total = 0;\nbool full = false;\nwhile (!full && people <= 8)\n{\n   int weight = Convert.ToInt32(Console.ReadLine());\n   if (total + weight > 630)\n   {\n      full = true;\n   }\n   else\n   {\n      total = total + weight;\n      people = people + 1;\n   }\n}\nConsole.WriteLine(people);\nConsole.WriteLine(total);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "off-by-one",
+          "why": "With `people <= 8` the loop goes round once more when 8 are in, and a ninth person steps in if they fit. Starting from 0, `< 8` stops at eight."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "boundary",
+        "off-by-one",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "birthday-date",
+      "title": "A birthday that exists",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "robust-and-secure-programming",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "A sign-up form asks for the month and the day of a person’s birthday, as two numbers. It must not accept a date that does not exist. A birthday can be 29 February.",
+      "requirements": [
+        "get the user to enter the month, as a whole number",
+        "keep getting the month until it is from 1 to 12",
+        "then get the user to enter the day, as a whole number",
+        "keep getting the day until it is from 1 to the number of days in that month: 30 for months 4, 6, 9 and 11; 29 for month 2; 31 for every other month",
+        "output the date as the day, a `/` and the month, for example `29/2`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using two condition-controlled loops, one for the month and then one for the day."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a month loop that repeats below 1 and above 12."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for 30 days for months 4, 6, 9 and 11, each tested against the month variable."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for 29 days for month 2 and 31 for every other month."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for a day loop that repeats below 1 and above the number of days in the month."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the day, `/` and the month on one line, after both loops."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Between the two loops, work out how many days the month has. Start it at 31 and change it for the months that are shorter.",
+        "int month;\ndo\n{\n   month = Convert.ToInt32(Console.ReadLine());\n} while (___);\nint daysInMonth = 31;\nif (month == 4 || ___)\n{\n   daysInMonth = 30;\n}\n...\nint day;\ndo\n...\nConsole.WriteLine(day + \"/\" + month);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "5",
+            "17"
+          ],
+          "output": [
+            "17/5"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "13",
+            "12",
+            "31"
+          ],
+          "output": [
+            "31/12"
+          ],
+          "note": "0 and 13 are either side of the months; December has 31 days"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4",
+            "31",
+            "30"
+          ],
+          "output": [
+            "30/4"
+          ],
+          "note": "April has 30 days"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2",
+            "30",
+            "29"
+          ],
+          "output": [
+            "29/2"
+          ],
+          "note": "29 is the most for February"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1",
+            "0",
+            "1"
+          ],
+          "output": [
+            "1/1"
+          ],
+          "note": "0 is one below the first day"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "9",
+            "31",
+            "15"
+          ],
+          "output": [
+            "15/9"
+          ],
+          "note": "September has 30 days"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "11",
+            "31",
+            "-4",
+            "30"
+          ],
+          "output": [
+            "30/11"
+          ]
+        }
+      ],
+      "model": "int month;\ndo // @B\n{\n   month = Convert.ToInt32(Console.ReadLine());\n} while (month < 1 || month > 12); // @C\nint daysInMonth = 31; // @E\nif (month == 4 || month == 6 || month == 9 || month == 11) // @D\n{\n   daysInMonth = 30; // @D\n}\nelse if (month == 2) // @E\n{\n   daysInMonth = 29; // @E\n}\nint day;\ndo // @B\n{\n   day = Convert.ToInt32(Console.ReadLine());\n} while (day < 1 || day > daysInMonth); // @F\nConsole.WriteLine(day + \"/\" + month); // @G",
+      "wrong": [
+        {
+          "code": "int month;\ndo\n{\n   month = Convert.ToInt32(Console.ReadLine());\n} while (month < 1 || month > 12);\nint daysInMonth = 31;\nif (month == 4 || 6 || 9 || 11)\n{\n   daysInMonth = 30;\n}\nelse if (month == 2)\n{\n   daysInMonth = 29;\n}\nint day;\ndo\n{\n   day = Convert.ToInt32(Console.ReadLine());\n} while (day < 1 || day > daysInMonth);\nConsole.WriteLine(day + \"/\" + month);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "or-not-tested",
+          "compiles": false,
+          "why": "`month == 4 || 6` asks whether 6 is true, which means nothing in C#, and a compiler refuses it. Each part names the variable: `month == 4 || month == 6 || …`. The examiner reports of 2023 and 2024 both name this mistake."
+        },
+        {
+          "code": "int month;\ndo\n{\n   month = Convert.ToInt32(Console.ReadLine());\n} while (month < 1 || month > 12);\nint daysInMonth = 31;\nif (month == 4 || month == 6 || month == 9 || month == 11)\n{\n   daysInMonth = 30;\n}\nelse if (month == 2)\n{\n   daysInMonth = 29;\n}\nint day;\ndo\n{\n   day = Convert.ToInt32(Console.ReadLine());\n} while (day < 1 || day >= daysInMonth);\nConsole.WriteLine(day + \"/\" + month);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "`day >= daysInMonth` refuses the last day of every month, so 30 April and 31 December can never be entered. The last day is allowed: repeat only when `day > daysInMonth`."
+        },
+        {
+          "code": "int month;\ndo\n{\n   month = Convert.ToInt32(Console.ReadLine());\n} while (month < 1 || month > 12);\nint daysInMonth = 31;\nif (month == 4 || month == 6 || month == 9 || month == 11)\n{\n   daysInMonth = 30;\n}\nelse if (month == 2)\n{\n   daysInMonth = 29;\n}\nint day;\ndo\n{\n   day = Convert.ToInt32(Console.ReadLine());\n} while (day < 1 || day > daysInMonth);\nConsole.WriteLine(day + '/' + month);",
+          "loses": [
+            "G"
+          ],
+          "mistake": "join",
+          "why": "`'/'` in single quotes is a `char`, and a `char` added to a number is a number: 17 + 47 + 5 prints `69`. Text goes in double quotes: `day + \"/\" + month`."
+        }
+      ],
+      "mistakes": [
+        "or-not-tested",
+        "boundary",
+        "join",
+        "no-loop"
+      ]
+    },
+    {
+      "id": "darts-countdown",
+      "title": "Count down to zero",
+      "kind": "repeat",
+      "rung": "exam",
+      "marks": 8,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.5",
+        "1.6"
+      ],
+      "scenario": "In a game played with darts, a player starts on 101 points and must get down to exactly 0. Each dart scores from 0 to 60 points.",
+      "requirements": [
+        "keep getting the user to enter the score of the next dart, as a whole number, until the player has exactly 0 points left",
+        "a score below 0 or above 60 is not possible: output `Invalid`, and do not count it as a dart",
+        "take each possible score off the points left, unless it would take them below 0: then output `Bust` and leave the points as they were. A bust dart still counts as a dart",
+        "after each dart that is not bust, output the points left",
+        "when the points reach 0, output `Darts thrown:` and the number of darts on one line, for example `Darts thrown: 3`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a condition-controlled loop that stops at exactly 0, with nested selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting each score inside the loop and storing it as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting `Invalid` below 0 and above 60, with the score neither counted nor taken off."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for taking the score off when it leaves 0 or more, a score equal to the points left included."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting `Bust`, with the points unchanged, when the score is more than the points left."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for counting every possible dart, bust ones included, and no impossible ones."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the points left after each dart that is not bust, and `Darts thrown:` with the count after the loop."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "Three cases for each score, in this order: impossible, bust, and taken off. Only the last two are darts.",
+        "int pointsLeft = 101;\nint darts = 0;\nwhile (pointsLeft != ___)\n{\n   int score = Convert.ToInt32(Console.ReadLine());\n   if (score < 0 || score > 60)\n   {\n      Console.WriteLine(\"Invalid\");\n   }\n   else\n   {\n      darts = ___;\n      if (score > ___)\n      ...\n   }\n}\nConsole.WriteLine(\"Darts thrown: \" + darts);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "60",
+            "41"
+          ],
+          "output": [
+            "41",
+            "0",
+            "Darts thrown: 2"
+          ],
+          "note": "41 is exactly the points left"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "1"
+          ],
+          "output": [
+            "81",
+            "61",
+            "41",
+            "21",
+            "1",
+            "0",
+            "Darts thrown: 6"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "60",
+            "42",
+            "41"
+          ],
+          "output": [
+            "41",
+            "Bust",
+            "0",
+            "Darts thrown: 3"
+          ],
+          "note": "42 is one more than the points left"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "61",
+            "60",
+            "41"
+          ],
+          "output": [
+            "Invalid",
+            "41",
+            "0",
+            "Darts thrown: 2"
+          ],
+          "note": "61 is one over the most a dart can score"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "-1",
+            "0",
+            "60",
+            "41"
+          ],
+          "output": [
+            "Invalid",
+            "101",
+            "41",
+            "0",
+            "Darts thrown: 3"
+          ],
+          "note": "−1 is impossible; 0 is a dart that missed"
+        }
+      ],
+      "model": "int pointsLeft = 101;\nint darts = 0;\nwhile (pointsLeft != 0) // @B\n{\n   int score = Convert.ToInt32(Console.ReadLine()); // @C\n   if (score < 0 || score > 60) // @D\n   {\n      Console.WriteLine(\"Invalid\"); // @D\n   }\n   else\n   {\n      darts = darts + 1; // @G\n      if (score > pointsLeft) // @F\n      {\n         Console.WriteLine(\"Bust\"); // @F\n      }\n      else\n      {\n         pointsLeft = pointsLeft - score; // @E\n         Console.WriteLine(pointsLeft); // @H\n      }\n   }\n}\nConsole.WriteLine(\"Darts thrown: \" + darts); // @H",
+      "wrong": [
+        {
+          "code": "int pointsLeft = 101;\nint darts = 0;\nwhile (pointsLeft != 0)\n{\n   int score = Convert.ToInt32(Console.ReadLine());\n   if (score < 0 || score > 60)\n   {\n      Console.WriteLine(\"Invalid\");\n   }\n   else\n   {\n      darts = darts + 1;\n      if (score >= pointsLeft)\n      {\n         Console.WriteLine(\"Bust\");\n      }\n      else\n      {\n         pointsLeft = pointsLeft - score;\n         Console.WriteLine(pointsLeft);\n      }\n   }\n}\nConsole.WriteLine(\"Darts thrown: \" + darts);",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "A score equal to the points left takes them to exactly 0, which is the way to win, but `>=` calls it bust, so the game can never end. Bust is only when the score is more than the points left: `>`."
+        },
+        {
+          "code": "int pointsLeft = 101;\nint darts = 0;\nwhile (pointsLeft != 0)\n{\n   int score = Convert.ToInt32(Console.ReadLine());\n   if (score < 0 || score > 60)\n   {\n      Console.WriteLine(\"Invalid\");\n   }\n   else if (score > pointsLeft)\n   {\n      Console.WriteLine(\"Bust\");\n   }\n   else\n   {\n      darts = darts + 1;\n      pointsLeft = pointsLeft - score;\n      Console.WriteLine(pointsLeft);\n   }\n}\nConsole.WriteLine(\"Darts thrown: \" + darts);",
+          "loses": [
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The count is only in the branch that takes points off, so a bust dart is not counted: 60, 42 and 41 gives 2 darts, not 3. The task says a bust dart still counts."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "missed-requirement",
+        "output-placement",
+        "no-loop"
+      ]
     }
   ]
 }

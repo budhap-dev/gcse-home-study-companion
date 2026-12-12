@@ -98,6 +98,9 @@ const ROUTES = [
   '/subjects/computer-science/programming/even-or-odd',
   { path: '/subjects/computer-science/programming/interpolate-name-age', tap: ['[data-option="1"]', 'button:has-text("Check answer")'] },
   { path: '/subjects/computer-science/programming/times-table', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
+  // Exam programs A and B (box 3): the darts task, whose table has the longest rows of output
+  // and whose scheme runs to H, taken to its marking with both hints open.
+  { path: '/subjects/computer-science/programming/darts-countdown', tap: ['button:has-text("Stuck? Show a hint")', 'button:has-text("Still stuck? Show a skeleton")', 'button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
   // Turn the card, then send it off the deck: the flight must stay within the page.
   { path: '/subjects/physics/topics/behaviour-of-gases/flashcards', tap: ['.flashcard', 'button:has-text("Got it")'] },
 ]
