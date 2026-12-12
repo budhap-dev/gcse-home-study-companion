@@ -259,6 +259,1250 @@
         "or-not-tested",
         "missed-requirement"
       ]
+    },
+    {
+      "id": "seat-label",
+      "title": "A label for a train seat",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.8",
+        "3.2.1",
+        "3.2.7"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.8"
+      ],
+      "scenario": "A train labels each seat with its coach letter and a two-digit seat number. Seat 7 in coach C is `C07`; seat 42 in coach A is `A42`.",
+      "requirements": [
+        "get the user to enter the coach letter, one capital letter",
+        "get the user to enter the seat number, a whole number from 1 to 99",
+        "make the label: the coach letter, then the seat number written with two digits, so a seat below 10 has a `0` in front of it",
+        "output the label."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the coach letter as text and the seat number as a number."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for a condition that is true for seats 1 to 9 only."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for putting a `0` before the seat number for those seats, and not for the others."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for joining the coach letter first, with `+`, and outputting the label once."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "A seat below 10 is the only one that needs the extra `0`, so one `if … else` decides what goes between the letter and the number.",
+        "string coach = Console.ReadLine();\nint seat = Convert.ToInt32(Console.ReadLine());\nstring label;\nif (seat < ___)\n{\n   label = coach + ___ + seat;\n}\nelse\n{\n   label = ___;\n}\nConsole.WriteLine(label);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "C",
+            "7"
+          ],
+          "output": [
+            "C07"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "A",
+            "42"
+          ],
+          "output": [
+            "A42"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "B",
+            "9"
+          ],
+          "output": [
+            "B09"
+          ],
+          "note": "9 is the last seat with one digit"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "B",
+            "10"
+          ],
+          "output": [
+            "B10"
+          ],
+          "note": "10 is the first seat with two digits"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "D",
+            "1"
+          ],
+          "output": [
+            "D01"
+          ],
+          "note": "the first seat"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "F",
+            "99"
+          ],
+          "output": [
+            "F99"
+          ],
+          "note": "the last seat"
+        }
+      ],
+      "model": "string coach = Console.ReadLine(); // @A\nint seat = Convert.ToInt32(Console.ReadLine()); // @A\nstring label;\nif (seat < 10) // @B\n{\n   label = coach + \"0\" + seat; // @C\n}\nelse\n{\n   label = coach + seat;\n}\nConsole.WriteLine(label); // @D",
+      "wrong": [
+        {
+          "code": "string coach = Console.ReadLine();\nint seat = Convert.ToInt32(Console.ReadLine());\nstring label;\nif (seat <= 10)\n{\n   label = coach + \"0\" + seat;\n}\nelse\n{\n   label = coach + seat;\n}\nConsole.WriteLine(label);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "boundary",
+          "why": "Seat 10 already has two digits, but `seat <= 10` gives it a `0` too: `B010`. Below 10 is `< 10`."
+        },
+        {
+          "code": "char coach = Convert.ToChar(Console.ReadLine());\nint seat = Convert.ToInt32(Console.ReadLine());\nif (seat < 10)\n{\n   Console.WriteLine(coach + \"0\" + seat);\n}\nelse\n{\n   Console.WriteLine(coach + seat);\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "join",
+          "why": "A `char` added to a number is a number in C#: `A` is code 65, so seat 42 in coach A prints `107`. With `\"0\"` in between it happens to work, which hides the slip. Keep the letter as a `string`."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "join",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "count-vowels",
+      "title": "Count the vowels",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 5,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.8",
+        "3.2.2",
+        "3.2.5"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.8"
+      ],
+      "scenario": "A word game scores a sentence by the number of vowels in it.",
+      "requirements": [
+        "get the user to enter a sentence, in lowercase letters",
+        "look at each character in turn and count the ones that are `a`, `e`, `i`, `o` or `u`; do not use a built-in method that counts for you",
+        "output the number of vowels."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop that looks at every character and never goes past the last one."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for getting the sentence from the user and storing it."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for a condition that tests the character against all five vowels, each comparison naming the character."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for adding 1 to a count for each vowel."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting the count once, after the loop."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "A `for` loop from 0 to `sentence.Length - 1` reads `sentence[i]`, one character at a time. A character goes in single quotes: `'a'`.",
+        "string sentence = Console.ReadLine();\nint vowels = 0;\nfor (int i = 0; i < ___; i++)\n{\n   char letter = sentence[i];\n   if (letter == 'a' || letter == ___ || ___)\n   {\n      vowels = ___;\n   }\n}\nConsole.WriteLine(vowels);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "hello world"
+          ],
+          "output": [
+            "3"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "queue"
+          ],
+          "output": [
+            "4"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "aeiou"
+          ],
+          "output": [
+            "5"
+          ],
+          "note": "vowels at the first and the last position"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "a"
+          ],
+          "output": [
+            "1"
+          ],
+          "note": "one character"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "rhythm"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "no vowels at all"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            ""
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "nothing typed"
+        }
+      ],
+      "model": "string sentence = Console.ReadLine(); // @B\nint vowels = 0;\nfor (int i = 0; i < sentence.Length; i++) // @A\n{\n   char letter = sentence[i];\n   if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u') // @C\n   {\n      vowels = vowels + 1; // @D\n   }\n}\nConsole.WriteLine(vowels); // @E",
+      "alternative": {
+        "code": "string sentence = Console.ReadLine();\nint vowels = 0;\nforeach (char letter in sentence)\n{\n   if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u')\n   {\n      vowels = vowels + 1;\n   }\n}\nConsole.WriteLine(vowels);",
+        "note": "`foreach` hands you each character in turn, with no index to get wrong."
+      },
+      "wrong": [
+        {
+          "code": "string sentence = Console.ReadLine();\nint vowels = 0;\nfor (int i = 0; i < sentence.Length; i++)\n{\n   char letter = sentence[i];\n   if (letter == 'a' || 'e' || 'i' || 'o' || 'u')\n   {\n      vowels = vowels + 1;\n   }\n}\nConsole.WriteLine(vowels);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "or-not-tested",
+          "compiles": false,
+          "why": "`letter == 'a' || 'e'` asks whether `'e'` is true, which means nothing in C#, and a compiler refuses it. Each comparison names the character: `letter == 'a' || letter == 'e' || …`."
+        },
+        {
+          "code": "string sentence = Console.ReadLine();\nint vowels = 0;\nfor (int i = 0; i <= sentence.Length; i++)\n{\n   char letter = sentence[i];\n   if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u')\n   {\n      vowels = vowels + 1;\n   }\n}\nConsole.WriteLine(vowels);",
+          "loses": [
+            "A"
+          ],
+          "mistake": "out-of-range",
+          "why": "The last character is at `sentence.Length - 1`, so `i <= sentence.Length` reads one past the end and the program crashes on every sentence. Use `<`."
+        }
+      ],
+      "mistakes": [
+        "or-not-tested",
+        "out-of-range",
+        "output-placement",
+        "off-by-one"
+      ]
+    },
+    {
+      "id": "hide-phone-number",
+      "title": "Hide a phone number",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 5,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.2"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.8"
+      ],
+      "scenario": "A delivery app shows the driver only part of a customer’s phone number. `07700900123` is shown as `07******123`.",
+      "requirements": [
+        "get the user to enter a phone number, as text; it is all digits and at least 6 characters long, but the length can vary",
+        "make a new string: the first two characters as they are, then one `*` for each character in between, then the last three characters as they are",
+        "output the new string."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the phone number from the user and storing it as text."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for taking the first two characters, counted from 0."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for taking the last three characters, found from the length, not from a fixed position."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for adding one `*` for each character between them, using the length."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for joining the three parts in order and outputting them once."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "A number with 11 characters has 11 − 5 = 6 in the middle. The last three start at position `Length - 3`.",
+        "string phone = Console.ReadLine();\nstring shown = phone.Substring(___, ___);\nfor (int i = 2; i < phone.Length - ___; i++)\n{\n   shown = shown + \"*\";\n}\nshown = shown + phone.Substring(___, 3);\nConsole.WriteLine(shown);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "07700900123"
+          ],
+          "output": [
+            "07******123"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "447911123456"
+          ],
+          "output": [
+            "44*******456"
+          ],
+          "note": "12 digits: the length varies"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "123456"
+          ],
+          "output": [
+            "12*456"
+          ],
+          "note": "the shortest number: one character hidden"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "0123456789"
+          ],
+          "output": [
+            "01*****789"
+          ]
+        }
+      ],
+      "model": "string phone = Console.ReadLine(); // @A\nstring shown = phone.Substring(0, 2); // @B\nfor (int i = 2; i < phone.Length - 3; i++) // @D\n{\n   shown = shown + \"*\"; // @D\n}\nshown = shown + phone.Substring(phone.Length - 3, 3); // @C,E\nConsole.WriteLine(shown); // @E",
+      "wrong": [
+        {
+          "code": "string phone = Console.ReadLine();\nstring shown = phone.Substring(0, 2) + \"******\" + phone.Substring(8, 3);\nConsole.WriteLine(shown);",
+          "loses": [
+            "C",
+            "D"
+          ],
+          "mistake": "fixed-position",
+          "why": "This works for an 11-digit number only. The six stars and position 8 are written in, so a 12-digit number loses a digit and a 6-digit one crashes. Work both out from `phone.Length`."
+        },
+        {
+          "code": "string phone = Console.ReadLine();\nstring shown = phone.Substring(0, 2);\nfor (int i = 2; i <= phone.Length - 3; i++)\n{\n   shown = shown + \"*\";\n}\nshown = shown + phone.Substring(phone.Length - 3, 3);\nConsole.WriteLine(shown);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "off-by-one",
+          "why": "From 2 up to and including `Length - 3` is one step too many: `07700900123` gets seven stars, not six. Count the loop by hand on the shortest number, where one star is right."
+        }
+      ],
+      "mistakes": [
+        "fixed-position",
+        "off-by-one",
+        "substring-from-1",
+        "out-of-range"
+      ]
+    },
+    {
+      "id": "name-initials",
+      "title": "Initials from a full name",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.2"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.8"
+      ],
+      "scenario": "A school prints the initials of each student’s full name on their locker. A full name is one or more words with a single space between each, such as `mary ann lee`.",
+      "requirements": [
+        "get the user to enter a full name",
+        "make the initials: the first character of the name, and every character that comes straight after a space",
+        "look through the name one character at a time; do not use a built-in method that splits it into words",
+        "output the initials in capital letters, for example `MAL`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to look at the characters in turn."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the full name from the user and storing it."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for always including the first character."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for including each character that comes after a space, without looking past the end of the name."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the initials in capitals, once, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Start the initials with the first character. Then, from position 1, take any character whose neighbour on the left is a space. `ToUpper()` turns a string into capitals.",
+        "string fullName = Console.ReadLine();\nstring initials = fullName.Substring(0, 1);\nfor (int i = 1; i < fullName.Length; i++)\n{\n   if (fullName[___] == ' ')\n   {\n      initials = initials + ___;\n   }\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "mary ann lee"
+          ],
+          "output": [
+            "MAL"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "Jo Ng"
+          ],
+          "output": [
+            "JN"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "tom"
+          ],
+          "output": [
+            "T"
+          ],
+          "note": "one word: only the first character"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "a b c d"
+          ],
+          "output": [
+            "ABCD"
+          ],
+          "note": "every word one letter long"
+        }
+      ],
+      "model": "string fullName = Console.ReadLine(); // @C\nstring initials = fullName.Substring(0, 1); // @D\nfor (int i = 1; i < fullName.Length; i++) // @B\n{\n   if (fullName[i - 1] == ' ') // @E\n   {\n      initials = initials + fullName[i]; // @E\n   }\n}\nConsole.WriteLine(initials.ToUpper()); // @F",
+      "alternative": {
+        "code": "string fullName = Console.ReadLine();\nstring initials = fullName.Substring(0, 1);\nfor (int i = 0; i < fullName.Length - 1; i++)\n{\n   if (fullName[i] == ' ')\n   {\n      initials = initials + fullName[i + 1];\n   }\n}\nConsole.WriteLine(initials.ToUpper());",
+        "note": "Find each space and take the character after it. The loop stops one early, at `Length - 1`, so `i + 1` is never past the end."
+      },
+      "wrong": [
+        {
+          "code": "string fullName = Console.ReadLine();\nstring initials = \"\";\nfor (int i = 1; i < fullName.Length; i++)\n{\n   if (fullName[i - 1] == ' ')\n   {\n      initials = initials + fullName[i];\n   }\n}\nConsole.WriteLine(initials.ToUpper());",
+          "loses": [
+            "D"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The first word has no space before it, so it is never found: `mary ann lee` gives `AL`, and a one-word name gives nothing. Start the initials with the first character."
+        },
+        {
+          "code": "string fullName = Console.ReadLine();\nstring initials = fullName.Substring(1, 1);\nfor (int i = 1; i < fullName.Length; i++)\n{\n   if (fullName[i - 1] == ' ')\n   {\n      initials = initials + fullName[i];\n   }\n}\nConsole.WriteLine(initials.ToUpper());",
+          "loses": [
+            "D"
+          ],
+          "mistake": "substring-from-1",
+          "why": "`Substring(1, 1)` is the second character, because positions count from 0: `mary ann lee` gives `AAL`. The first character is `Substring(0, 1)`."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "substring-from-1",
+        "out-of-range",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "palindrome",
+      "title": "Does it read the same backwards?",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.2"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.8"
+      ],
+      "scenario": "A palindrome is a word that reads the same backwards as forwards, such as `level` or `noon`.",
+      "requirements": [
+        "get the user to enter a word, in lowercase letters",
+        "check, one character at a time, whether the word reads the same backwards; do not use a built-in method that reverses it",
+        "output `Palindrome` if it does and `Not a palindrome` if it does not."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration to compare characters."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the word from the user and storing it."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for comparing the character at each position with the one the same distance from the other end (`Length - 1 - i`)."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for recording any pair that does not match, without looking past either end."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting one of the two messages once, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "The last character is at `word.Length - 1`, so the partner of position `i` is `word.Length - 1 - i`. A `bool` that starts `true` becomes `false` at the first pair that differs.",
+        "string word = Console.ReadLine();\nbool same = true;\nfor (int i = 0; i < word.Length / 2; i++)\n{\n   if (word[i] != word[___])\n   {\n      same = false;\n   }\n}\nif (same)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "level"
+          ],
+          "output": [
+            "Palindrome"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "noon"
+          ],
+          "output": [
+            "Palindrome"
+          ],
+          "note": "an even number of letters"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "house"
+          ],
+          "output": [
+            "Not a palindrome"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "a"
+          ],
+          "output": [
+            "Palindrome"
+          ],
+          "note": "one letter"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "ab"
+          ],
+          "output": [
+            "Not a palindrome"
+          ],
+          "note": "the shortest word that is not"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "abca"
+          ],
+          "output": [
+            "Not a palindrome"
+          ],
+          "note": "the ends match but the middle does not"
+        }
+      ],
+      "model": "string word = Console.ReadLine(); // @C\nbool same = true;\nfor (int i = 0; i < word.Length / 2; i++) // @B\n{\n   if (word[i] != word[word.Length - 1 - i]) // @D\n   {\n      same = false; // @E\n   }\n}\nif (same)\n{\n   Console.WriteLine(\"Palindrome\"); // @F\n}\nelse\n{\n   Console.WriteLine(\"Not a palindrome\"); // @F\n}",
+      "alternative": {
+        "code": "string word = Console.ReadLine();\nstring backwards = \"\";\nfor (int i = word.Length - 1; i >= 0; i--)\n{\n   backwards = backwards + word[i];\n}\nif (backwards == word)\n{\n   Console.WriteLine(\"Palindrome\");\n}\nelse\n{\n   Console.WriteLine(\"Not a palindrome\");\n}",
+        "note": "Build the word backwards with a loop that counts down from the last position to 0, then compare the two strings."
+      },
+      "wrong": [
+        {
+          "code": "string word = Console.ReadLine();\nbool same = true;\nfor (int i = 0; i < word.Length / 2; i++)\n{\n   if (word[i] != word[word.Length - i])\n   {\n      same = false;\n   }\n}\nif (same)\n{\n   Console.WriteLine(\"Palindrome\");\n}\nelse\n{\n   Console.WriteLine(\"Not a palindrome\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "out-of-range",
+          "why": "When `i` is 0, `word.Length - i` is the length itself, one past the last character, so the program crashes. The last character is `word.Length - 1`."
+        },
+        {
+          "code": "string word = Console.ReadLine();\nfor (int i = 0; i < word.Length / 2; i++)\n{\n   if (word[i] != word[word.Length - 1 - i])\n   {\n      Console.WriteLine(\"Not a palindrome\");\n   }\n   else\n   {\n      Console.WriteLine(\"Palindrome\");\n   }\n}",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "The output is inside the loop, so `abca` prints `Palindrome` and then `Not a palindrome`, and a one-letter word prints nothing. Decide once, after every pair has been checked."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "output-placement",
+        "off-by-one",
+        "substring-from-1"
+      ]
+    },
+    {
+      "id": "locker-code",
+      "title": "Check a locker code",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 7,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.5",
+        "1.8"
+      ],
+      "scenario": "Lockers at a gym open with a code of two capital letters followed by three digits, such as `KM042`.",
+      "requirements": [
+        "get the user to enter a code",
+        "the code is valid only if it is exactly 5 characters long, its first two characters are capital letters from `A` to `Z`, and its last three are digits from `0` to `9`",
+        "check the length first, so that the program never looks past the end of a short code",
+        "output `Valid` or `Invalid`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using selection, with iteration or a condition for each character."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the code from the user and storing it as text."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for checking the length is exactly 5 before any character is looked at."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for checking that characters 0 and 1 are from `A` to `Z`, both ends included."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for checking that characters 2, 3 and 4 are from `0` to `9`."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting one message, once, after every check."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Characters compare like numbers: `c >= 'A' && c <= 'Z'` is a capital letter. Start with `valid` false, set it true only inside the length check, and let any bad character set it false again.",
+        "string code = Console.ReadLine();\nbool valid = false;\nif (code.Length == ___)\n{\n   valid = true;\n   for (int i = 0; i < 2; i++)\n   {\n      if (code[i] < 'A' || code[i] > ___)\n      {\n         valid = false;\n      }\n   }\n   ...\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "KM042"
+          ],
+          "output": [
+            "Valid"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "AZ999"
+          ],
+          "output": [
+            "Valid"
+          ],
+          "note": "A and Z are the first and last capital letters"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "@Z000"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "@ comes just before A"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "A[000"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "[ comes just after Z"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "km042"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "lowercase letters"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "K1042"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "a digit where a letter should be"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "KM04A"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "a letter where a digit should be"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "KM04"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "4 characters, one too few"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "KM0423"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "6 characters, one too many"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            ""
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "nothing typed"
+        }
+      ],
+      "model": "string code = Console.ReadLine(); // @C\nbool valid = false;\nif (code.Length == 5) // @D\n{\n   valid = true;\n   for (int i = 0; i < 2; i++) // @B\n   {\n      if (code[i] < 'A' || code[i] > 'Z') // @E\n      {\n         valid = false;\n      }\n   }\n   for (int i = 2; i < 5; i++)\n   {\n      if (code[i] < '0' || code[i] > '9') // @F\n      {\n         valid = false;\n      }\n   }\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\"); // @G\n}\nelse\n{\n   Console.WriteLine(\"Invalid\"); // @G\n}",
+      "wrong": [
+        {
+          "code": "string code = Console.ReadLine();\nbool valid = true;\nfor (int i = 0; i < 2; i++)\n{\n   if (code[i] < 'A' || code[i] > 'Z')\n   {\n      valid = false;\n   }\n}\nfor (int i = 2; i < 5; i++)\n{\n   if (code[i] < '0' || code[i] > '9')\n   {\n      valid = false;\n   }\n}\nif (code.Length != 5)\n{\n   valid = false;\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\");\n}\nelse\n{\n   Console.WriteLine(\"Invalid\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "out-of-range",
+          "why": "The characters are read before the length is checked, so `KM04` crashes at position 4, which is not there. Check the length first and read the characters only inside that check."
+        },
+        {
+          "code": "string code = Console.ReadLine();\nbool valid = false;\nif (code.Length == 5)\n{\n   valid = true;\n   for (int i = 0; i < 2; i++)\n   {\n      if (code[i] <= 'A' || code[i] >= 'Z')\n      {\n         valid = false;\n      }\n   }\n   for (int i = 2; i < 5; i++)\n   {\n      if (code[i] < '0' || code[i] > '9')\n      {\n         valid = false;\n      }\n   }\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\");\n}\nelse\n{\n   Console.WriteLine(\"Invalid\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "boundary",
+          "why": "`<= 'A'` and `>= 'Z'` turn away A and Z themselves, so `AZ999` is called invalid. A to Z includes both ends: reject only `< 'A'` and `> 'Z'`."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "boundary",
+        "or-not-tested",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "check-a-time",
+      "title": "Check a time",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.8",
+        "3.2.1",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.8",
+        "1.10"
+      ],
+      "scenario": "An alarm clock app takes a time typed in the 24-hour form `HH:MM`, such as `07:45` or `23:05`.",
+      "requirements": [
+        "get the user to enter a time, as text",
+        "the time is valid only if it is exactly 5 characters long with `:` as its third character, the hours (the first two characters) are from `00` to `23`, and the minutes (the last two characters) are from `00` to `59`",
+        "you can assume that when the length and the `:` are right, the other four characters are digits",
+        "output `Valid` or `Invalid`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using nested selection, so the hours and minutes are only worked out when the length and the `:` are right."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the time from the user and storing it as text."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for checking the length is 5 and the character at position 2 is `:`, the length first."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for taking the hours as `Substring(0, 2)` and converting them to a number."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for taking the minutes as `Substring(3, 2)` and converting them to a number."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for allowing hours up to 23 and minutes up to 59, both included, and outputting one message once."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "`&&` stops as soon as one side is false, so `time.Length == 5 && time[2] == ':'` never reads position 2 of a short string. Only then cut out the two numbers.",
+        "string time = Console.ReadLine();\nbool valid = false;\nif (time.Length == 5 && time[2] == ___)\n{\n   int hours = Convert.ToInt32(time.Substring(___, ___));\n   int minutes = Convert.ToInt32(time.Substring(___, ___));\n   if (___)\n   {\n      valid = true;\n   }\n}\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "07:45"
+          ],
+          "output": [
+            "Valid"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "00:00"
+          ],
+          "output": [
+            "Valid"
+          ],
+          "note": "the first minute of the day"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "23:59"
+          ],
+          "output": [
+            "Valid"
+          ],
+          "note": "the last minute of the day"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "24:00"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "one hour past the last"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "12:60"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "one minute past the last"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "7:45"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "4 characters: no leading 0"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "07-45"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "the wrong separator"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "007:45"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "6 characters"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "9"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "too short to have a third character"
+        }
+      ],
+      "model": "string time = Console.ReadLine(); // @C\nbool valid = false;\nif (time.Length == 5 && time[2] == ':') // @D\n{\n   int hours = Convert.ToInt32(time.Substring(0, 2)); // @E\n   int minutes = Convert.ToInt32(time.Substring(3, 2)); // @F\n   if (hours <= 23 && minutes <= 59) // @G\n   {\n      valid = true;\n   }\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\"); // @G\n}\nelse\n{\n   Console.WriteLine(\"Invalid\"); // @G\n}",
+      "wrong": [
+        {
+          "code": "string time = Console.ReadLine();\nbool valid = false;\nif (time.Length == 5 && time[2] == ':')\n{\n   int hours = Convert.ToInt32(time.Substring(1, 2));\n   int minutes = Convert.ToInt32(time.Substring(4, 2));\n   if (hours <= 23 && minutes <= 59)\n   {\n      valid = true;\n   }\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\");\n}\nelse\n{\n   Console.WriteLine(\"Invalid\");\n}",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "substring-from-1",
+          "why": "Counted from 1, the hours start at 1 and the minutes at 4. In C# they start at 0 and 3: `Substring(1, 2)` of `07:45` is `7:`, which will not convert, and `Substring(4, 2)` runs past the end. Either way the program crashes."
+        },
+        {
+          "code": "string time = Console.ReadLine();\nbool valid = false;\nif (time.Length == 5 && time[2] == ':')\n{\n   int hours = Convert.ToInt32(time.Substring(0, 2));\n   int minutes = Convert.ToInt32(time.Substring(3, 2));\n   if (hours < 23 && minutes < 59)\n   {\n      valid = true;\n   }\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\");\n}\nelse\n{\n   Console.WriteLine(\"Invalid\");\n}",
+          "loses": [
+            "G"
+          ],
+          "mistake": "boundary",
+          "why": "“From 00 to 23” includes 23, so `23:59` is a real time, but `< 23` and `< 59` call it invalid. It is `<= 23` and `<= 59`."
+        },
+        {
+          "code": "string time = Console.ReadLine();\nbool valid = false;\nif (time[2] == ':' && time.Length == 5)\n{\n   int hours = Convert.ToInt32(time.Substring(0, 2));\n   int minutes = Convert.ToInt32(time.Substring(3, 2));\n   if (hours <= 23 && minutes <= 59)\n   {\n      valid = true;\n   }\n}\nif (valid)\n{\n   Console.WriteLine(\"Valid\");\n}\nelse\n{\n   Console.WriteLine(\"Invalid\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "out-of-range",
+          "why": "The two checks are the right ones in the wrong order: `time[2]` is read before the length is known, so `9` crashes. Put the length first, and `&&` will not look further when it fails."
+        }
+      ],
+      "mistakes": [
+        "substring-from-1",
+        "boundary",
+        "out-of-range",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "shift-cipher",
+      "title": "A secret code",
+      "kind": "strings",
+      "rung": "exam",
+      "marks": 8,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.8",
+        "3.2.1",
+        "3.2.2"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "ascii-and-unicode"
+      ],
+      "learn": [
+        "1.8",
+        "1.10"
+      ],
+      "scenario": "A club hides its messages by moving each letter three places along the alphabet: `a` becomes `d`, `b` becomes `e`, and so on. Near the end it wraps round, so `x` becomes `a`, `y` becomes `b` and `z` becomes `c`.",
+      "requirements": [
+        "get the user to enter a message, in lowercase letters and spaces",
+        "build the coded message one character at a time: each letter moved three places, wrapping round after `z`; each space stays a space",
+        "use character codes: `(int)` gives the code of a `char`, and `(char)` turns a code back into a `char`",
+        "output the coded message."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using iteration over the message, with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the message from the user and storing it."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for copying each space unchanged."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for adding 3 to the character code of each letter."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for wrapping codes past `z` back to the start of the alphabet (take 26 off), and only those."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for turning each code back into a `char` and adding it to the coded message in order."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the coded message once, after the loop."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "There are 26 letters, so a code that has gone past `z` comes back to the start when you take 26 off: `x` is 120, add 3 is 123, take 26 is 97, which is `a`.",
+        "string message = Console.ReadLine();\nstring coded = \"\";\nfor (int i = 0; i < message.Length; i++)\n{\n   char letter = message[i];\n   if (letter == ' ')\n   {\n      coded = coded + \" \";\n   }\n   else\n   {\n      int code = (int)letter + ___;\n      if (code > (int)___)\n      {\n         code = ___;\n      }\n      coded = coded + ___;\n   }\n}\nConsole.WriteLine(coded);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "abc"
+          ],
+          "output": [
+            "def"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "hello world"
+          ],
+          "output": [
+            "khoor zruog"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "w"
+          ],
+          "output": [
+            "z"
+          ],
+          "note": "the last letter that does not wrap"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "x"
+          ],
+          "output": [
+            "a"
+          ],
+          "note": "the first letter that wraps"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "z"
+          ],
+          "output": [
+            "c"
+          ],
+          "note": "the last letter of the alphabet"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "xyz abc"
+          ],
+          "output": [
+            "abc def"
+          ]
+        }
+      ],
+      "model": "string message = Console.ReadLine(); // @C\nstring coded = \"\";\nfor (int i = 0; i < message.Length; i++) // @B\n{\n   char letter = message[i];\n   if (letter == ' ') // @D\n   {\n      coded = coded + \" \"; // @D\n   }\n   else\n   {\n      int code = (int)letter + 3; // @E\n      if (code > (int)'z') // @F\n      {\n         code = code - 26; // @F\n      }\n      coded = coded + (char)code; // @G\n   }\n}\nConsole.WriteLine(coded); // @H",
+      "wrong": [
+        {
+          "code": "string message = Console.ReadLine();\nstring coded = \"\";\nfor (int i = 0; i < message.Length; i++)\n{\n   char letter = message[i];\n   if (letter == ' ')\n   {\n      coded = coded + \" \";\n   }\n   else\n   {\n      int code = (int)letter + 3;\n      coded = coded + (char)code;\n   }\n}\nConsole.WriteLine(coded);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "missed-requirement",
+          "why": "With no wrap, `x`, `y` and `z` become `{`, `|` and `}`, the characters after `z` in the code table. The task asks for wrapping round, which needs its own `if`."
+        },
+        {
+          "code": "string message = Console.ReadLine();\nstring coded = \"\";\nfor (int i = 0; i < message.Length; i++)\n{\n   char letter = message[i];\n   if (letter == ' ')\n   {\n      coded = coded + \" \";\n   }\n   else\n   {\n      int code = (int)letter + 3;\n      if (code > (int)'z')\n      {\n         code = code - 26;\n      }\n      coded = coded + code;\n   }\n}\nConsole.WriteLine(coded);",
+          "loses": [
+            "G"
+          ],
+          "mistake": "join",
+          "why": "`coded + code` adds the number as digits, so `abc` comes out as `100101102`. Turn the code back into a letter first: `coded + (char)code`."
+        },
+        {
+          "code": "string message = Console.ReadLine();\nstring coded = \"\";\nfor (int i = 0; i < message.Length; i++)\n{\n   char letter = message[i];\n   if (letter == ' ')\n   {\n      coded = coded + \" \";\n   }\n   else\n   {\n      int code = (int)letter + 3;\n      if (code >= (int)'z')\n      {\n         code = code - 26;\n      }\n      coded = coded + (char)code;\n   }\n}\nConsole.WriteLine(coded);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "`w` moves to `z` exactly, which is still a letter, but `>= (int)'z'` wraps it too and prints a backtick. Only codes past `z` wrap: `>`."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "join",
+        "boundary",
+        "output-placement"
+      ]
     }
   ]
 }
