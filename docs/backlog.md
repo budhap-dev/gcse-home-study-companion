@@ -1659,7 +1659,7 @@ pattern of mark schemes focusing on programming. Then create a plan to add a sec
 programming practice and their answers. The target is to prepare the student for higher level
 and beyond that on programming confidence on C#." **Answered 10 December 2026:** no code
 running in the page (self-marked tasks), Beyond GCSE kept for later; see the owner's answers at
-the end. Box 1 shipped 10 December 2026, box 2 on 11 December.
+the end. Box 1 shipped 10 December 2026, box 2 on 11 December, box 3 on 12 December.
 
 ### Where things stand
 
@@ -1837,8 +1837,23 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
 
   Where a block has one right answer (a gap, a line, a test value), it is a normal
   auto-marked question.
-- [ ] **3. Exam programs: A and B (16).** Tiers, floors and caps; repeat until valid, with
-  attempts counted and locked out.
+- [x] **3. Exam programs: A and B (16).** Shipped 12 December 2026 (10.173.0): eight more of
+  each kind, so the Programming page has ten of each.
+  - **Calculate in tiers:** sports-day points, parcel postage, a phone bill with a cap, a
+    test grade with `Invalid`, a quiz score with a floor and a bonus, an electricity bill in
+    two rates, step points using whole-number division, and bike hire with an age check, a
+    cap and money off after it.
+  - **Repeat until right:** a kitchen timer (a range and a multiple of 5), concert tickets,
+    a rainfall log ended by `-1`, three tries at a quiz question, higher or lower in seven
+    guesses, a lift that stops on weight or people, a birthday month then day, and a
+    countdown to exactly 0 with busts.
+  - 4 to 8 marks, five tasks at grades 4–5, five at 6–7 and six at 8–9. Each has one to three
+    common wrong answers, and .NET runs every one against the table: each must go wrong on
+    at least one row. Two are meant not to compile (`tickets < 1 || > 6`,
+    `month == 4 || 6`).
+  - Scenarios were checked against the five C# Paper 1s before writing: none of the bonus,
+    group charge, essay total, coaching fee, taxi fare, braking distance, car park, card
+    position, password, restaurant bill, dice or word game questions is reused.
 - [ ] **4. Exam programs: C and D (16).** Building codes from strings, checking a format, your
   own linear search, the smallest and largest, consecutive runs, moving along a row.
 - [ ] **5. Exam programs: E, F, G and records (16).** Write a subroutine that returns; call

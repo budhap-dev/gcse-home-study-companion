@@ -382,6 +382,1467 @@
         "missed-requirement",
         "output-placement"
       ]
+    },
+    {
+      "id": "sports-day-points",
+      "title": "Points on sports day",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4",
+        "3.2.5"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.5"
+      ],
+      "scenario": "On a school sports day, a runner’s finishing place in a race earns points for their house. The race has eight lanes, so the places are 1 to 8.",
+      "requirements": [
+        "get the user to enter the runner’s finishing place, as a whole number",
+        "work out the points: 1st place earns 10, 2nd earns 7, 3rd earns 5, and 4th to 8th inclusive earn 2",
+        "output the points, for example `7`",
+        "for any other place, such as `0` or `9`, output `Invalid` instead of points."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the place from the user and storing it as a number."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for conditions that give 10, 7 and 5 points for places 1, 2 and 3."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for a condition that gives 2 points for places 4 to 8, both included."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting `Invalid`, and no points, for every place below 1 or above 8."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "An `if`, then `else if` for each place that earns its own points, then one `else if` with a range check for 4 to 8. Whatever is left is `Invalid`.",
+        "int place = Convert.ToInt32(Console.ReadLine());\nif (place == 1)\n{\n   Console.WriteLine(10);\n}\nelse if (___)\n...\nelse if (place >= ___ && place <= ___)\n{\n   Console.WriteLine(2);\n}\nelse\n{\n   ___\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "2"
+          ],
+          "output": [
+            "7"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "6"
+          ],
+          "output": [
+            "2"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "1"
+          ],
+          "output": [
+            "10"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "3"
+          ],
+          "output": [
+            "5"
+          ],
+          "note": "3 is the last place with points of its own"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4"
+          ],
+          "output": [
+            "2"
+          ],
+          "note": "4 is the first place that earns 2"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "8"
+          ],
+          "output": [
+            "2"
+          ],
+          "note": "8 is the last lane"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "9"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "9 is one past the last lane"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "0 is one below the first place"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "-1"
+          ],
+          "output": [
+            "Invalid"
+          ]
+        }
+      ],
+      "model": "int place = Convert.ToInt32(Console.ReadLine()); // @A\nif (place == 1) // @B\n{\n   Console.WriteLine(10);\n}\nelse if (place == 2) // @B\n{\n   Console.WriteLine(7);\n}\nelse if (place == 3) // @B\n{\n   Console.WriteLine(5);\n}\nelse if (place >= 4 && place <= 8) // @C\n{\n   Console.WriteLine(2);\n}\nelse\n{\n   Console.WriteLine(\"Invalid\"); // @D\n}",
+      "alternative": {
+        "code": "int place = Convert.ToInt32(Console.ReadLine());\nif (place < 1 || place > 8)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse if (place == 1)\n{\n   Console.WriteLine(10);\n}\nelse if (place == 2)\n{\n   Console.WriteLine(7);\n}\nelse if (place == 3)\n{\n   Console.WriteLine(5);\n}\nelse\n{\n   Console.WriteLine(2);\n}",
+        "note": "Rule out the impossible places first. After that, every place left is from 1 to 8, so a plain `else` can give the 2 points."
+      },
+      "wrong": [
+        {
+          "code": "int place = Convert.ToInt32(Console.ReadLine());\nif (place == 1)\n{\n   Console.WriteLine(10);\n}\nelse if (place == 2)\n{\n   Console.WriteLine(7);\n}\nelse if (place == 3)\n{\n   Console.WriteLine(5);\n}\nelse if (place <= 8)\n{\n   Console.WriteLine(2);\n}\nelse\n{\n   Console.WriteLine(\"Invalid\");\n}",
+          "loses": [
+            "C",
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "`place <= 8` checks only the top of the range, so 0 and −1 get 2 points instead of `Invalid`. “4th to 8th” has two ends, so check both: `place >= 4 && place <= 8`."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "no-convert",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "parcel-postage",
+      "title": "Posting a parcel",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 5,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.5"
+      ],
+      "scenario": "A post office prices a parcel by its weight in grams. You can assume the weight entered is more than 0.",
+      "requirements": [
+        "get the user to enter the weight of the parcel in grams, as a whole number",
+        "work out the price in whole pounds: up to 500 g costs £3; over 500 g and up to 2000 g costs £6; over 2000 g and up to 10000 g costs £11",
+        "output the price as a number of pounds, for example `6`",
+        "a parcel over 10000 g is too heavy to send: output `Too heavy` instead of a price."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for getting the weight from the user and storing it as a number."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for £3 up to and including 500 g, and £6 above 500 g up to and including 2000 g."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for £11 above 2000 g up to and including 10000 g."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting `Too heavy`, and no price, above 10000 g."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "Start from the heaviest band and work down, so each `else if` only needs one comparison. “Up to 500 g” includes 500 g.",
+        "int weight = Convert.ToInt32(Console.ReadLine());\nif (weight > ___)\n{\n   Console.WriteLine(\"Too heavy\");\n}\nelse if (weight > ___)\n{\n   Console.WriteLine(11);\n}\nelse if (___)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "250"
+          ],
+          "output": [
+            "3"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "5000"
+          ],
+          "output": [
+            "11"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "500"
+          ],
+          "output": [
+            "3"
+          ],
+          "note": "500 g is the heaviest parcel at £3"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "501"
+          ],
+          "output": [
+            "6"
+          ],
+          "note": "501 g is the lightest parcel at £6"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2000"
+          ],
+          "output": [
+            "6"
+          ],
+          "note": "2000 g is the heaviest parcel at £6"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2001"
+          ],
+          "output": [
+            "11"
+          ],
+          "note": "2001 g is the lightest parcel at £11"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10000"
+          ],
+          "output": [
+            "11"
+          ],
+          "note": "10000 g is the heaviest parcel that can be sent"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10001"
+          ],
+          "output": [
+            "Too heavy"
+          ],
+          "note": "10001 g is the lightest parcel that is too heavy"
+        }
+      ],
+      "model": "int weight = Convert.ToInt32(Console.ReadLine()); // @B\nif (weight > 10000) // @E\n{\n   Console.WriteLine(\"Too heavy\"); // @E\n}\nelse if (weight > 2000) // @D\n{\n   Console.WriteLine(11);\n}\nelse if (weight > 500) // @C\n{\n   Console.WriteLine(6);\n}\nelse\n{\n   Console.WriteLine(3); // @C\n}",
+      "wrong": [
+        {
+          "code": "int weight = Convert.ToInt32(Console.ReadLine());\nif (weight >= 10000)\n{\n   Console.WriteLine(\"Too heavy\");\n}\nelse if (weight >= 2000)\n{\n   Console.WriteLine(11);\n}\nelse if (weight >= 500)\n{\n   Console.WriteLine(6);\n}\nelse\n{\n   Console.WriteLine(3);\n}",
+          "loses": [
+            "C",
+            "D",
+            "E"
+          ],
+          "mistake": "boundary",
+          "why": "“Up to 500 g” includes 500 g, so a 500 g parcel is £3, but `weight >= 500` charges it £6. The same slip moves 2000 g and 10000 g into the band above. Test each limit and the number either side of it."
+        },
+        {
+          "code": "int weight = Convert.ToInt32(Console.ReadLine());\nif (weight > 500)\n{\n   Console.WriteLine(6);\n}\nelse if (weight > 2000)\n{\n   Console.WriteLine(11);\n}\nelse if (weight > 10000)\n{\n   Console.WriteLine(\"Too heavy\");\n}\nelse\n{\n   Console.WriteLine(3);\n}",
+          "loses": [
+            "C",
+            "D",
+            "E"
+          ],
+          "mistake": "band-order",
+          "why": "Every parcel over 2000 g is also over 500 g, so `weight > 500` catches it first: a 5000 g parcel costs £6 and nothing is ever `Too heavy`. Going down from the top, test the biggest limit first."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "band-order",
+        "no-convert",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "phone-data",
+      "title": "A phone bill",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 5,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "A phone contract costs £12 a month and includes 5 GB of data. Each GB used over the 5 GB costs £2 more, but the extra charge is never more than £10.",
+      "requirements": [
+        "get the user to enter the number of GB used this month, as a whole number",
+        "work out the extra charge: £2 for each GB over 5, and nothing when 5 GB or less are used",
+        "the extra charge must never be more than £10",
+        "output the month’s bill in pounds: £12 plus the extra charge, for example `16`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for getting the GB used from the user and storing it as a number."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for an extra charge of 2 for each GB over 5, and 0 when 5 or fewer are used."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for keeping the extra charge at 10 or less."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting 12 plus the extra charge, once, after the extra charge is final."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "Start the extra charge at 0. One `if` works it out when more than 5 GB are used; a second `if` brings it down to 10 when it is more.",
+        "int dataUsed = Convert.ToInt32(Console.ReadLine());\nint extra = 0;\nif (dataUsed > ___)\n{\n   extra = (___) * 2;\n}\nif (extra > ___)\n{\n   ___\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "3"
+          ],
+          "output": [
+            "12"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "8"
+          ],
+          "output": [
+            "18"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "12"
+          ],
+          "note": "no data used at all"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "5"
+          ],
+          "output": [
+            "12"
+          ],
+          "note": "5 GB is the most that costs nothing extra"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "6"
+          ],
+          "output": [
+            "14"
+          ],
+          "note": "6 GB is the first that costs extra"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10"
+          ],
+          "output": [
+            "22"
+          ],
+          "note": "10 GB makes an extra charge of exactly £10"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "11"
+          ],
+          "output": [
+            "22"
+          ],
+          "note": "11 GB would make £12 extra: it stops at £10"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "30"
+          ],
+          "output": [
+            "22"
+          ]
+        }
+      ],
+      "model": "int dataUsed = Convert.ToInt32(Console.ReadLine()); // @B\nint extra = 0;\nif (dataUsed > 5) // @C\n{\n   extra = (dataUsed - 5) * 2; // @C\n}\nif (extra > 10) // @D\n{\n   extra = 10; // @D\n}\nConsole.WriteLine(12 + extra); // @E",
+      "alternative": {
+        "code": "int dataUsed = Convert.ToInt32(Console.ReadLine());\nint bill;\nif (dataUsed > 10)\n{\n   bill = 22;\n}\nelse if (dataUsed > 5)\n{\n   bill = 12 + (dataUsed - 5) * 2;\n}\nelse\n{\n   bill = 12;\n}\nConsole.WriteLine(bill);",
+        "note": "Work out where the cap starts first: £10 extra is 5 GB over, so from 10 GB the bill is always £22. Both earn every mark."
+      },
+      "wrong": [
+        {
+          "code": "int dataUsed = Convert.ToInt32(Console.ReadLine());\nint extra = (dataUsed - 5) * 2;\nif (extra > 10)\n{\n   extra = 10;\n}\nConsole.WriteLine(12 + extra);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "missed-requirement",
+          "why": "With no `if`, a light month makes the extra charge negative: 3 GB gives (3 − 5) × 2 = −4 and a bill of £8. The task says nothing extra for 5 GB or less, so the sum belongs inside an `if`."
+        },
+        {
+          "code": "int dataUsed = Convert.ToInt32(Console.ReadLine());\nint extra = 0;\nif (dataUsed > 5)\n{\n   extra = (dataUsed - 5) * 2;\n   if (extra > 10)\n   {\n      extra = 10;\n   }\n   Console.WriteLine(12 + extra);\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "output-placement",
+          "why": "The output is inside the `if`, so a month of 5 GB or less prints nothing at all. The bill is output for every month, so it goes after the selection, not in it."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "output-placement",
+        "boundary",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "test-grade",
+      "title": "A grade for a test",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.3",
+        "1.5"
+      ],
+      "scenario": "A teacher turns a test mark out of 60 into a grade.",
+      "requirements": [
+        "get the user to enter the mark, as a whole number",
+        "if the mark is below 0 or above 60, output `Invalid` and no grade",
+        "otherwise, output the grade: 48 or more is `A`; 36 to 47 is `B`; 24 to 35 is `C`; below 24 is `U`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using one selection structure (if, else if, else) so that exactly one message is output."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the mark from the user and storing it as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting `Invalid` for a mark below 0 and for a mark above 60."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for giving `A` from 48 and `B` from 36 to 47."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for giving `C` from 24 to 35 and `U` below 24, with every grade reachable."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Deal with `Invalid` first. Then go down from the top grade, so each `else if` needs only its lower limit.",
+        "int mark = Convert.ToInt32(Console.ReadLine());\nif (mark < ___ || mark > ___)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse if (mark >= ___)\n{\n   Console.WriteLine(\"A\");\n}\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "52"
+          ],
+          "output": [
+            "A"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "30"
+          ],
+          "output": [
+            "C"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "48"
+          ],
+          "output": [
+            "A"
+          ],
+          "note": "48 is the lowest A"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "47"
+          ],
+          "output": [
+            "B"
+          ],
+          "note": "47 is the highest B"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "36"
+          ],
+          "output": [
+            "B"
+          ],
+          "note": "36 is the lowest B"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "35"
+          ],
+          "output": [
+            "C"
+          ],
+          "note": "35 is the highest C"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "24"
+          ],
+          "output": [
+            "C"
+          ],
+          "note": "24 is the lowest C"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "23"
+          ],
+          "output": [
+            "U"
+          ],
+          "note": "23 is the highest U"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "U"
+          ],
+          "note": "0 is the lowest mark there is"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "60"
+          ],
+          "output": [
+            "A"
+          ],
+          "note": "60 is full marks"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "61"
+          ],
+          "output": [
+            "Invalid"
+          ]
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "-1"
+          ],
+          "output": [
+            "Invalid"
+          ]
+        }
+      ],
+      "model": "int mark = Convert.ToInt32(Console.ReadLine()); // @C\nif (mark < 0 || mark > 60) // @D\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse if (mark >= 48) // @E\n{\n   Console.WriteLine(\"A\");\n}\nelse if (mark >= 36) // @E\n{\n   Console.WriteLine(\"B\");\n}\nelse if (mark >= 24) // @F\n{\n   Console.WriteLine(\"C\");\n}\nelse\n{\n   Console.WriteLine(\"U\"); // @F\n}",
+      "wrong": [
+        {
+          "code": "int mark = Convert.ToInt32(Console.ReadLine());\nif (mark < 0 || mark > 60)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse if (mark >= 24)\n{\n   Console.WriteLine(\"C\");\n}\nelse if (mark >= 36)\n{\n   Console.WriteLine(\"B\");\n}\nelse if (mark >= 48)\n{\n   Console.WriteLine(\"A\");\n}\nelse\n{\n   Console.WriteLine(\"U\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "band-order",
+          "why": "A mark of 52 is also 24 or more, so `mark >= 24` catches it and prints `C`: nobody can get an A or a B. With lower limits only, start at the top grade."
+        },
+        {
+          "code": "int mark = Convert.ToInt32(Console.ReadLine());\nif (mark > 60)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse if (mark >= 48)\n{\n   Console.WriteLine(\"A\");\n}\nelse if (mark >= 36)\n{\n   Console.WriteLine(\"B\");\n}\nelse if (mark >= 24)\n{\n   Console.WriteLine(\"C\");\n}\nelse\n{\n   Console.WriteLine(\"U\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "Only the top end is checked, so −1 gets a `U` instead of `Invalid`. “Below 0 or above 60” is two conditions joined with `||`, each naming `mark`."
+        }
+      ],
+      "mistakes": [
+        "band-order",
+        "boundary",
+        "or-not-tested",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "quiz-score",
+      "title": "Score for a quiz",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 7,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.2.11"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "A quiz has 10 questions. Each right answer scores 3 points, each wrong answer loses 1 point, and a question left blank scores nothing.",
+      "requirements": [
+        "get the user to enter the number of right answers, then the number of wrong answers",
+        "if the two numbers add up to more than 10, output `Invalid` and no score",
+        "otherwise, work out the score: 3 points for each right answer, take away 1 point for each wrong answer",
+        "the score must never go below 0",
+        "if all 10 answers are right, add a bonus of 5 points",
+        "output the score."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for getting both numbers from the user and storing them as numbers."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for outputting `Invalid`, and no score, when the two add up to more than 10 (and only then)."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for working out 3 times the right answers take away the wrong answers."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for stopping the score going below 0."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for adding 5 when, and only when, all 10 answers are right."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the score once, after its last change."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "One `if … else` for `Invalid`. Inside the `else`: the sum, then an `if` for the floor, then an `if` for the bonus, then the output.",
+        "int right = Convert.ToInt32(Console.ReadLine());\nint wrong = Convert.ToInt32(Console.ReadLine());\nif (right + wrong > ___)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse\n{\n   int score = ___;\n   if (score < 0)\n   {\n      ___\n   }\n   if (___)\n   ...\n   Console.WriteLine(score);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "6",
+            "2"
+          ],
+          "output": [
+            "16"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "0",
+            "0"
+          ],
+          "output": [
+            "0"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1",
+            "3"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "3 − 3 is exactly 0"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1",
+            "4"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "3 − 4 would be −1: it stays at 0"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10",
+            "0"
+          ],
+          "output": [
+            "35"
+          ],
+          "note": "all 10 right: 30 and the bonus"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "9",
+            "1"
+          ],
+          "output": [
+            "26"
+          ],
+          "note": "9 right is one short of the bonus"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "5",
+            "5"
+          ],
+          "output": [
+            "10"
+          ],
+          "note": "5 and 5 make exactly 10 answers, which is allowed"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "8",
+            "3"
+          ],
+          "output": [
+            "Invalid"
+          ],
+          "note": "8 and 3 make 11 answers"
+        }
+      ],
+      "model": "int right = Convert.ToInt32(Console.ReadLine()); // @B\nint wrong = Convert.ToInt32(Console.ReadLine()); // @B\nif (right + wrong > 10) // @C\n{\n   Console.WriteLine(\"Invalid\"); // @C\n}\nelse\n{\n   int score = right * 3 - wrong; // @D\n   if (score < 0) // @E\n   {\n      score = 0; // @E\n   }\n   if (right == 10) // @F\n   {\n      score = score + 5; // @F\n   }\n   Console.WriteLine(score); // @G\n}",
+      "wrong": [
+        {
+          "code": "int right = Convert.ToInt32(Console.ReadLine());\nint wrong = Convert.ToInt32(Console.ReadLine());\nif (right + wrong > 10)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse\n{\n   int score = right * 3 - wrong;\n   if (right == 10)\n   {\n      score = score + 5;\n   }\n   Console.WriteLine(score);\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "There is no floor, so 1 right and 4 wrong scores −1. “Must never go below 0” is a bullet of its own and needs its own `if`."
+        },
+        {
+          "code": "int right = Convert.ToInt32(Console.ReadLine());\nint wrong = Convert.ToInt32(Console.ReadLine());\nif (right + wrong >= 10)\n{\n   Console.WriteLine(\"Invalid\");\n}\nelse\n{\n   int score = right * 3 - wrong;\n   if (score < 0)\n   {\n      score = 0;\n   }\n   if (right == 10)\n   {\n      score = score + 5;\n   }\n   Console.WriteLine(score);\n}",
+          "loses": [
+            "C",
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "“More than 10” is `> 10`. With `>= 10`, answering all ten questions counts as `Invalid`, so 10 right can never earn the bonus."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "boundary",
+        "output-placement",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "electricity-bill",
+      "title": "An electricity bill",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "An energy company works out its bills in pence. The first 200 units of electricity used in a month cost 30p each, and every unit after the first 200 costs 25p. Every bill also has a standing charge of 900p.",
+      "requirements": [
+        "get the user to enter the number of units used this month, as a whole number",
+        "work out the cost of the units: 30p each for the first 200 units, and 25p each for any units over 200",
+        "add the standing charge of 900p",
+        "output the bill in pence, for example `6900`",
+        "if more than 1000 units were used, output `Check meter` on the line after the bill."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using selection to choose how the units are charged."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the units from the user and storing them as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for 30p a unit when 200 units or fewer are used."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for 6000p for the first 200 units plus 25p for each unit over 200, when more than 200 are used."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for adding 900 to every bill."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting `Check meter` after the bill, and only above 1000 units."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Two cases: 200 units or fewer, and more than 200. Over 200, the first 200 still cost 30p each: only the units after them cost 25p.",
+        "int units = Convert.ToInt32(Console.ReadLine());\nint bill;\nif (units <= ___)\n{\n   bill = units * 30;\n}\nelse\n{\n   bill = 200 * 30 + (___) * 25;\n}\nbill = ___;\nConsole.WriteLine(bill);\nif (___)\n..."
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "100"
+          ],
+          "output": [
+            "3900"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "400"
+          ],
+          "output": [
+            "11900"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "900"
+          ],
+          "note": "no units: the standing charge only"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "200"
+          ],
+          "output": [
+            "6900"
+          ],
+          "note": "200 is the last unit at 30p"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "201"
+          ],
+          "output": [
+            "6925"
+          ],
+          "note": "201 is the first unit at 25p"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1000"
+          ],
+          "output": [
+            "26900"
+          ],
+          "note": "1000 units is the most with no warning"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1001"
+          ],
+          "output": [
+            "26925",
+            "Check meter"
+          ],
+          "note": "1001 units is the least with the warning"
+        }
+      ],
+      "model": "int units = Convert.ToInt32(Console.ReadLine()); // @C\nint bill;\nif (units <= 200) // @D\n{\n   bill = units * 30; // @D\n}\nelse\n{\n   bill = 200 * 30 + (units - 200) * 25; // @E\n}\nbill = bill + 900; // @F\nConsole.WriteLine(bill);\nif (units > 1000) // @G\n{\n   Console.WriteLine(\"Check meter\"); // @G\n}",
+      "wrong": [
+        {
+          "code": "int units = Convert.ToInt32(Console.ReadLine());\nint bill;\nif (units <= 200)\n{\n   bill = units * 30;\n}\nelse\n{\n   bill = units * 25;\n}\nbill = bill + 900;\nConsole.WriteLine(bill);\nif (units > 1000)\n{\n   Console.WriteLine(\"Check meter\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "This charges every unit 25p once the total passes 200, so 201 units (5925p) cost less than 200 units (6900p). Only the units after the first 200 are cheaper; the first 200 still cost 30p each."
+        },
+        {
+          "code": "int units = Convert.ToInt32(Console.ReadLine());\nint bill;\nif (units <= 200)\n{\n   bill = units * 30;\n}\nelse\n{\n   bill = 200 * 30 + (units - 200) * 25;\n}\nbill = bill + 900;\nif (units > 1000)\n{\n   Console.WriteLine(\"Check meter\");\n}\nConsole.WriteLine(bill);",
+          "loses": [
+            "G"
+          ],
+          "mistake": "output-placement",
+          "why": "The warning comes out before the bill. The task says the line after the bill, so the `if` for the warning goes after the bill’s `Console.WriteLine`."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "boundary",
+        "output-placement",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "step-points",
+      "title": "Points for steps",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "A fitness app gives points for the number of steps walked in a day.",
+      "requirements": [
+        "get the user to enter the number of steps walked today, as a whole number",
+        "work out the points: under 4000 steps earns 0 points; 4000 to 7999 earns 1 point; 8000 or more earns 3 points",
+        "8000 or more also earns 1 extra point for every full 2000 steps over 8000, so 12500 steps earns 3 + 2 = 5 points",
+        "a day can earn at most 6 points",
+        "output the points."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using selection to choose the band, and selection for the most a day can earn."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the steps from the user and storing them as a number."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for 0 points under 4000 steps and 1 point from 4000 to 7999."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for 3 points from 8000 steps."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for 1 extra point for each full 2000 steps over 8000, using whole-number division."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for keeping the points at 6 or less, and outputting them once, after that."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "`/` between two `int`s throws away the remainder: 4500 / 2000 is 2. That is “every full 2000”.",
+        "int steps = Convert.ToInt32(Console.ReadLine());\nint points;\nif (steps >= ___)\n{\n   points = 3 + (___) / 2000;\n}\nelse if (steps >= ___)\n{\n   points = 1;\n}\nelse\n{\n   points = 0;\n}\nif (points > ___)\n...\nConsole.WriteLine(points);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "2000"
+          ],
+          "output": [
+            "0"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "12500"
+          ],
+          "output": [
+            "5"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "3999"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "3999 is the most steps for 0 points"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4000"
+          ],
+          "output": [
+            "1"
+          ],
+          "note": "4000 is the fewest steps for 1 point"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "7999"
+          ],
+          "output": [
+            "1"
+          ],
+          "note": "7999 is the most steps for 1 point"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "8000"
+          ],
+          "output": [
+            "3"
+          ],
+          "note": "8000 is the fewest steps for 3 points"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "9999"
+          ],
+          "output": [
+            "3"
+          ],
+          "note": "1999 over 8000 is not a full 2000"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10000"
+          ],
+          "output": [
+            "4"
+          ],
+          "note": "exactly 2000 over 8000 earns the first extra point"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "13999"
+          ],
+          "output": [
+            "5"
+          ],
+          "note": "the most steps for 5 points"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "14000"
+          ],
+          "output": [
+            "6"
+          ],
+          "note": "the fewest steps for the most points"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "30000"
+          ],
+          "output": [
+            "6"
+          ],
+          "note": "3 + 11 would be 14: it stops at 6"
+        }
+      ],
+      "model": "int steps = Convert.ToInt32(Console.ReadLine()); // @C\nint points;\nif (steps >= 8000) // @E\n{\n   points = 3 + (steps - 8000) / 2000; // @E,F\n}\nelse if (steps >= 4000) // @D\n{\n   points = 1;\n}\nelse\n{\n   points = 0; // @D\n}\nif (points > 6) // @G\n{\n   points = 6;\n}\nConsole.WriteLine(points); // @G",
+      "wrong": [
+        {
+          "code": "int steps = Convert.ToInt32(Console.ReadLine());\nint points;\nif (steps >= 8000)\n{\n   points = 3 + (steps - 8000) % 2000;\n}\nelse if (steps >= 4000)\n{\n   points = 1;\n}\nelse\n{\n   points = 0;\n}\nif (points > 6)\n{\n   points = 6;\n}\nConsole.WriteLine(points);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "whole-division",
+          "why": "`%` gives what is left over, not how many 2000s fit: 10000 steps gives 3 + 0 = 3, not 4, and 9999 gives 3 + 1999, capped to 6. “How many full 2000s” is `/`; `%` is the remainder."
+        },
+        {
+          "code": "int steps = Convert.ToInt32(Console.ReadLine());\nint points;\nif (steps >= 8000)\n{\n   points = 3 + (steps - 8000) / 2000;\n}\nelse if (steps >= 4000)\n{\n   points = 1;\n}\nelse\n{\n   points = 0;\n}\nConsole.WriteLine(points);",
+          "loses": [
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Nothing stops the points at 6, so 30000 steps earns 14. “At most 6 points” is a cap, and a cap needs its own `if` after the sum."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "missed-requirement",
+        "boundary",
+        "band-order"
+      ]
+    },
+    {
+      "id": "bike-hire",
+      "title": "Hiring a bike",
+      "kind": "tiers",
+      "rung": "exam",
+      "marks": 8,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "A seaside shop hires out bikes by the hour. Riders must be 14 or older.",
+      "requirements": [
+        "get the user to enter the rider’s age, in whole years",
+        "if the rider is under 14, output `Too young` and do nothing else",
+        "otherwise, get the user to enter the number of hours, as a whole number from 1 upwards",
+        "work out the charge in pounds: the first hour costs £8 and each hour after the first costs £5",
+        "the charge must never be more than £30, however many hours",
+        "riders aged 60 or over get £3 off, taken off after the charge is capped",
+        "output the charge, for example `13`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using nested selection: the charge worked out only inside the branch for riders old enough."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the age and the hours as numbers, the hours only when the rider is old enough."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting `Too young`, and nothing else, under 14."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for £8 for the first hour and £5 for each hour after it."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for capping the charge at £30."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for taking £3 off from age 60, after the cap."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the charge once, after its last change."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "An `if` for `Too young`; everything else goes in its `else`: read the hours, work out the charge, cap it, then take off the £3.",
+        "int age = Convert.ToInt32(Console.ReadLine());\nif (age < ___)\n{\n   Console.WriteLine(\"Too young\");\n}\nelse\n{\n   int hours = Convert.ToInt32(Console.ReadLine());\n   int charge = 8 + (___) * 5;\n   if (charge > ___)\n   ...\n   if (age >= ___)\n   ...\n   Console.WriteLine(charge);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "30",
+            "2"
+          ],
+          "output": [
+            "13"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "20",
+            "4"
+          ],
+          "output": [
+            "23"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "13"
+          ],
+          "output": [
+            "Too young"
+          ],
+          "note": "13 is the oldest rider turned away; no hours are asked for"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "14",
+            "1"
+          ],
+          "output": [
+            "8"
+          ],
+          "note": "14 is the youngest rider; one hour is £8"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "20",
+            "5"
+          ],
+          "output": [
+            "28"
+          ],
+          "note": "5 hours is the most below the cap"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "20",
+            "6"
+          ],
+          "output": [
+            "30"
+          ],
+          "note": "6 hours would be £33: it stops at £30"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "59",
+            "6"
+          ],
+          "output": [
+            "30"
+          ],
+          "note": "59 is the oldest rider with no money off"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "60",
+            "6"
+          ],
+          "output": [
+            "27"
+          ],
+          "note": "60 is the youngest with £3 off, taken after the cap"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "60",
+            "1"
+          ],
+          "output": [
+            "5"
+          ]
+        }
+      ],
+      "model": "int age = Convert.ToInt32(Console.ReadLine()); // @C\nif (age < 14) // @D\n{\n   Console.WriteLine(\"Too young\"); // @D\n}\nelse\n{\n   int hours = Convert.ToInt32(Console.ReadLine()); // @C\n   int charge = 8 + (hours - 1) * 5; // @E\n   if (charge > 30) // @F\n   {\n      charge = 30; // @F\n   }\n   if (age >= 60) // @G\n   {\n      charge = charge - 3; // @G\n   }\n   Console.WriteLine(charge); // @H\n}",
+      "wrong": [
+        {
+          "code": "int age = Convert.ToInt32(Console.ReadLine());\nif (age < 14)\n{\n   Console.WriteLine(\"Too young\");\n}\nelse\n{\n   int hours = Convert.ToInt32(Console.ReadLine());\n   int charge = 8 + hours * 5;\n   if (charge > 30)\n   {\n      charge = 30;\n   }\n   if (age >= 60)\n   {\n      charge = charge - 3;\n   }\n   Console.WriteLine(charge);\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "off-by-one",
+          "why": "`hours * 5` charges £5 for the first hour as well as the £8, so one hour costs £13. Only the hours after the first cost £5: `(hours - 1) * 5`."
+        },
+        {
+          "code": "int age = Convert.ToInt32(Console.ReadLine());\nif (age < 14)\n{\n   Console.WriteLine(\"Too young\");\n}\nelse\n{\n   int hours = Convert.ToInt32(Console.ReadLine());\n   int charge = 8 + (hours - 1) * 5;\n   if (age >= 60)\n   {\n      charge = charge - 3;\n   }\n   if (charge > 30)\n   {\n      charge = 30;\n   }\n   Console.WriteLine(charge);\n}",
+          "loses": [
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The £3 comes off before the cap, so a 60-year-old hiring for 6 hours pays £33 take £3, which is £30, and the cap leaves it at £30: the money off is lost. The task says after the cap, and the order of two `if`s matters."
+        },
+        {
+          "code": "int age = Convert.ToInt32(Console.ReadLine());\nif (age <= 14)\n{\n   Console.WriteLine(\"Too young\");\n}\nelse\n{\n   int hours = Convert.ToInt32(Console.ReadLine());\n   int charge = 8 + (hours - 1) * 5;\n   if (charge > 30)\n   {\n      charge = 30;\n   }\n   if (age >= 60)\n   {\n      charge = charge - 3;\n   }\n   Console.WriteLine(charge);\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "“14 or older” may ride, so a 14-year-old is not too young. `age <= 14` turns them away; it is `age < 14`."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "missed-requirement",
+        "boundary",
+        "output-placement"
+      ]
     }
   ]
 }
