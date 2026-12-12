@@ -1,7 +1,7 @@
-import { getSubject, KIND_INFO, LEARN_CSHARP_URL, MISTAKES, PROGRAMMING_KINDS, PROGRAMMING_SUBJECT, RUNG_INFO, type MistakeId, type ProgrammingRung, type ProgrammingTask } from '@study/shared'
+import { BLOCK_INFO, getSubject, isBlockQuestion, KIND_INFO, LEARN_CSHARP_URL, MISTAKES, PROGRAMMING_KINDS, PROGRAMMING_SUBJECT, RUNG_INFO, type MistakeId, type ProgrammingItem, type ProgrammingRung } from '@study/shared'
 import { Link, useParams } from 'react-router'
 import { BackLink } from '../../components/BackLink.tsx'
-import { PROGRAMMING_TASKS } from '../../content/programming.ts'
+import { BLOCKS, EXAM_TASKS, itemMarks, PROGRAMMING_ITEMS } from '../../content/programming.ts'
 import { useProgress } from '../../progress/useProgress.ts'
 import type { ProgrammingLog } from '../../progress/store.ts'
 
@@ -24,7 +24,6 @@ export function repeatedMistakes(logs: ProgrammingLog[]): { id: MistakeId; tasks
 
 /** The rungs the plan has but no task fills yet, shown so the whole plan is in view. */
 const LATER: { rung: ProgrammingRung | 'reading'; label: string; about: string }[] = [
-  { rung: 'blocks', ...RUNG_INFO.blocks },
   { rung: 'final', ...RUNG_INFO.final },
   { rung: 'reading', label: 'Reading C#', about: 'Trace tables and the output of C# code, as the paper prints it.' },
 ]
@@ -42,7 +41,9 @@ export function Programming() {
   const logs = state.programming
   const done = new Set(markings(logs).map((l) => l.taskId))
   const repeated = repeatedMistakes(logs).filter((m) => m.tasks.length >= 2)
-  const rungsWithTasks = (['blocks', 'exam', 'final'] as const).filter((r) => PROGRAMMING_TASKS.some((t) => t.rung === r))
+  const rungsWithTasks: ProgrammingRung[] = (['exam', 'final'] as const).filter((r) => EXAM_TASKS.some((t) => t.rung === r))
+  // The first group with a block not yet tried opens, so the next one is in sight; the rest stay folded.
+  const firstOpen = BLOCKS.find((g) => g.items.some((i) => !done.has(i.id)))?.group
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6">
@@ -54,7 +55,7 @@ export function Programming() {
           About half of Paper 1 is writing C# on paper, with no computer to catch a slip, and the same seven kinds of program come back every year. Write each one as you would in the exam, check it by hand against its table, then mark it the way AQA does.
         </p>
         <p className="text-sm text-ink-2">
-          {done.size} of {PROGRAMMING_TASKS.length} tasks marked so far. To type a program in and run it, use{' '}
+          {PROGRAMMING_ITEMS.filter((i) => done.has(i.id)).length} of {PROGRAMMING_ITEMS.length} tried so far. To type a program in and run it, use{' '}
           <a href={LEARN_CSHARP_URL} target="_blank" rel="noopener noreferrer" className="font-bold underline">Learn C# <span aria-hidden>↗</span></a> or your own editor.
         </p>
       </header>
@@ -76,6 +77,35 @@ export function Programming() {
         </section>
       )}
 
+      {BLOCKS.length > 0 && (
+        <section aria-labelledby="rung-blocks" className="flex flex-col gap-4">
+          <div>
+            <h2 id="rung-blocks" className="text-2xl font-bold">{RUNG_INFO.blocks.label}</h2>
+            <p className="text-sm text-ink-2">{RUNG_INFO.blocks.about} Most have one right answer and are marked for you; the ones you write are marked by you, like the exam programs.</p>
+          </div>
+          {BLOCKS.map(({ group, items }) => {
+            const tried = items.filter((i) => done.has(i.id)).length
+            return (
+              <details key={group} open={group === firstOpen} className="group rounded-2xl border border-rule bg-surface">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 sm:px-5">
+                  <span className="flex flex-col">
+                    <span className="font-bold">{BLOCK_INFO[group].label}</span>
+                    <span className="text-sm text-ink-2">{BLOCK_INFO[group].about}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 text-sm">
+                    <span className={tried ? 'font-bold' : 'text-ink-2'}>{tried} of {items.length}</span>
+                    <span className="text-ink-2 transition-transform group-open:rotate-180" aria-hidden>▾</span>
+                  </span>
+                </summary>
+                <ul className="flex flex-col divide-y divide-rule border-t border-rule px-4 sm:px-5">
+                  {items.map((t) => <TaskRow key={t.id} task={t} logs={logs} />)}
+                </ul>
+              </details>
+            )
+          })}
+        </section>
+      )}
+
       {rungsWithTasks.map((rung) => (
         <section key={rung} aria-labelledby={`rung-${rung}`} className="flex flex-col gap-4">
           <div>
@@ -83,7 +113,7 @@ export function Programming() {
             <p className="text-sm text-ink-2">{RUNG_INFO[rung].about}</p>
           </div>
           {PROGRAMMING_KINDS.map((kind, i) => {
-            const tasks = PROGRAMMING_TASKS.filter((t) => t.rung === rung && t.kind === kind)
+            const tasks = EXAM_TASKS.filter((t) => t.rung === rung && t.kind === kind)
             return (
               <section key={kind} aria-labelledby={`kind-${rung}-${kind}`} className="flex flex-col gap-2 rounded-2xl border border-rule bg-surface p-4 sm:p-5">
                 <h3 id={`kind-${rung}-${kind}`} className="font-bold">
@@ -114,14 +144,16 @@ export function Programming() {
   )
 }
 
-function TaskRow({ task, logs }: { task: ProgrammingTask; logs: ProgrammingLog[] }) {
+function TaskRow({ task, logs }: { task: ProgrammingItem; logs: ProgrammingLog[] }) {
   const last = markings(logs, task.id)[0]
+  const marks = itemMarks(task)
+  const band = isBlockQuestion(task) ? task.question.gradeBand : task.band
   return (
     <li>
       <Link to={`/subjects/${PROGRAMMING_SUBJECT}/programming/${task.id}`} className="flex min-h-11 items-center justify-between gap-3 py-2 hover:underline">
         <span className="flex flex-col">
           <span className="font-bold">{task.title}</span>
-          <span className="text-xs text-ink-2">{task.marks} marks · {bandLabel(task.band)}</span>
+          <span className="text-xs text-ink-2">{marks} mark{marks === 1 ? '' : 's'} · {bandLabel(band)}{isBlockQuestion(task) ? ' · marked for you' : task.rung === 'blocks' ? ' · you write it and mark it' : ''}</span>
         </span>
         <span className={`shrink-0 text-sm ${last ? 'font-bold' : 'text-ink-2'}`}>{last ? `${last.score} of ${last.marks}` : 'Not tried'}</span>
       </Link>
@@ -129,9 +161,9 @@ function TaskRow({ task, logs }: { task: ProgrammingTask; logs: ProgrammingLog[]
   )
 }
 
-/** Tasks whose likely mistakes include this one, as links. */
+/** Blocks and tasks that practise this mistake, as links: blocks first, being the quickest. */
 function MistakePractice({ id }: { id: MistakeId }) {
-  const tasks = PROGRAMMING_TASKS.filter((t) => t.mistakes.includes(id)).slice(0, 4)
+  const tasks = PROGRAMMING_ITEMS.filter((t) => (isBlockQuestion(t) ? t.mistake === id : t.mistakes.includes(id))).slice(0, 4)
   if (!tasks.length) return null
   return (
     <span className="flex flex-wrap gap-x-3 gap-y-1 text-sm">

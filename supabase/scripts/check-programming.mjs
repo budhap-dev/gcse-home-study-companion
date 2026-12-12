@@ -12,9 +12,18 @@
  *   an endless loop), so the table can tell it from a right answer; a wrong answer marked
  *   `compiles: false` (a void used as a value) must fail to compile.
  *
+ * The building blocks (box 2, supabase/seed/programming/blocks/*.json) hold short tasks, checked
+ * as above, and questions with one right answer. A question's code is run as its `run` says:
+ * with a gap, every right answer put in it must print `output` and every wrong one must not
+ * (or must fail to compile); without one, the code must print `output`, and a question about
+ * code that will not compile must fail to compile. That the question's answer is what the code
+ * prints is held by programming.test.ts, which has the app's own marker.
+ *
  * Every program is put inside its own method of one console app, with the task's given
  * variables set from the row and its given subroutines (`support`) in front, built once and run
- * once per row with the row's input on stdin. Needs the .NET SDK on the PATH.
+ * once per row with the row's input on stdin. Programs that may not compile (wrong answers put
+ * in a gap) are built with the rest: the methods the compiler names are taken out and the app
+ * built again. Needs the .NET SDK on the PATH.
  *
  *   node supabase/scripts/check-programming.mjs
  */
@@ -24,7 +33,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const ROOT = new URL('../seed/programming/', import.meta.url).pathname
+const BLOCKS = join(ROOT, 'blocks')
 const SLOT = '/* your code */'
+const GAP = '___'
 const RETURNS = '\u0001RETURNS '
 const MARKER = /\s*\/\/\s*@[A-L](?:\s*,\s*[A-L])*\s*$/
 
@@ -33,6 +44,22 @@ const indent = (code, by) => code.split('\n').map((l) => (l ? by + l : l)).join(
 
 const tasks = readdirSync(ROOT).filter((f) => f.endsWith('.json')).sort()
   .flatMap((f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8')).tasks.map((t) => ({ ...t, file: f })))
+const blockItems = readdirSync(BLOCKS).filter((f) => f.endsWith('.json')).sort()
+  .flatMap((f) => JSON.parse(readFileSync(join(BLOCKS, f), 'utf8')).items.map((t) => ({ ...t, file: `blocks/${f}` })))
+tasks.push(...blockItems.filter((t) => !t.question))
+const questions = blockItems.filter((t) => t.question && t.run)
+
+/** A multiple-choice option that is one piece of code, as the code. */
+const optionCode = (o) => /^`([^`]+)`$/.exec(o.trim())?.[1]
+
+/** What should work in a question's gap, and what should not (programming.ts, gapFills). */
+function fills(b) {
+  const q = b.question
+  if (q.type === 'short-text') return { right: q.accepted, wrong: b.wrongFills ?? [] }
+  if (q.type === 'numeric') return { right: [String(q.answer)], wrong: b.wrongFills ?? [] }
+  const code = q.options.map(optionCode)
+  return { right: q.correct.map((i) => code[i]), wrong: code.filter((_, i) => !q.correct.includes(i)) }
+}
 
 /** One method body: the row's given values, the task's subroutines, the answer, then the call. */
 function body(task, answer, row) {
@@ -44,10 +71,24 @@ function body(task, answer, row) {
   return parts.join('\n')
 }
 
+/** The console app, and the lines each method takes up in it (from 1), so a compiler error can be traced to its method. */
 function program(methods) {
-  const cases = methods.map((m) => `         case "${m.name}": ${m.name}(); break;`).join('\n')
-  const defs = methods.map((m) => `   static void ${m.name}()\n   {\n${indent(m.body, '      ')}\n   }`).join('\n\n')
-  return `using System;\n\n#pragma warning disable CS0168, CS0219, CS8321, CS8600, CS8602, CS8604\npublic static class Checks\n{\n   public static void Main(string[] args)\n   {\n      switch (args[0])\n      {\n${cases}\n      }\n   }\n\n${defs}\n}\n`
+  const out = [
+    'using System;', '',
+    '#pragma warning disable CS0162, CS0168, CS0219, CS8321, CS8600, CS8602, CS8604',
+    'public static class Checks', '{',
+    '   public static void Main(string[] args)', '   {', '      switch (args[0])', '      {',
+    ...methods.map((m) => `         case "${m.name}": ${m.name}(); break;`),
+    '      }', '   }',
+  ]
+  const lines = {}
+  for (const m of methods) {
+    const from = out.length + 1
+    out.push('', `   static void ${m.name}()`, '   {', ...indent(m.body, '      ').split('\n'), '   }')
+    lines[m.name] = [from, out.length]
+  }
+  out.push('}', '')
+  return { source: out.join('\n'), lines }
 }
 
 let sdk
@@ -59,11 +100,22 @@ try {
 }
 const tfm = `net${sdk.split('.')[0]}.0`
 
-function build(dir, source) {
+function build(dir, app) {
+  const source = typeof app === 'string' ? app : app.source
   writeFileSync(join(dir, 'Checks.csproj'), `<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>${tfm}</TargetFramework>\n    <ImplicitUsings>disable</ImplicitUsings>\n    <Nullable>disable</Nullable>\n    <AssemblyName>checks</AssemblyName>\n  </PropertyGroup>\n</Project>\n`)
   writeFileSync(join(dir, 'Program.cs'), source)
   const r = spawnSync('dotnet', ['build', '-c', 'Release', '-o', 'out', '-nologo', '-v', 'q', '-clp:NoSummary'], { cwd: dir, encoding: 'utf8' })
-  return { ok: r.status === 0, log: (r.stdout + r.stderr).split('\n').filter((l) => /error/.test(l)).slice(0, 8).join('\n') }
+  const errors = (r.stdout + r.stderr).split('\n').filter((l) => /error/.test(l))
+  // Program.cs(41,7): error CS0029 … → the methods those lines are in.
+  const failed = new Set()
+  if (typeof app !== 'string') {
+    for (const e of errors) {
+      const at = /Program\.cs\((\d+),\d+\): error/.exec(e)
+      if (!at) continue
+      for (const [name, [from, to]] of Object.entries(app.lines)) if (+at[1] >= from && +at[1] <= to) failed.add(name)
+    }
+  }
+  return { ok: r.status === 0, log: [...new Set(errors)].slice(0, 8).join('\n'), failed }
 }
 
 function run(dir, name, input) {
@@ -92,13 +144,59 @@ for (const [vi, v] of variants.entries()) {
   for (const r of v.rows) methods.push({ name: r.name, body: body(v.task, v.code, r.row) })
 }
 
+// The building-block questions: each answer in its gap, or the code as it is.
+const asked = []
+for (const b of questions) {
+  const r = b.run
+  const where = `${b.file} ${b.id}`
+  const body = (code) => [r.setup, code, r.after].filter(Boolean).join('\n')
+  if (r.compiles === false) {
+    asked.push({ where, name: `Q${asked.length}`, body: body(r.code), input: r.input ?? [], expect: 'no-compile' })
+  } else if (r.code.includes(GAP)) {
+    const { right, wrong } = fills(b)
+    if (b.question.type === 'multiple-choice' && [...right, ...wrong].some((f) => f === undefined)) {
+      asked.push({ where, problem: 'a gap with options that are not all `code`' })
+      continue
+    }
+    for (const f of right) asked.push({ where: `${where}, answer ${JSON.stringify(f)}`, name: `Q${asked.length}`, body: body(r.code.split(GAP).join(f)), input: r.input ?? [], output: r.output, expect: 'right' })
+    for (const f of wrong) asked.push({ where: `${where}, wrong answer ${JSON.stringify(f)}`, name: `Q${asked.length}`, body: body(r.code.split(GAP).join(f)), input: r.input ?? [], output: r.output, expect: 'wrong' })
+  } else {
+    asked.push({ where, name: `Q${asked.length}`, body: body(r.code), input: r.input ?? [], output: r.output, expect: 'right' })
+  }
+}
+
 const dir = mkdtempSync(join(tmpdir(), 'programming-'))
-const problems = []
+const problems = asked.filter((a) => a.problem).map((a) => `${a.where}: ${a.problem}`)
+const refused = new Set()
 try {
-  const b = build(dir, program(methods))
+  const all = [...methods, ...asked.filter((a) => !a.problem)]
+  // Only code that is meant to be wrong may fail to compile. The compiler does not always name
+  // every error in one pass, so the methods it names are taken out and the app built again,
+  // until it builds or names a method that should have compiled.
+  let b = build(dir, program(all))
+  for (let pass = 0; !b.ok && pass < 10; pass++) {
+    const bad = all.filter((m) => b.failed.has(m.name) && !asked.some((a) => a.name === m.name && a.expect !== 'right'))
+    if (bad.length || !b.failed.size) {
+      console.error(`The tasks did not compile with .NET ${sdk}:\n${b.log}${bad.length ? `\nin ${bad.map((m) => asked.find((a) => a.name === m.name)?.where ?? m.name).join('; ')}` : ''}\n(source in ${join(dir, 'Program.cs')})`)
+      process.exit(1)
+    }
+    for (const n of b.failed) refused.add(n)
+    b = build(dir, program(all.filter((m) => !refused.has(m.name))))
+  }
   if (!b.ok) {
-    console.error(`The tasks did not compile with .NET ${sdk}:\n${b.log}\n(source in ${join(dir, 'Program.cs')})`)
+    console.error(`The tasks did not compile with .NET ${sdk}:\n${b.log}`)
     process.exit(1)
+  }
+  for (const a of asked.filter((x) => !x.problem)) {
+    if (a.expect === 'no-compile') {
+      if (!refused.has(a.name)) problems.push(`${a.where}: the question says this code will not compile, but it does`)
+      continue
+    }
+    if (refused.has(a.name)) continue // a wrong answer the compiler refuses: wrong, as it should be
+    const got = run(dir, a.name, a.input)
+    const right = got.ok && JSON.stringify(got.output) === JSON.stringify(a.output)
+    if (a.expect === 'right' && !right) problems.push(`${a.where}: should print ${JSON.stringify(a.output)}, printed ${shown(got)}`)
+    if (a.expect === 'wrong' && right) problems.push(`${a.where}: prints the right output, so it is a right answer the question would mark wrong`)
   }
   for (const v of variants) {
     const where = `${v.task.file} ${v.task.id}, ${v.role}`
@@ -128,4 +226,4 @@ if (problems.length) {
   console.error(`${problems.length} problem(s) in the programming tasks:\n- ${problems.join('\n- ')}`)
   process.exit(1)
 }
-console.log(`${tasks.length} tasks, ${variants.length} programs, ${rows} runs: every model gives its table, every wrong answer fails a row (.NET ${sdk}).`)
+console.log(`${tasks.length} tasks, ${variants.length} programs, ${rows} runs: every model gives its table, every wrong answer fails a row. ${questions.length} questions, ${asked.length} answers tried, ${refused.size} refused by the compiler (.NET ${sdk}).`)

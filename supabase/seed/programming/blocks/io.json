@@ -1,0 +1,639 @@
+{
+  "items": [
+    {
+      "id": "price-type",
+      "title": "The type for a price",
+      "specPoints": [
+        "3.2.1"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.2"
+      ],
+      "question": {
+        "id": "price-type",
+        "type": "multiple-choice",
+        "prompt": "A shop's program keeps the price of a pen, £4.99, in a variable, and later doubles it. Which word fills the gap?\n\n```csharp\n___ price = 4.99;\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "choosing a data type",
+        "calculator": "non-calculator",
+        "solution": "`double` holds a number with a decimal part. `int` holds whole numbers only, so `int price = 4.99;` will not compile. `string` holds text, which cannot be doubled with `*`, and `char` holds a single character. AQA's pseudo-code calls this type *real*, but *real* is not a C# word: in C#, write `double`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`double`"
+          }
+        ],
+        "options": [
+          "`double`",
+          "`int`",
+          "`string`",
+          "`char`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "code": "___ price = 4.99;",
+        "after": "Console.WriteLine(price * 2);",
+        "output": [
+          "9.98"
+        ]
+      },
+      "mistake": "wrong-type"
+    },
+    {
+      "id": "readline-type",
+      "title": "What ReadLine gives",
+      "specPoints": [
+        "3.2.1",
+        "3.2.7"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.3",
+        "1.10"
+      ],
+      "question": {
+        "id": "readline-type",
+        "type": "multiple-choice",
+        "prompt": "A quiz asks the user how old they are, and they type `42`. Which type does `Console.ReadLine()` give, so that it fills the gap?\n\n```csharp\n___ answer = Console.ReadLine();\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "input is a string",
+        "calculator": "non-calculator",
+        "solution": "`Console.ReadLine()` always gives a `string`, even when the user types digits. Kept as text, `answer + 1` would join a 1 on and make `421`. To store a number, convert it as it is read: `int answer = Convert.ToInt32(Console.ReadLine());`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`string`"
+          }
+        ],
+        "options": [
+          "`string`",
+          "`int`",
+          "`double`",
+          "`char`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "code": "___ answer = Console.ReadLine();",
+        "after": "Console.WriteLine(answer + 1);",
+        "input": [
+          "42"
+        ],
+        "output": [
+          "421"
+        ]
+      },
+      "mistake": "no-convert"
+    },
+    {
+      "id": "convert-pages",
+      "title": "Read a whole number",
+      "specPoints": [
+        "3.2.7",
+        "3.2.8"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.3",
+        "1.10"
+      ],
+      "question": {
+        "id": "convert-pages",
+        "type": "short-text",
+        "prompt": "A reading log asks how many pages were read today and stores the answer as a whole number. What goes in the gap?\n\n```csharp\nint pages = ___(Console.ReadLine());\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "converting input to a number",
+        "calculator": "non-calculator",
+        "solution": "`Console.ReadLine()` gives a `string`, even when digits are typed. `Convert.ToInt32(…)` turns it into an `int`, and `int.Parse(…)` does the same. `Convert.ToDouble` would give a `double`, which an `int` variable will not take.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`Convert.ToInt32` or `int.Parse`"
+          }
+        ],
+        "accepted": [
+          "Convert.ToInt32",
+          "int.Parse",
+          "Int32.Parse"
+        ]
+      },
+      "run": {
+        "code": "int pages = ___(Console.ReadLine());",
+        "after": "Console.WriteLine(pages + 1);",
+        "input": [
+          "12"
+        ],
+        "output": [
+          "13"
+        ]
+      },
+      "mistake": "no-convert",
+      "wrongFills": [
+        "Convert.ToDouble",
+        "Convert.ToString"
+      ]
+    },
+    {
+      "id": "age-next-year",
+      "title": "Age next year",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.7",
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.3",
+        "1.10"
+      ],
+      "scenario": "A form asks for a person's age, then tells them how old they will be next year.",
+      "requirements": [
+        "get the user to enter their age, a whole number, and store it as a number",
+        "output `Next year you will be ` followed by their age plus one, for example `Next year you will be 16`."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for reading the age and converting it to a whole number with `Convert.ToInt32` (or `int.Parse`)."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for adding 1 and outputting it after the words, on one line."
+          }
+        ]
+      },
+      "hints": [
+        "`Console.ReadLine()` always gives text. Turn it into a number before adding 1, or `+ 1` will stick a 1 on the end of the text.",
+        "int age = ___(Console.ReadLine());\nConsole.WriteLine(\"Next year you will be \" + (___));"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "15"
+          ],
+          "output": [
+            "Next year you will be 16"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "11"
+          ],
+          "output": [
+            "Next year you will be 12"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "99"
+          ],
+          "output": [
+            "Next year you will be 100"
+          ],
+          "note": "the answer has one more digit"
+        }
+      ],
+      "model": "int age = Convert.ToInt32(Console.ReadLine()); // @A\nConsole.WriteLine(\"Next year you will be \" + (age + 1)); // @B",
+      "alternative": {
+        "code": "int age = Convert.ToInt32(Console.ReadLine());\nConsole.WriteLine($\"Next year you will be {age + 1}\");",
+        "note": "Inside an interpolated string the sum in the braces is worked out first, so no extra brackets are needed."
+      },
+      "wrong": [
+        {
+          "code": "string age = Console.ReadLine();\nConsole.WriteLine(\"Next year you will be \" + age + 1);",
+          "loses": [
+            "A",
+            "B"
+          ],
+          "mistake": "no-convert",
+          "why": "The age is never turned into a number, so `+ 1` joins a 1 onto the text: 15 becomes `151`."
+        },
+        {
+          "code": "int age = Convert.ToInt32(Console.ReadLine());\nConsole.WriteLine(\"Next year you will be \" + age + 1);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "join",
+          "why": "Without brackets, C# works from the left: the words joined to `age` make text, and `+ 1` then joins a 1 on, so 15 prints `151`. Brackets round `age + 1` make the sum happen first."
+        }
+      ],
+      "mistakes": [
+        "no-convert",
+        "join"
+      ]
+    },
+    {
+      "id": "write-not-writeline",
+      "title": "Stay on the same line",
+      "specPoints": [
+        "3.2.7"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3"
+      ],
+      "question": {
+        "id": "write-not-writeline",
+        "type": "short-text",
+        "prompt": "This should print `Name: Ada` on one line. What goes in the gap?\n\n```csharp\nConsole.___(\"Name: \");\nConsole.WriteLine(\"Ada\");\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "Write and WriteLine",
+        "calculator": "non-calculator",
+        "solution": "`Console.Write` prints and stays on the same line; `Console.WriteLine` prints and then moves to a new line. So `Write` and then `WriteLine` gives one line: `Name: Ada`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`Write`"
+          }
+        ],
+        "accepted": [
+          "Write"
+        ]
+      },
+      "run": {
+        "code": "Console.___(\"Name: \");\nConsole.WriteLine(\"Ada\");",
+        "output": [
+          "Name: Ada"
+        ]
+      },
+      "wrongFills": [
+        "WriteLine"
+      ]
+    },
+    {
+      "id": "interpolate-name-age",
+      "title": "Print a name and an age",
+      "specPoints": [
+        "3.2.7",
+        "3.2.8"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.3"
+      ],
+      "question": {
+        "id": "interpolate-name-age",
+        "type": "multiple-choice",
+        "prompt": "`name` holds `\"Ali\"` and `age` holds `15`. Which line prints `Ali is 15`?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "joining text and values",
+        "calculator": "non-calculator",
+        "solution": "A `$` before the opening quote lets `{name}` and `{age}` stand for their values. Without it the braces are printed as they are: `{name} is {age}`. A comma does not join text in C#, so `WriteLine(name, \" is \", age)` prints only `Ali`. And `+` adds no spaces of its own: `name + \"is\" + age` prints `Aliis15`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "the line with `$` before the string"
+          }
+        ],
+        "options": [
+          "`Console.WriteLine($\"{name} is {age}\");`",
+          "`Console.WriteLine(\"{name} is {age}\");`",
+          "`Console.WriteLine(name, \" is \", age);`",
+          "`Console.WriteLine(name + \"is\" + age);`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "string name = \"Ali\";\nint age = 15;",
+        "code": "___",
+        "output": [
+          "Ali is 15"
+        ],
+        "shown": false
+      },
+      "mistake": "join"
+    },
+    {
+      "id": "plus-joins-digits",
+      "title": "Text first, then numbers",
+      "specPoints": [
+        "3.2.8",
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.4"
+      ],
+      "question": {
+        "id": "plus-joins-digits",
+        "type": "short-text",
+        "prompt": "What does this line print?\n\n```csharp\nConsole.WriteLine(\"Total: \" + 3 + 4);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "joining text and numbers",
+        "calculator": "non-calculator",
+        "solution": "C# works along the line from the left. `\"Total: \" + 3` is text, `Total: 3`, so `+ 4` joins a 4 onto it: **Total: 34**. To add first, put the sum in brackets: `\"Total: \" + (3 + 4)` prints `Total: 7`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`Total: 34`"
+          }
+        ],
+        "accepted": [
+          "Total: 34"
+        ],
+        "matchCase": true
+      },
+      "run": {
+        "code": "Console.WriteLine(\"Total: \" + 3 + 4);",
+        "output": [
+          "Total: 34"
+        ]
+      },
+      "mistake": "join"
+    },
+    {
+      "id": "const-vat",
+      "title": "Declare a constant",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.2"
+      ],
+      "question": {
+        "id": "const-vat",
+        "type": "multiple-choice",
+        "prompt": "A till adds VAT at 20% to every price. The rate never changes while the program runs, so it should be a constant called `RATE`, holding `0.2`. Which line declares it?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "declaring a constant",
+        "calculator": "non-calculator",
+        "solution": "In C# the word `const` comes first, then the type, then the name and its value: `const double RATE = 0.2;`. A constant is given its value when it is declared, and the program cannot change it later. `constant` is AQA pseudo-code's word, and `final` is Java's: neither is C#.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`const double RATE = 0.2;`"
+          }
+        ],
+        "options": [
+          "`const double RATE = 0.2;`",
+          "`double const RATE = 0.2;`",
+          "`constant double RATE = 0.2;`",
+          "`final double RATE = 0.2;`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "code": "___",
+        "after": "Console.WriteLine(RATE * 50);",
+        "output": [
+          "10"
+        ],
+        "shown": false
+      }
+    },
+    {
+      "id": "celsius-to-fahrenheit",
+      "title": "Celsius to Fahrenheit",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.7",
+        "3.2.1",
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.10"
+      ],
+      "scenario": "A weather app shows each temperature in Fahrenheit as well as Celsius. To convert, multiply by 9, divide by 5 and add 32.",
+      "requirements": [
+        "get the user to enter a temperature in Celsius, which may have a decimal part, such as `37.5`",
+        "work out the temperature in Fahrenheit and output it."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for reading the temperature and converting it to a `double` with `Convert.ToDouble`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for working out `celsius * 9 / 5 + 32` and outputting the result."
+          }
+        ]
+      },
+      "hints": [
+        "Use `double` for a number that can have a decimal part, and `Convert.ToDouble` to read one.",
+        "double celsius = ___(Console.ReadLine());\ndouble fahrenheit = ___;\nConsole.WriteLine(fahrenheit);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "100"
+          ],
+          "output": [
+            "212"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "37.5"
+          ],
+          "output": [
+            "99.5"
+          ],
+          "note": "a decimal typed in"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "32"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "-40"
+          ],
+          "output": [
+            "-40"
+          ],
+          "note": "the one temperature that is the same on both scales"
+        }
+      ],
+      "model": "double celsius = Convert.ToDouble(Console.ReadLine()); // @A\ndouble fahrenheit = celsius * 9 / 5 + 32; // @B\nConsole.WriteLine(fahrenheit); // @B",
+      "wrong": [
+        {
+          "code": "int celsius = Convert.ToInt32(Console.ReadLine());\nint fahrenheit = celsius * 9 / 5 + 32;\nConsole.WriteLine(fahrenheit);",
+          "loses": [
+            "A"
+          ],
+          "mistake": "wrong-type",
+          "why": "The task says the temperature may have a decimal part. `Convert.ToInt32` cannot read `37.5`, so the program crashes: a number with decimals needs a `double`."
+        }
+      ],
+      "mistakes": [
+        "wrong-type",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "area-of-room",
+      "title": "Area of a room",
+      "rung": "blocks",
+      "marks": 3,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.7",
+        "3.2.3"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.3",
+        "1.10"
+      ],
+      "scenario": "A carpet shop works out the area of a rectangular room from its length and its width, both whole numbers of metres.",
+      "requirements": [
+        "get the user to enter the length, then the width",
+        "work out the area: the length multiplied by the width",
+        "output `Area: ` followed by the area, for example `Area: 24`."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for reading both values and converting each to a whole number."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for multiplying the length by the width."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for outputting `Area: ` and the area on one line."
+          }
+        ]
+      },
+      "hints": [
+        "Two inputs, each converted with `Convert.ToInt32`. In `\"Area: \" + length * width`, the `*` is worked out before the `+`.",
+        "int length = ___(Console.ReadLine());\nint width = ___(Console.ReadLine());\nint area = ___;\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "6",
+            "4"
+          ],
+          "output": [
+            "Area: 24"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "12",
+            "3"
+          ],
+          "output": [
+            "Area: 36"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "1",
+            "1"
+          ],
+          "output": [
+            "Area: 1"
+          ],
+          "note": "the smallest room"
+        }
+      ],
+      "model": "int length = Convert.ToInt32(Console.ReadLine()); // @A\nint width = Convert.ToInt32(Console.ReadLine()); // @A\nint area = length * width; // @B\nConsole.WriteLine(\"Area: \" + area); // @C",
+      "wrong": [
+        {
+          "code": "string length = Console.ReadLine();\nstring width = Console.ReadLine();\nConsole.WriteLine(\"Area: \" + length * width);",
+          "loses": [
+            "A",
+            "B"
+          ],
+          "mistake": "no-convert",
+          "why": "Text cannot be multiplied: `length * width` on two strings will not compile. Each input has to be converted to a number first.",
+          "compiles": false
+        },
+        {
+          "code": "int length = Convert.ToInt32(Console.ReadLine());\nint width = Convert.ToInt32(Console.ReadLine());\nConsole.WriteLine(\"Area: \" + length + width);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "missed-requirement",
+          "why": "This joins the two numbers onto the text, so 6 and 4 print `Area: 64`. The area is the length multiplied by the width."
+        }
+      ],
+      "mistakes": [
+        "no-convert",
+        "missed-requirement",
+        "join"
+      ]
+    }
+  ]
+}

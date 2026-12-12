@@ -1,0 +1,701 @@
+{
+  "items": [
+    {
+      "id": "pass-mark",
+      "title": "Pass or fail",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "scenario": "A test is passed with a mark of 40 or more.",
+      "requirements": [
+        "output `Pass` if `mark` is 40 or more, and `Fail` if it is not."
+      ],
+      "values": [
+        {
+          "name": "mark",
+          "type": "int",
+          "about": "the student's mark out of 100"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a condition that is true for 40 and above: `mark >= 40`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for `Pass` and `Fail` from an `if` and its `else`, so exactly one is output."
+          }
+        ]
+      },
+      "hints": [
+        "“40 or more” includes 40 itself.",
+        "if (mark ___ 40)\n{\n   Console.WriteLine(___);\n}\nelse\n{\n   Console.WriteLine(___);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "mark": "75"
+          },
+          "input": [],
+          "output": [
+            "Pass"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "mark": "40"
+          },
+          "input": [],
+          "output": [
+            "Pass"
+          ],
+          "note": "the pass mark itself"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "mark": "39"
+          },
+          "input": [],
+          "output": [
+            "Fail"
+          ],
+          "note": "one below"
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "mark": "0"
+          },
+          "input": [],
+          "output": [
+            "Fail"
+          ]
+        }
+      ],
+      "model": "if (mark >= 40) // @A\n{\n   Console.WriteLine(\"Pass\"); // @B\n}\nelse\n{\n   Console.WriteLine(\"Fail\"); // @B\n}",
+      "wrong": [
+        {
+          "code": "if (mark > 40)\n{\n   Console.WriteLine(\"Pass\");\n}\nelse\n{\n   Console.WriteLine(\"Fail\");\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "boundary",
+          "why": "`> 40` leaves out 40 itself, so a student on exactly the pass mark is told they failed."
+        },
+        {
+          "code": "if (mark >= 40)\n{\n   Console.WriteLine(\"Pass\");\n}\nConsole.WriteLine(\"Fail\");",
+          "loses": [
+            "B"
+          ],
+          "mistake": "output-placement",
+          "why": "With no `else`, `Fail` is printed every time, after `Pass` as well."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "teen-range",
+      "title": "From 13 to 19",
+      "specPoints": [
+        "3.2.4",
+        "3.2.5"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "teen-range",
+        "type": "multiple-choice",
+        "prompt": "Which condition is true when `age` is from 13 to 19, both included, and false for any other age?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "a range check",
+        "calculator": "non-calculator",
+        "solution": "Both ends are included, so `>=` and `<=`; and both have to be true, so `&&`. With `||` every age passes, since every number is at least 13 or at most 19. C# cannot chain comparisons the way maths does: `13 <= age <= 19` will not compile.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`age >= 13 && age <= 19`"
+          }
+        ],
+        "options": [
+          "`age >= 13 && age <= 19`",
+          "`age > 13 && age < 19`",
+          "`age >= 13 || age <= 19`",
+          "`13 <= age <= 19`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "int[] tries = { 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 };\nstring passed = \"\";\nforeach (int age in tries)\n{\n   if (",
+        "code": "___",
+        "after": ")\n   {\n      passed = passed + age + \" \";\n   }\n}\nConsole.WriteLine(passed.Trim());",
+        "output": [
+          "13 14 15 16 17 18 19"
+        ],
+        "shown": false
+      },
+      "mistake": "boundary"
+    },
+    {
+      "id": "red-or-blue",
+      "title": "Red or blue",
+      "specPoints": [
+        "3.2.4",
+        "3.2.5"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "red-or-blue",
+        "type": "multiple-choice",
+        "prompt": "A paint program accepts the colour `red` or the colour `blue`, and nothing else. Which condition tests `colour` for that?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "two conditions",
+        "calculator": "non-calculator",
+        "solution": "Each side of `||` must be a whole comparison: `colour == \"red\" || colour == \"blue\"`. `colour == \"red\" || \"blue\"` will not compile, because `\"blue\"` on its own is not true or false. AQA’s examiner reports name this slip in more than one year. With `&&` nothing passes, since no colour is red and blue at once.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`colour == \"red\" || colour == \"blue\"`"
+          }
+        ],
+        "options": [
+          "`colour == \"red\" || colour == \"blue\"`",
+          "`colour == \"red\" || \"blue\"`",
+          "`colour == \"red\" && colour == \"blue\"`",
+          "`colour == (\"red\" || \"blue\")`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "string[] tries = { \"red\", \"green\", \"blue\" };\nstring passed = \"\";\nforeach (string colour in tries)\n{\n   if (",
+        "code": "___",
+        "after": ")\n   {\n      passed = passed + colour + \" \";\n   }\n}\nConsole.WriteLine(passed.Trim());",
+        "output": [
+          "red blue"
+        ],
+        "shown": false
+      },
+      "mistake": "or-not-tested"
+    },
+    {
+      "id": "else-if-order",
+      "title": "Warm or hot",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "else-if-order",
+        "type": "short-text",
+        "prompt": "What does this print?\n\n```csharp\nint temperature = 25;\nif (temperature > 10)\n{\n   Console.WriteLine(\"Warm\");\n}\nelse if (temperature > 20)\n{\n   Console.WriteLine(\"Hot\");\n}\nelse\n{\n   Console.WriteLine(\"Cold\");\n}\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "tracing else if",
+        "calculator": "non-calculator",
+        "solution": "The first condition that is true wins, and the rest are skipped. 25 > 10 is true, so it prints **Warm**, even though 25 > 20 is true as well. As it is written, `Hot` can never be printed: the higher band has to be checked first.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`Warm`"
+          }
+        ],
+        "accepted": [
+          "Warm"
+        ]
+      },
+      "run": {
+        "code": "int temperature = 25;\nif (temperature > 10)\n{\n   Console.WriteLine(\"Warm\");\n}\nelse if (temperature > 20)\n{\n   Console.WriteLine(\"Hot\");\n}\nelse\n{\n   Console.WriteLine(\"Cold\");\n}",
+        "output": [
+          "Warm"
+        ]
+      },
+      "mistake": "band-order"
+    },
+    {
+      "id": "speed-sign",
+      "title": "A speed sign",
+      "rung": "blocks",
+      "marks": 3,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "scenario": "A sign on a road with a 30 mph limit flashes a message at each car that passes.",
+      "requirements": [
+        "output `Too fast` if `speed` is over 30",
+        "output `Too slow` if it is under 20",
+        "output `OK` for any other speed."
+      ],
+      "values": [
+        {
+          "name": "speed",
+          "type": "int",
+          "about": "the car's speed in mph"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for `speed > 30` giving `Too fast`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for `speed < 20` giving `Too slow`."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for `OK` in a final `else`, so exactly one message is output."
+          }
+        ]
+      },
+      "hints": [
+        "One `if`, one `else if` and one `else`: exactly one of the three runs.",
+        "if (speed ___ 30)\n{\n   ...\n}\nelse if (speed ___ 20)\n{\n   ...\n}\nelse\n{\n   ...\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "speed": "45"
+          },
+          "input": [],
+          "output": [
+            "Too fast"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "speed": "31"
+          },
+          "input": [],
+          "output": [
+            "Too fast"
+          ],
+          "note": "just over the limit"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "speed": "30"
+          },
+          "input": [],
+          "output": [
+            "OK"
+          ],
+          "note": "on the limit"
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "speed": "25"
+          },
+          "input": [],
+          "output": [
+            "OK"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "speed": "20"
+          },
+          "input": [],
+          "output": [
+            "OK"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "speed": "19"
+          },
+          "input": [],
+          "output": [
+            "Too slow"
+          ]
+        }
+      ],
+      "model": "if (speed > 30) // @A\n{\n   Console.WriteLine(\"Too fast\"); // @A\n}\nelse if (speed < 20) // @B\n{\n   Console.WriteLine(\"Too slow\"); // @B\n}\nelse\n{\n   Console.WriteLine(\"OK\"); // @C\n}",
+      "wrong": [
+        {
+          "code": "if (speed >= 30)\n{\n   Console.WriteLine(\"Too fast\");\n}\nelse if (speed < 20)\n{\n   Console.WriteLine(\"Too slow\");\n}\nelse\n{\n   Console.WriteLine(\"OK\");\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "boundary",
+          "why": "“Over 30” does not include 30, so a car doing exactly the limit is told it is too fast."
+        },
+        {
+          "code": "if (speed >= 20)\n{\n   Console.WriteLine(\"OK\");\n}\nelse if (speed > 30)\n{\n   Console.WriteLine(\"Too fast\");\n}\nelse\n{\n   Console.WriteLine(\"Too slow\");\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "band-order",
+          "why": "`speed >= 20` is checked first, and it is true for 45 too, so `Too fast` can never be reached. Check the narrower band first."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "band-order",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "not-greater",
+      "title": "The opposite of a condition",
+      "specPoints": [
+        "3.2.5",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "not-greater",
+        "type": "multiple-choice",
+        "prompt": "Which condition is true for exactly the same values of `n` as `!(n > 5)`?",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "NOT",
+        "calculator": "non-calculator",
+        "solution": "`!` turns true into false and false into true. `n > 5` is false for 5 and everything below it, so `!(n > 5)` is true for exactly those: `n <= 5`. The 5 itself is the value that is easy to lose.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`n <= 5`"
+          }
+        ],
+        "options": [
+          "`n <= 5`",
+          "`n < 5`",
+          "`n >= 5`",
+          "`n != 5`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "int[] tries = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };\nstring passed = \"\";\nforeach (int n in tries)\n{\n   if (",
+        "code": "___",
+        "after": ")\n   {\n      passed = passed + n + \" \";\n   }\n}\nConsole.WriteLine(passed.Trim());",
+        "output": [
+          "0 1 2 3 4 5"
+        ],
+        "shown": false
+      },
+      "mistake": "boundary"
+    },
+    {
+      "id": "not-equal",
+      "title": "Not equal to",
+      "specPoints": [
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "not-equal",
+        "type": "short-text",
+        "prompt": "A guessing game prints `Wrong` for any guess that is not 7. What goes in the gap?\n\n```csharp\nif (guess ___ 7)\n{\n   Console.WriteLine(\"Wrong\");\n}\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "relational operators",
+        "calculator": "non-calculator",
+        "solution": "`!=` means *not equal to*. `<>` is how some other languages write it, but it is not C#; AQA's pseudo-code writes `≠`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`!=`"
+          }
+        ],
+        "accepted": [
+          "!="
+        ]
+      },
+      "run": {
+        "setup": "int[] guesses = { 3, 7, 9 };\nforeach (int guess in guesses)\n{",
+        "code": "if (guess ___ 7)\n{\n   Console.WriteLine(\"Wrong\");\n}",
+        "after": "}",
+        "output": [
+          "Wrong",
+          "Wrong"
+        ]
+      },
+      "wrongFills": [
+        "==",
+        "<>"
+      ]
+    },
+    {
+      "id": "two-ifs",
+      "title": "Two ifs, one after the other",
+      "specPoints": [
+        "3.2.2",
+        "3.2.5"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.5"
+      ],
+      "question": {
+        "id": "two-ifs",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nint x = 4;\nif (x > 3 && x < 10)\n{\n   x = x * 2;\n}\nif (x > 6)\n{\n   x = x + 1;\n}\nConsole.WriteLine(x);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "tracing selection",
+        "calculator": "non-calculator",
+        "solution": "These are two separate `if`s, so both are checked. 4 is between 3 and 10, so `x` becomes 8. Then 8 > 6, so `x` becomes **9**. Had the second been `else if`, it would have been skipped once the first had run, and the answer would be 8.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "9"
+          }
+        ],
+        "answer": 9,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "int x = 4;\nif (x > 3 && x < 10)\n{\n   x = x * 2;\n}\nif (x > 6)\n{\n   x = x + 1;\n}\nConsole.WriteLine(x);",
+        "output": [
+          "9"
+        ]
+      }
+    },
+    {
+      "id": "bool-print",
+      "title": "A comparison stored",
+      "specPoints": [
+        "3.2.1",
+        "3.2.4"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.2",
+        "1.5"
+      ],
+      "question": {
+        "id": "bool-print",
+        "type": "short-text",
+        "prompt": "What does this print?\n\n```csharp\nint age = 18;\nbool adult = age >= 18;\nConsole.WriteLine(adult);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "Boolean values",
+        "calculator": "non-calculator",
+        "solution": "A comparison is a value in itself, true or false, and can be kept in a `bool`. 18 >= 18 is true, and C# prints a `bool` with a capital letter: **True**.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`True`"
+          }
+        ],
+        "accepted": [
+          "True"
+        ]
+      },
+      "run": {
+        "code": "int age = 18;\nbool adult = age >= 18;\nConsole.WriteLine(adult);",
+        "output": [
+          "True"
+        ]
+      }
+    },
+    {
+      "id": "leap-year",
+      "title": "A leap year",
+      "rung": "blocks",
+      "marks": 3,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.3",
+        "3.2.5"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.4",
+        "1.5"
+      ],
+      "scenario": "A calendar app needs to know whether a year is a leap year. A year is a leap year if it divides exactly by 4 and does not divide exactly by 100. Years that divide exactly by 400 are leap years as well.",
+      "requirements": [
+        "output `Leap` if `year` is a leap year, and `Not leap` if it is not."
+      ],
+      "values": [
+        {
+          "name": "year",
+          "type": "int",
+          "about": "a year, such as `2024`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for testing whether a number divides exactly with `%`, such as `year % 4 == 0`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for the whole rule: `year % 4 == 0 && year % 100 != 0`, or `year % 400 == 0`."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for `Leap` or `Not leap`, exactly one of them each time."
+          }
+        ]
+      },
+      "hints": [
+        "`a % b == 0` is true when `b` divides `a` exactly. Put brackets round the `&&` part before adding `|| year % 400 == 0`.",
+        "if ((year % ___ == 0 && year % ___ != 0) || year % ___ == 0)\n{\n   ...\n}\nelse\n{\n   ...\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "year": "2024"
+          },
+          "input": [],
+          "output": [
+            "Leap"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "year": "2023"
+          },
+          "input": [],
+          "output": [
+            "Not leap"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "year": "1900"
+          },
+          "input": [],
+          "output": [
+            "Not leap"
+          ],
+          "note": "divides by 100, not by 400"
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "year": "2000"
+          },
+          "input": [],
+          "output": [
+            "Leap"
+          ],
+          "note": "divides by 400"
+        }
+      ],
+      "model": "if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) // @A,B\n{\n   Console.WriteLine(\"Leap\"); // @C\n}\nelse\n{\n   Console.WriteLine(\"Not leap\"); // @C\n}",
+      "wrong": [
+        {
+          "code": "if (year % 4 == 0)\n{\n   Console.WriteLine(\"Leap\");\n}\nelse\n{\n   Console.WriteLine(\"Not leap\");\n}",
+          "loses": [
+            "B"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Dividing by 4 is only the first part of the rule: 1900 divides by 4 and by 100, so it was not a leap year."
+        },
+        {
+          "code": "if ((year / 4 == 0 && year / 100 != 0) || year / 400 == 0)\n{\n   Console.WriteLine(\"Leap\");\n}\nelse\n{\n   Console.WriteLine(\"Not leap\");\n}",
+          "loses": [
+            "A",
+            "B"
+          ],
+          "mistake": "whole-division",
+          "why": "`/` gives how many times 4 goes in, not what is left over: `2024 / 4` is 506, not 0, so 2024 is called not leap. Use `%`."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "whole-division",
+        "boundary"
+      ]
+    }
+  ]
+}

@@ -1,19 +1,25 @@
 import { useEffect, useState } from 'react'
-import { KIND_INFO, LEARN_CSHARP_LESSONS, learnCsharpLesson, MISTAKES, PROGRAMMING_SUBJECT, programmingScore, type MistakeId, type ProgrammingCheck, type ProgrammingTask as Task } from '@study/shared'
+import { BLOCK_INFO, claimAnswer, isBlockQuestion, KIND_INFO, LEARN_CSHARP_LESSONS, learnCsharpLesson, mark, MISTAKES, plainModel, PROGRAMMING_SUBJECT, programmingScore, type MarkResult, type MistakeId, type ProgrammingCheck, type ProgrammingItem, type ProgrammingQuestion, type ProgrammingTask as Task } from '@study/shared'
 import { Link, useParams } from 'react-router'
 import { BackLink } from '../../components/BackLink.tsx'
 import { RichText } from '../../components/RichText.tsx'
 import { SpecNumber } from '../../components/SpecNumber.tsx'
 import { AnswerBox, CodeView } from '../../components/programming/Code.tsx'
-import { PROGRAMMING_TASKS, programmingTask } from '../../content/programming.ts'
-import { logProgramming } from '../../progress/store.ts'
+import { Feedback } from '../../components/questions/Feedback.tsx'
+import { QuestionInput, type Answer } from '../../components/questions/QuestionInput.tsx'
+import { QuestionPrompt } from '../../components/questions/QuestionPrompt.tsx'
+import { blockGroup, PROGRAMMING_ITEMS, programmingItem } from '../../content/programming.ts'
+import { logProgramming, removeProgramming } from '../../progress/store.ts'
 import { useActivityTimer } from '../../progress/useActivityTimer.ts'
 import { useProgress } from '../../progress/useProgress.ts'
 import { bandLabel, markings } from './Programming.tsx'
 
 const DRAFTS = 'study-companion.programming-drafts.v1'
-/** Enough to be a real attempt: a line of C#, not a letter typed to get past the button. */
-const MIN_ATTEMPT = 20
+/**
+ * Enough to be a real attempt: a line of C#, not a letter typed to get past the button. A
+ * building block's whole answer can be one short line, so it asks for half the model's length.
+ */
+const minAttempt = (task: Task) => Math.min(20, Math.floor(plainModel(task.model).replace(/\s/g, '').length / 2))
 
 function readDraft(id: string): string {
   try {
@@ -43,7 +49,7 @@ type Phase = 'write' | 'check' | 'mark' | 'done'
  */
 export function ProgrammingTask() {
   const { taskId = '' } = useParams()
-  const task = programmingTask(taskId)
+  const task = programmingItem(taskId)
   if (!task) {
     return (
       <article className="mx-auto flex w-full max-w-3xl flex-col gap-4">
@@ -53,7 +59,71 @@ export function ProgrammingTask() {
     )
   }
   // Keyed by task, so moving to the next task starts it afresh.
-  return <TaskScreen key={task.id} task={task} />
+  return isBlockQuestion(task) ? <BlockScreen key={task.id} block={task} /> : <TaskScreen key={task.id} task={task} />
+}
+
+/** What the header calls an item: its kind of program, or a building block's group. */
+function itemLabel(item: ProgrammingItem): string {
+  const group = blockGroup(item.id)
+  if (group) return `Building block · ${BLOCK_INFO[group].label}`
+  return !isBlockQuestion(item) && item.kind ? KIND_INFO[item.kind].label : ''
+}
+
+/** The next item on the ladder, for the button after marking. */
+function nextItem(item: ProgrammingItem): ProgrammingItem | undefined {
+  return PROGRAMMING_ITEMS[PROGRAMMING_ITEMS.indexOf(item) + 1]
+}
+
+/**
+ * A building block with one right answer (box 2): asked and marked as any question in the pack
+ * is, with its worked answer after. Each answer is recorded like a marked task, so the page
+ * shows its score; a wrong one adds the block's mistake to the student's count.
+ */
+function BlockScreen({ block }: { block: ProgrammingQuestion }) {
+  const state = useProgress()
+  const q = block.question
+  const [answered, setAnswered] = useState<{ result: MarkResult; logId: string }>()
+  const [round, setRound] = useState(0)
+  useActivityTimer({ subjectId: PROGRAMMING_SUBJECT, topicId: block.topics[0], kind: 'programming' })
+  const past = markings(state.programming, block.id)
+  const next = nextItem(block)
+  const back = `/subjects/${PROGRAMMING_SUBJECT}/programming`
+
+  const record = (result: MarkResult) =>
+    logProgramming({ taskId: block.id, topicId: block.topics[0]!, ticked: [], worked: result.correct, score: result.marksScored, marks: q.marks, mistakes: !result.correct && block.mistake ? [block.mistake] : [] })
+  function submit(answer: Answer) {
+    const result = mark(q, answer)
+    setAnswered({ result, logId: record(result).id })
+  }
+  function claim() {
+    if (!answered) return
+    const result = claimAnswer(answered.result)
+    removeProgramming(answered.logId)
+    setAnswered({ result, logId: record(result).id })
+  }
+
+  return (
+    <article className="mx-auto flex w-full max-w-3xl flex-col gap-5">
+      <BackLink to={back} label="Back to C# programming" />
+      <header className="flex flex-col gap-1">
+        <p className="text-xs font-bold uppercase tracking-[0.08em] accent-ink">{itemLabel(block)} · {q.marks} mark{q.marks === 1 ? '' : 's'} · {bandLabel(q.gradeBand)}</p>
+        <h1 className="text-3xl font-bold leading-tight">{block.title} <SpecNumber code={block.specPoints.join(', ')} className="text-[0.5em] align-middle" /></h1>
+        {past[0] && <p className="text-sm text-ink-2">Last time {past[0].score} of {past[0].marks}, {new Date(past[0].at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}.</p>}
+      </header>
+      <section aria-label="The question" className="flex flex-col gap-4">
+        <QuestionPrompt question={q} />
+        <QuestionInput key={round} subjectId={PROGRAMMING_SUBJECT} question={q} disabled={Boolean(answered)} onSubmit={submit} />
+        {answered && <Feedback question={q} result={answered.result} onClaim={claim} />}
+      </section>
+      {answered && (
+        <div className="flex flex-wrap gap-2">
+          {next ? <Link to={`/subjects/${PROGRAMMING_SUBJECT}/programming/${next.id}`} className="btn btn-primary">Next: {next.title}</Link> : <Link to={back} className="btn btn-primary">All the tasks</Link>}
+          <button type="button" onClick={() => { setAnswered(undefined); setRound((r) => r + 1) }} className="btn btn-secondary">Try this one again</button>
+        </div>
+      )}
+      <LearnLinks task={block} />
+    </article>
+  )
 }
 
 function TaskScreen({ task }: { task: Task }) {
@@ -69,12 +139,11 @@ function TaskScreen({ task }: { task: Task }) {
   useActivityTimer({ subjectId: PROGRAMMING_SUBJECT, topicId: task.topics[0], kind: 'programming' })
   useEffect(() => saveDraft(task.id, text), [task.id, text])
 
-  const attempted = text.replace(/\s/g, '').length >= MIN_ATTEMPT || onPaper
+  const attempted = text.replace(/\s/g, '').length >= minAttempt(task) || onPaper
   const points = [...task.scheme.design, ...task.scheme.logic]
   const score = programmingScore(task, ticked, worked ?? false)
   const past = markings(state.programming, task.id)
-  const at = PROGRAMMING_TASKS.indexOf(task)
-  const next = PROGRAMMING_TASKS[at + 1]
+  const next = nextItem(task)
   const back = `/subjects/${PROGRAMMING_SUBJECT}/programming`
 
   function record() {
@@ -90,7 +159,7 @@ function TaskScreen({ task }: { task: Task }) {
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-5">
       <BackLink to={back} label="Back to C# programming" />
       <header className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase tracking-[0.08em] accent-ink">{KIND_INFO[task.kind].label} · {task.marks} marks · {bandLabel(task.band)}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.08em] accent-ink">{itemLabel(task)} · {task.marks} mark{task.marks === 1 ? '' : 's'} · {bandLabel(task.band)}</p>
         <h1 className="text-3xl font-bold leading-tight">{task.title} <SpecNumber code={task.specPoints.join(', ')} className="text-[0.5em] align-middle" /></h1>
         {past[0] && <p className="text-sm text-ink-2">Last marked {past[0].score} of {past[0].marks}, {new Date(past[0].at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}.</p>}
       </header>
@@ -201,7 +270,7 @@ function TaskScreen({ task }: { task: Task }) {
             <div className="flex flex-col gap-3 rounded-xl border border-rule bg-surface p-4" role="status">
               <p className="text-lg font-bold">Recorded: {recorded} of {task.marks}</p>
               <div className="flex flex-wrap gap-2">
-                {next ? <Link to={`/subjects/${PROGRAMMING_SUBJECT}/programming/${next.id}`} className="btn btn-primary">Next task: {next.title}</Link> : <Link to={back} className="btn btn-primary">All the tasks</Link>}
+                {next ? <Link to={`/subjects/${PROGRAMMING_SUBJECT}/programming/${next.id}`} className="btn btn-primary">Next: {next.title}</Link> : <Link to={back} className="btn btn-primary">All the tasks</Link>}
                 <button type="button" onClick={again} className="btn btn-secondary">Try this one again</button>
               </div>
             </div>
@@ -216,7 +285,9 @@ function TaskScreen({ task }: { task: Task }) {
 
 /** The task as the paper prints it: the scenario, what is given, the bullets, the marks. */
 function Statement({ task }: { task: Task }) {
-  const asks = task.requirements[0]!.startsWith('write a subroutine') ? 'Using C#, write a subroutine that meets these points:' : `Write a C# program that${task.given ? ' extends the code above so that it' : ''}:`
+  const asks = task.requirements[0]!.startsWith('write a subroutine') ? 'Using C#, write a subroutine that meets these points:'
+    : task.rung === 'blocks' ? `Write C# that${task.given ? ', with the code above,' : ''}:`
+      : `Write a C# program that${task.given ? ' extends the code above so that it' : ''}:`
   return (
     <section aria-label="The task" className="flex flex-col gap-3 rounded-2xl border border-rule bg-surface p-4 sm:p-5">
       <RichText source={task.scenario} />
@@ -224,7 +295,7 @@ function Statement({ task }: { task: Task }) {
         <div className="flex flex-col gap-1 text-sm">
           <p>{task.values.length === 1 ? 'This variable already has a value' : 'These variables already have values'}:</p>
           <ul className="list-disc pl-5">
-            {task.values.map((v) => <li key={v.name}><code className="font-bold">{v.name}</code> ({v.type}): {v.about}</li>)}
+            {task.values.map((v) => <li key={v.name}><code className="font-bold">{v.name}</code> ({v.type}): <RichText source={v.about} inline /></li>)}
           </ul>
         </div>
       )}
@@ -249,7 +320,7 @@ function Statement({ task }: { task: Task }) {
           {task.requirements.map((r, i) => <li key={i}><RichText source={r} inline /></li>)}
         </ul>
       </div>
-      <p className="text-sm text-ink-2">You should use meaningful variable names and C# syntax in your answer. <strong className="text-ink">[{task.marks} marks]</strong></p>
+      <p className="text-sm text-ink-2">You should use meaningful variable names and C# syntax in your answer. <strong className="text-ink">[{task.marks} mark{task.marks === 1 ? '' : 's'}]</strong></p>
     </section>
   )
 }
@@ -308,7 +379,7 @@ function CheckTable({ task }: { task: Task }) {
   )
 }
 
-function LearnLinks({ task }: { task: Task }) {
+function LearnLinks({ task }: { task: ProgrammingItem }) {
   if (!task.learn.length) return null
   return (
     <p className="text-sm text-ink-2">

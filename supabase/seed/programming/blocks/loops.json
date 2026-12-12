@@ -1,0 +1,653 @@
+{
+  "items": [
+    {
+      "id": "loop-runs",
+      "title": "How many times",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "loop-runs",
+        "type": "numeric",
+        "prompt": "How many times does this print `Hi`?\n\n```csharp\nfor (int i = 0; i < 5; i++)\n{\n   Console.WriteLine(\"Hi\");\n}\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "counting loop passes",
+        "calculator": "non-calculator",
+        "solution": "`i` takes the values 0, 1, 2, 3 and 4: **5** of them, because 5 itself fails `i < 5`. A loop that starts at 0 and uses `<` runs exactly as many times as the number after the `<`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "5"
+          }
+        ],
+        "answer": 5,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "for (int i = 0; i < 5; i++)\n{\n   Console.WriteLine(\"Hi\");\n}",
+        "output": [
+          "Hi",
+          "Hi",
+          "Hi",
+          "Hi",
+          "Hi"
+        ],
+        "answer": "lines"
+      },
+      "mistake": "off-by-one"
+    },
+    {
+      "id": "step-of-three",
+      "title": "Going up in threes",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "step-of-three",
+        "type": "short-text",
+        "prompt": "What does this print? Give the numbers in order, with a space between each.\n\n```csharp\nfor (int i = 1; i <= 10; i += 3)\n{\n   Console.WriteLine(i);\n}\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "tracing a for loop",
+        "calculator": "non-calculator",
+        "solution": "`i += 3` adds 3 each time, so `i` is 1, 4, 7 and then 10. 10 is printed because `<=` includes it. The next value, 13, fails `i <= 10`, and the loop stops: **1 4 7 10**.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "1 4 7 10, in that order"
+          }
+        ],
+        "accepted": [
+          "1 4 7 10",
+          "1, 4, 7, 10"
+        ]
+      },
+      "run": {
+        "code": "for (int i = 1; i <= 10; i += 3)\n{\n   Console.WriteLine(i);\n}",
+        "output": [
+          "1",
+          "4",
+          "7",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "while-past-limit",
+      "title": "A while loop that overshoots",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "while-past-limit",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nint n = 1;\nwhile (n < 50)\n{\n   n = n * 3;\n}\nConsole.WriteLine(n);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "tracing a while loop",
+        "calculator": "non-calculator",
+        "solution": "`n` goes 1, 3, 9, 27, 81. The test is made before each pass: 27 < 50 is true, so the loop runs once more and `n` becomes 81. Then 81 < 50 is false and the loop ends. A `while` loop can finish past its limit.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "81"
+          }
+        ],
+        "answer": 81,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "int n = 1;\nwhile (n < 50)\n{\n   n = n * 3;\n}\nConsole.WriteLine(n);",
+        "output": [
+          "81"
+        ]
+      }
+    },
+    {
+      "id": "count-down",
+      "title": "Count down to 1",
+      "specPoints": [
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "count-down",
+        "type": "multiple-choice",
+        "prompt": "This should print 10, 9, 8 and so on, down to 1, each on its own line. Which fills the gap?\n\n```csharp\nfor (int i = 10; ___; i--)\n{\n   Console.WriteLine(i);\n}\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "loop conditions",
+        "calculator": "non-calculator",
+        "solution": "The loop keeps going while its condition is true, so the condition must be true for 1 and false for 0: `i >= 1` (or `i > 0`). `i > 1` stops before printing 1, `i >= 0` prints a 0 as well, and `i <= 1` is false at the start, so nothing is printed at all.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`i >= 1`"
+          }
+        ],
+        "options": [
+          "`i >= 1`",
+          "`i > 1`",
+          "`i <= 1`",
+          "`i >= 0`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "code": "for (int i = 10; ___; i--)\n{\n   Console.WriteLine(i);\n}",
+        "output": [
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "mistake": "off-by-one"
+    },
+    {
+      "id": "do-while",
+      "title": "A loop that always runs once",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "do-while",
+        "type": "multiple-choice",
+        "prompt": "Which kind of C# loop always runs its body at least once, even when its condition is false from the start?",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "kinds of loop",
+        "calculator": "non-calculator",
+        "solution": "A `do … while` loop tests its condition at the end, after the body has run, so the body always runs once. `while` and `for` test first, and may not run at all. AQA pseudo-code's `REPEAT … UNTIL` also tests at the end, but it stops when its condition becomes true, where `do … while` stops when its condition becomes false.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`do … while`"
+          }
+        ],
+        "options": [
+          "`do … while`",
+          "`while`",
+          "`for`",
+          "`foreach`"
+        ],
+        "correct": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "times-table",
+      "title": "A times table",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.2",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "scenario": "A times-table helper prints a whole table.",
+      "requirements": [
+        "use a `for` loop to output the table for `n` from `n x 1` to `n x 12`, one line each, in the form `7 x 3 = 21`."
+      ],
+      "values": [
+        {
+          "name": "n",
+          "type": "int",
+          "about": "the table to print, such as `7`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop that runs exactly 12 times, with its counter going from 1 to 12."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for each line in the form `7 x 3 = 21`, using the loop counter."
+          }
+        ]
+      },
+      "hints": [
+        "The loop counter is the number `n` is multiplied by: it goes from 1 to 12, both included.",
+        "for (int i = ___; i ___; i++)\n{\n   Console.WriteLine(n + \" x \" + ___ + \" = \" + ___);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "n": "7"
+          },
+          "input": [],
+          "output": [
+            "7 x 1 = 7",
+            "7 x 2 = 14",
+            "7 x 3 = 21",
+            "7 x 4 = 28",
+            "7 x 5 = 35",
+            "7 x 6 = 42",
+            "7 x 7 = 49",
+            "7 x 8 = 56",
+            "7 x 9 = 63",
+            "7 x 10 = 70",
+            "7 x 11 = 77",
+            "7 x 12 = 84"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "n": "1"
+          },
+          "input": [],
+          "output": [
+            "1 x 1 = 1",
+            "1 x 2 = 2",
+            "1 x 3 = 3",
+            "1 x 4 = 4",
+            "1 x 5 = 5",
+            "1 x 6 = 6",
+            "1 x 7 = 7",
+            "1 x 8 = 8",
+            "1 x 9 = 9",
+            "1 x 10 = 10",
+            "1 x 11 = 11",
+            "1 x 12 = 12"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "n": "12"
+          },
+          "input": [],
+          "output": [
+            "12 x 1 = 12",
+            "12 x 2 = 24",
+            "12 x 3 = 36",
+            "12 x 4 = 48",
+            "12 x 5 = 60",
+            "12 x 6 = 72",
+            "12 x 7 = 84",
+            "12 x 8 = 96",
+            "12 x 9 = 108",
+            "12 x 10 = 120",
+            "12 x 11 = 132",
+            "12 x 12 = 144"
+          ]
+        }
+      ],
+      "model": "for (int i = 1; i <= 12; i++) // @A\n{\n   Console.WriteLine(n + \" x \" + i + \" = \" + n * i); // @B\n}",
+      "alternative": {
+        "code": "for (int i = 1; i <= 12; i++)\n{\n   Console.WriteLine($\"{n} x {i} = {n * i}\");\n}",
+        "note": "An interpolated string with the sum in the last pair of braces."
+      },
+      "wrong": [
+        {
+          "code": "for (int i = 1; i < 12; i++)\n{\n   Console.WriteLine(n + \" x \" + i + \" = \" + n * i);\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "off-by-one",
+          "why": "`i < 12` stops at 11, so the last line, `7 x 12 = 84`, is never printed. The table goes up to and including 12: `<=`."
+        },
+        {
+          "code": "for (int i = 1; i <= 12; i++)\n{\n   Console.WriteLine(n + \" x \" + i + \" = \" + n + i);\n}",
+          "loses": [
+            "B"
+          ],
+          "mistake": "join",
+          "why": "Without the `*`, `+ n + i` joins the two numbers on as digits: `7 x 3 = 73`."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "join"
+      ]
+    },
+    {
+      "id": "total-until-zero",
+      "title": "Add up until 0",
+      "rung": "blocks",
+      "marks": 3,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.2",
+        "3.2.7"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "scenario": "At the end of each sale a shopkeeper types in how many items were sold, and types 0 when the day is over.",
+      "requirements": [
+        "get the user to enter whole numbers, one at a time, until they enter 0",
+        "add up the numbers entered",
+        "output the total once 0 has been entered."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop that keeps reading numbers until 0 is entered."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for adding each number to a running total that starts at 0."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for outputting the total once, after the loop."
+          }
+        ]
+      },
+      "hints": [
+        "Read one number before the loop and the next at the end of each pass, so the loop can check each one before adding it.",
+        "int total = 0;\nint sold = Convert.ToInt32(Console.ReadLine());\nwhile (sold ___ 0)\n{\n   total = ___;\n   sold = ___;\n}\nConsole.WriteLine(total);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "5",
+            "3",
+            "0"
+          ],
+          "output": [
+            "8"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "4",
+            "4",
+            "4",
+            "0"
+          ],
+          "output": [
+            "12"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "0 straight away: nothing was sold"
+        }
+      ],
+      "model": "int total = 0;\nint sold = Convert.ToInt32(Console.ReadLine()); // @A\nwhile (sold != 0) // @A\n{\n   total = total + sold; // @B\n   sold = Convert.ToInt32(Console.ReadLine()); // @A\n}\nConsole.WriteLine(total); // @C",
+      "alternative": {
+        "code": "int total = 0;\nint sold;\ndo\n{\n   sold = Convert.ToInt32(Console.ReadLine());\n   total = total + sold;\n}\nwhile (sold != 0);\nConsole.WriteLine(total);",
+        "note": "Adding the final 0 changes nothing, so a `do … while` loop that reads, adds and then checks also works."
+      },
+      "wrong": [
+        {
+          "code": "int first = Convert.ToInt32(Console.ReadLine());\nint second = Convert.ToInt32(Console.ReadLine());\nConsole.WriteLine(first + second);",
+          "loses": [
+            "A",
+            "B"
+          ],
+          "mistake": "no-loop",
+          "why": "Reading two numbers works only for a day with two sales. The task says *until* 0 is entered, which needs a loop: the most common mistake in AQA's examiner reports."
+        },
+        {
+          "code": "int total = 0;\nint sold = Convert.ToInt32(Console.ReadLine());\nwhile (sold != 0)\n{\n   total = total + sold;\n   Console.WriteLine(total);\n   sold = Convert.ToInt32(Console.ReadLine());\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "output-placement",
+          "why": "The output is inside the loop, so the running total is printed after every sale, and nothing at all when the first number is 0."
+        }
+      ],
+      "mistakes": [
+        "no-loop",
+        "output-placement",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "foreach-total",
+      "title": "Add up an array",
+      "specPoints": [
+        "3.2.2",
+        "3.2.6"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "arrays-and-records"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "question": {
+        "id": "foreach-total",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nint[] marks = { 4, 9, 2 };\nint total = 0;\nforeach (int m in marks)\n{\n   total = total + m;\n}\nConsole.WriteLine(total);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "foreach",
+        "calculator": "non-calculator",
+        "solution": "`foreach` visits each item in turn, from the first: 0 + 4 = 4, then 4 + 9 = 13, then 13 + 2 = **15**.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "15"
+          }
+        ],
+        "answer": 15,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "int[] marks = { 4, 9, 2 };\nint total = 0;\nforeach (int m in marks)\n{\n   total = total + m;\n}\nConsole.WriteLine(total);",
+        "output": [
+          "15"
+        ]
+      }
+    },
+    {
+      "id": "print-stock",
+      "title": "Every item in an array",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6",
+        "1.7"
+      ],
+      "scenario": "A shop keeps the number of each item left in stock in an array.",
+      "requirements": [
+        "use a `for` loop and `stock.Length` to output every value in `stock`, one on each line, in order."
+      ],
+      "values": [
+        {
+          "name": "stock",
+          "type": "int[]",
+          "about": "the stock levels, such as `{ 12, 0, 7 }`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop from 0 that runs while the counter is less than `stock.Length`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for outputting `stock[i]` inside the loop."
+          }
+        ]
+      },
+      "hints": [
+        "The positions run from 0 to `stock.Length - 1`.",
+        "for (int i = ___; i ___ stock.Length; i++)\n{\n   Console.WriteLine(___);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "stock": "{ 12, 0, 7 }"
+          },
+          "input": [],
+          "output": [
+            "12",
+            "0",
+            "7"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "stock": "{ 5 }"
+          },
+          "input": [],
+          "output": [
+            "5"
+          ],
+          "note": "one item"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "stock": "{ }"
+          },
+          "input": [],
+          "output": [],
+          "note": "an empty array"
+        }
+      ],
+      "model": "for (int i = 0; i < stock.Length; i++) // @A\n{\n   Console.WriteLine(stock[i]); // @B\n}",
+      "wrong": [
+        {
+          "code": "for (int i = 0; i <= stock.Length; i++)\n{\n   Console.WriteLine(stock[i]);\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "out-of-range",
+          "why": "With `<=`, the last pass reads `stock[stock.Length]`, one past the end, and the program crashes."
+        },
+        {
+          "code": "for (int i = 0; i < 3; i++)\n{\n   Console.WriteLine(stock[i]);\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "fixed-position",
+          "why": "`3` is right for an array of three items only. An array of one crashes, and a longer one is cut short. `stock.Length` fits any array."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "fixed-position",
+        "off-by-one"
+      ]
+    },
+    {
+      "id": "nested-loops",
+      "title": "A loop inside a loop",
+      "specPoints": [
+        "3.2.2"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.6"
+      ],
+      "question": {
+        "id": "nested-loops",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nint count = 0;\nfor (int row = 1; row <= 3; row++)\n{\n   for (int seat = 1; seat <= 4; seat++)\n   {\n      count = count + 1;\n   }\n}\nConsole.WriteLine(count);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "nested loops",
+        "calculator": "non-calculator",
+        "solution": "The inner loop runs all 4 times for each of the 3 passes of the outer loop: 3 × 4 = **12**.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "12"
+          }
+        ],
+        "answer": 12,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "int count = 0;\nfor (int row = 1; row <= 3; row++)\n{\n   for (int seat = 1; seat <= 4; seat++)\n   {\n      count = count + 1;\n   }\n}\nConsole.WriteLine(count);",
+        "output": [
+          "12"
+        ]
+      }
+    }
+  ]
+}

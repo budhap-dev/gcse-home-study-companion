@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { renderRichText } from '../components/RichText.tsx'
+import { programmingProse } from './programmingProse.ts'
 
 const ROOT = join(import.meta.dirname, '../../../../supabase/seed')
 
@@ -32,7 +33,9 @@ const isMarkdown = (path: string) => !path.includes('.props.') && !path.endsWith
 describe('content markdown renders', () => {
   const all = jsonFiles(ROOT).flatMap((f) => {
     const name = f.split('supabase/seed/')[1]!
-    return [...strings(JSON.parse(readFileSync(f, 'utf8')))]
+    const data = JSON.parse(readFileSync(f, 'utf8'))
+    // C# in the programming tasks is code, never Markdown: only their prose is read.
+    return [...strings(name.startsWith('programming/') ? programmingProse(data) : data)]
       .filter(([path]) => isMarkdown(path))
       .map(([path, src]) => ({ where: `${name}${path}`, src }))
   })
@@ -91,9 +94,11 @@ describe('content markdown renders', () => {
       .map(({ where, src }) => `${where}: ${src.slice(0, 80)}`)
     expect(bad).toEqual([])
   })
+  // A `$` in code is C#'s interpolated string, `$"{name}"`, not maths. RichText can still pair two
+  // on one line, which programming.test.tsx guards for the C# tasks; here only prose is counted.
   it('leaves no unclosed maths span anywhere', () => {
     const bad = all
-      .filter(({ src }) => (src.match(/(?<!\\)\$/g) ?? []).length % 2 === 1)
+      .filter(({ src }) => (src.replace(/```[\s\S]*?```|`[^`\n]*`/g, '').match(/(?<!\\)\$/g) ?? []).length % 2 === 1)
       .map(({ where, src }) => `${where}: ${src.slice(0, 80)}`)
     expect(bad).toEqual([])
   })

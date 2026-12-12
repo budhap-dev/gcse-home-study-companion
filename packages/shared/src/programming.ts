@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { GradeBand, RichText, Slug } from './content/common.ts'
+import { Question } from './content/questions.ts'
 
 /**
  * C# programming practice for AQA Paper 1 (backlog section 17, 10 December 2026).
@@ -51,6 +52,23 @@ export const KIND_INFO: Record<ProgrammingKind, { label: string; about: string }
   random: { label: 'Random numbers', about: 'rGen.Next(a, b), where b itself never comes out.' },
 }
 
+/**
+ * The building blocks (box 2) come in six groups, the pieces the plan names, rather than by
+ * kind of program: a block is one line or three, not a program of any kind yet.
+ */
+export const BLOCK_GROUPS = ['io', 'numbers', 'strings', 'conditions', 'loops', 'fixing'] as const
+export const BlockGroup = z.enum(BLOCK_GROUPS)
+export type BlockGroup = z.infer<typeof BlockGroup>
+
+export const BLOCK_INFO: Record<BlockGroup, { label: string; about: string }> = {
+  io: { label: 'Input, output and types', about: 'Read a value, convert it, keep it in the right type, and print it with + or $"…".' },
+  numbers: { label: 'Division, remainder and random', about: '/ and % on whole numbers, the order a sum is worked in, and rGen.Next with the right bounds.' },
+  strings: { label: 'Strings', about: 'Length, Substring, IndexOf, a character by its position, and character codes.' },
+  conditions: { label: 'Conditions', about: 'One condition, two joined with && or ||, a range check, and else if in the right order.' },
+  loops: { label: 'Loops', about: 'for, while, do … while and foreach: how many times each runs, and when it stops.' },
+  fixing: { label: 'Gaps, errors and test plans', about: 'Fill the gaps, find the syntax and the logic errors, rewrite a loop, choose test data.' },
+}
+
 /** The ladder: short blocks, exam-sized programs, and the paper's big last question. */
 export const ProgrammingRung = z.enum(['blocks', 'exam', 'final'])
 export type ProgrammingRung = z.infer<typeof ProgrammingRung>
@@ -62,8 +80,10 @@ export const RUNG_INFO: Record<ProgrammingRung, { label: string; about: string }
 }
 
 /**
- * The mistakes AQA's examiner reports name, June 2022 to June 2025. While marking, the student
- * ticks the ones they made; the Programming page counts them across tasks.
+ * The mistakes AQA's examiner reports name, June 2022 to June 2025, then five the building
+ * blocks practise (from `wrong-type` on): the slips behind them, rather than a line the
+ * reports quote. While marking, the student ticks the ones they made, and a building block
+ * missed adds its own; the Programming page counts them across tasks.
  */
 export const MISTAKES = {
   'no-loop': 'No loop where the task says “repeat until” or “keep asking”',
@@ -80,6 +100,11 @@ export const MISTAKES = {
   'given-not-used': 'A subroutine the task gives was not used, or was called wrongly',
   'output-placement': 'The output in the wrong place: inside the loop, or before the last change',
   'missed-requirement': 'A bullet in the task left out',
+  'wrong-type': 'A value kept in the wrong type: a price in an int, a number left as text',
+  join: 'Text joined wrongly: a comma for +, a missing $ before {…}, or numbers joined as digits',
+  'whole-division': 'Two whole numbers divided when the answer needed its decimals, or / and % mixed up',
+  'fixed-position': 'A position or length written into the code that should come from the data (Length, IndexOf)',
+  'random-bounds': 'rGen.Next(1, 6) for 1 to 6: the second number itself never comes out',
 } as const
 export type MistakeId = keyof typeof MISTAKES
 const MistakeId = z.enum(Object.keys(MISTAKES) as [MistakeId, ...MistakeId[]])
@@ -115,7 +140,8 @@ export const ProgrammingTask = z
   .object({
     id: Slug,
     title: z.string().min(3),
-    kind: ProgrammingKind,
+    /** The kind of program, A to G. A building block is a piece of one, filed by its group instead. */
+    kind: ProgrammingKind.optional(),
     rung: ProgrammingRung,
     marks: z.number().int().min(1).max(12),
     band: GradeBand,
@@ -129,7 +155,7 @@ export const ProgrammingTask = z
     /** The bullet list of what the program must do, as the paper prints it. */
     requirements: z.array(RichText).min(1),
     /** Variables that already have values when the program starts. */
-    values: z.array(z.object({ name: z.string().regex(/^[a-zA-Z]\w*$/), type: CsType, about: z.string().min(3) })).default([]),
+    values: z.array(z.object({ name: z.string().regex(/^[a-zA-Z]\w*$/), type: CsType, about: RichText })).default([]),
     /** Subroutines the program may call, described as the paper describes them in a table. */
     subroutines: z.array(z.object({ signature: z.string().min(3), purpose: RichText })).default([]),
     /** Working C# behind `subroutines`, for the CI check only: never shown. */
@@ -179,13 +205,123 @@ export const ProgrammingTask = z
       for (const n of named) if (!c.values || !(n in c.values)) ctx.addIssue({ code: 'custom', message: `${t.id}: a check row does not set ${n}` })
       if ((c.call === undefined) !== (c.returns === undefined)) ctx.addIssue({ code: 'custom', message: `${t.id}: a row with a call needs what it returns, and only then` })
     }
-    if (!t.checks.some((c) => c.kind === 'boundary')) ctx.addIssue({ code: 'custom', message: `${t.id}: no boundary row` })
+    if (t.rung !== 'blocks' && !t.kind) ctx.addIssue({ code: 'custom', message: `${t.id}: an exam task needs its kind, A to G` })
+    // A block such as "print the area" has no limit, so no boundary to sit either side of.
+    if (t.rung !== 'blocks' && !t.checks.some((c) => c.kind === 'boundary')) ctx.addIssue({ code: 'custom', message: `${t.id}: no boundary row` })
     if (t.given?.includes(ANSWER_SLOT) === false && t.given.includes('/*')) ctx.addIssue({ code: 'custom', message: `${t.id}: given code has a comment that is not the answer slot` })
   })
 export type ProgrammingTask = z.infer<typeof ProgrammingTask>
 
 export const ProgrammingFile = z.object({ tasks: z.array(ProgrammingTask).min(1) })
 export type ProgrammingFile = z.infer<typeof ProgrammingFile>
+
+/** Where the answer goes in a building block's code: a gap, as the paper prints one. */
+export const GAP = '___'
+
+/**
+ * How CI runs a building block's code with real .NET (check-programming.mjs). `code` is what
+ * the prompt prints, word for word, unless `shown` is false (a harness round the answer, such
+ * as a thousand dice rolls). `setup` and `after` are run before and after it and never shown:
+ * the prompt says in words what they set. Where `code` holds a gap, every right answer
+ * (an accepted answer, the right options) is put in it and must give `output`, and every wrong
+ * one (`wrongFills`, the other options) must not, or must fail to compile. Without a gap the
+ * code is run as it is, and the question's answer must be what it prints (`answer: 'output'`)
+ * or how many lines it prints (`'lines'`). A question about why code goes wrong is run to prove
+ * what its prompt says the code prints (`'stated'`): the answer is the reason, not the output.
+ * `compiles: false` says the code shown has an error
+ * a compiler refuses, which is the point of the question.
+ */
+const BlockRun = z.object({
+  setup: z.string().optional(),
+  code: z.string().min(1),
+  after: z.string().optional(),
+  input: z.array(z.string()).default([]),
+  output: z.array(z.string()).default([]),
+  compiles: z.boolean().default(true),
+  shown: z.boolean().default(true),
+  answer: z.enum(['output', 'lines', 'stated']).default('output'),
+})
+export type BlockRun = z.infer<typeof BlockRun>
+
+/**
+ * A building block with one right answer (a gap, a value, the output, a line): asked and
+ * marked as any question in the pack is, on its own screen. Its marks, grade and worked
+ * solution are the question's own.
+ */
+export const ProgrammingQuestion = z
+  .object({
+    id: Slug,
+    title: z.string().min(3),
+    specPoints: z.array(z.string().regex(/^3\.(1\.[1-4]|2\.([1-9]|1[01]))$/)).min(1),
+    topics: z.array(Slug).min(1),
+    learn: z.array(z.string().refine((id) => id in LEARN_CSHARP_LESSONS, 'a Learn C# Module 1 lesson')).default([]),
+    question: Question,
+    run: BlockRun.optional(),
+    /** The slip a wrong answer here shows: recorded as one of the student's mistakes when it is missed. */
+    mistake: MistakeId.optional(),
+    /** Answers that look right and are not: the marker must refuse each, and .NET must not give `output` with it. */
+    wrongFills: z.array(z.string().min(1)).default([]),
+  })
+  .superRefine((b, ctx) => {
+    const q = b.question
+    if (q.type !== 'multiple-choice' && q.type !== 'numeric' && q.type !== 'short-text') ctx.addIssue({ code: 'custom', message: `${b.id}: a building block is multiple choice, a number or a short answer` })
+    if (b.question.id !== b.id) ctx.addIssue({ code: 'custom', message: `${b.id}: the question's id should be the block's, ${b.id}` })
+    const gap = b.run?.code.includes(GAP) ?? false
+    if (b.wrongFills.length && !gap) ctx.addIssue({ code: 'custom', message: `${b.id}: wrong fills need a gap in the code` })
+    if (b.run && !b.run.compiles && (gap || b.run.output.length)) ctx.addIssue({ code: 'custom', message: `${b.id}: code that does not compile has no gap and no output` })
+    if (b.run?.answer === 'lines' && q.type !== 'numeric') ctx.addIssue({ code: 'custom', message: `${b.id}: counting lines needs a number answer` })
+  })
+export type ProgrammingQuestion = z.infer<typeof ProgrammingQuestion>
+
+/** A building block or a task: what the Programming page lists and the task screen shows. */
+export type ProgrammingItem = ProgrammingTask | ProgrammingQuestion
+
+export const isBlockQuestion = (item: ProgrammingItem): item is ProgrammingQuestion => 'question' in item
+
+/**
+ * One group's building blocks, in the order the page lists them: questions and short tasks
+ * together. A task here is a building block (rung `blocks`), and nothing else is.
+ */
+export const BlocksFile = z
+  .object({ items: z.array(z.record(z.string(), z.unknown())).min(1) })
+  .transform((f, ctx) =>
+    f.items.map((raw, i) => {
+      const parsed = 'question' in raw ? ProgrammingQuestion.safeParse(raw) : ProgrammingTask.safeParse(raw)
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) ctx.addIssue({ code: 'custom', message: `item ${i + 1} (${String(raw.id)}): ${issue.path.join('.')} ${issue.message}` })
+        return raw as unknown as ProgrammingItem
+      }
+      const item = parsed.data as ProgrammingItem
+      if (!isBlockQuestion(item) && item.rung !== 'blocks') ctx.addIssue({ code: 'custom', message: `${item.id}: a task in a building-blocks file is a block (rung "blocks")` })
+      return item
+    }),
+  )
+
+/** The code with the answer written in its gap. */
+export function fillGap(code: string, fill: string): string {
+  return code.split(GAP).join(fill)
+}
+
+/** A multiple-choice option that is one piece of code, `like this`, as the code it is; otherwise undefined. */
+export function optionCode(option: string): string | undefined {
+  const m = /^`([^`]+)`$/.exec(option.trim())
+  return m ? m[1] : undefined
+}
+
+/**
+ * The answers that should work in a block's gap, and the ones that should not, as the CI check
+ * puts them in: an accepted answer or a right option works, a wrong fill or option does not.
+ */
+export function gapFills(b: ProgrammingQuestion): { right: string[]; wrong: string[] } {
+  const q = b.question
+  if (q.type === 'short-text') return { right: q.accepted, wrong: b.wrongFills }
+  if (q.type === 'numeric') return { right: [String(q.answer)], wrong: b.wrongFills }
+  if (q.type === 'multiple-choice') {
+    const code = q.options.map(optionCode)
+    return { right: q.correct.map((i) => code[i]!), wrong: code.filter((_, i) => !q.correct.includes(i)) as string[] }
+  }
+  return { right: [], wrong: [] }
+}
 
 /** A model answer line: the code as printed, and the mark letters it earns. */
 export interface ModelLine {

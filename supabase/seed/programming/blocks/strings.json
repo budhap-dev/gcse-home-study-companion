@@ -1,0 +1,554 @@
+{
+  "items": [
+    {
+      "id": "string-length",
+      "title": "How long is a string",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "question": {
+        "id": "string-length",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nstring word = \"keyboard\";\nConsole.WriteLine(word.Length);\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "string length",
+        "calculator": "non-calculator",
+        "solution": "`Length` counts every character: k-e-y-b-o-a-r-d, **8**. It is a property, not a method, so it has no brackets after it.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "8"
+          }
+        ],
+        "answer": 8,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "string word = \"keyboard\";\nConsole.WriteLine(word.Length);",
+        "output": [
+          "8"
+        ]
+      }
+    },
+    {
+      "id": "substring-middle",
+      "title": "Part of a string",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "question": {
+        "id": "substring-middle",
+        "type": "short-text",
+        "prompt": "What does this print?\n\n```csharp\nstring word = \"keyboard\";\nConsole.WriteLine(word.Substring(3, 4));\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "substring",
+        "calculator": "non-calculator",
+        "solution": "Positions count from 0: k is 0, e is 1, y is 2 and **b is 3**. `Substring(3, 4)` takes 4 characters starting there: **boar**.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`boar`"
+          }
+        ],
+        "accepted": [
+          "boar"
+        ],
+        "matchCase": true
+      },
+      "run": {
+        "code": "string word = \"keyboard\";\nConsole.WriteLine(word.Substring(3, 4));",
+        "output": [
+          "boar"
+        ]
+      },
+      "mistake": "substring-from-1"
+    },
+    {
+      "id": "last-character",
+      "title": "The last character",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "question": {
+        "id": "last-character",
+        "type": "short-text",
+        "prompt": "What does this print?\n\n```csharp\nstring city = \"Leeds\";\nConsole.WriteLine(city[city.Length - 1]);\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "indexing a string",
+        "calculator": "non-calculator",
+        "solution": "`city.Length` is 5, but the positions run from 0 to 4, so the last character is `city[4]`: **s**. `city[city.Length]` would be one past the end, and the program would crash.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`s`"
+          }
+        ],
+        "accepted": [
+          "s"
+        ],
+        "matchCase": true
+      },
+      "run": {
+        "code": "string city = \"Leeds\";\nConsole.WriteLine(city[city.Length - 1]);",
+        "output": [
+          "s"
+        ]
+      },
+      "mistake": "out-of-range"
+    },
+    {
+      "id": "index-of",
+      "title": "Where a letter is",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "question": {
+        "id": "index-of",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nstring fruit = \"banana\";\nConsole.WriteLine(fruit.IndexOf(\"n\"));\n```",
+        "marks": 1,
+        "gradeBand": "4-5",
+        "skill": "finding a position",
+        "calculator": "non-calculator",
+        "solution": "`IndexOf` gives the position of the first match, counting from 0: b is 0, a is 1, **n is 2**. The later n at position 4 is never reached. This is AQA pseudo-code's `POSITION`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "2"
+          }
+        ],
+        "answer": 2,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "string fruit = \"banana\";\nConsole.WriteLine(fruit.IndexOf(\"n\"));",
+        "output": [
+          "2"
+        ]
+      },
+      "mistake": "substring-from-1"
+    },
+    {
+      "id": "index-of-missing",
+      "title": "When it is not there",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "question": {
+        "id": "index-of-missing",
+        "type": "numeric",
+        "prompt": "What does this print?\n\n```csharp\nstring email = \"sam.k@mail.com\";\nConsole.WriteLine(email.IndexOf(\"#\"));\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "finding a position",
+        "calculator": "non-calculator",
+        "solution": "There is no `#` in the string, so `IndexOf` gives **−1**, a position no character can have. A program can use it to spot something missing: `if (email.IndexOf(\"@\") == -1)` finds an email address with no @.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "−1"
+          }
+        ],
+        "answer": -1,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "string email = \"sam.k@mail.com\";\nConsole.WriteLine(email.IndexOf(\"#\"));",
+        "output": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "last-three",
+      "title": "The last three characters",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "question": {
+        "id": "last-three",
+        "type": "multiple-choice",
+        "prompt": "`code` holds a parcel code such as `LDS-7741`. The last three characters are the parcel number. Which fills the gap, so that it prints `741` for that code and the last three characters of any other?\n\n```csharp\nConsole.WriteLine(code.Substring(___));\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "substring from the end",
+        "calculator": "non-calculator",
+        "solution": "`Substring` with one number takes everything from that position to the end. The last three characters start 3 from the end, at `code.Length - 3`: for `LDS-7741`, 8 − 3 = 5. Writing `5` works for that code only: `BRS-90210` would print `90210`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`code.Length - 3`"
+          }
+        ],
+        "options": [
+          "`code.Length - 3`",
+          "`code.Length - 4`",
+          "`3`",
+          "`5`"
+        ],
+        "correct": [
+          0
+        ]
+      },
+      "run": {
+        "setup": "string[] codes = { \"LDS-7741\", \"BRS-90210\" };\nforeach (string code in codes)\n{",
+        "code": "Console.WriteLine(code.Substring(___));",
+        "after": "}",
+        "output": [
+          "741",
+          "210"
+        ]
+      },
+      "mistake": "fixed-position"
+    },
+    {
+      "id": "number-as-text",
+      "title": "A number as text",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8",
+        "1.10"
+      ],
+      "question": {
+        "id": "number-as-text",
+        "type": "short-text",
+        "prompt": "What does this print?\n\n```csharp\nint score = 4096;\nstring text = score.ToString();\nConsole.WriteLine(text.Substring(1, 2));\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "converting a number to a string",
+        "calculator": "non-calculator",
+        "solution": "`ToString()` turns the number 4096 into the text `\"4096\"`, which can be cut up like any string. Position 1 is the `0`, and two characters from there are **09**. As text, the 0 at the front stays; the number 9 would lose it.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "`09`"
+          }
+        ],
+        "accepted": [
+          "09"
+        ],
+        "matchCase": true
+      },
+      "run": {
+        "code": "int score = 4096;\nstring text = score.ToString();\nConsole.WriteLine(text.Substring(1, 2));",
+        "output": [
+          "09"
+        ]
+      },
+      "mistake": "substring-from-1"
+    },
+    {
+      "id": "character-code",
+      "title": "A character code",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8",
+        "1.10"
+      ],
+      "question": {
+        "id": "character-code",
+        "type": "numeric",
+        "prompt": "`'A'` has the character code 65. What does this print?\n\n```csharp\nConsole.WriteLine((int)'B');\n```",
+        "marks": 1,
+        "gradeBand": "6-7",
+        "skill": "character codes",
+        "calculator": "non-calculator",
+        "solution": "Putting `(int)` before a `char` gives its character code. The capital letters run in order from 65, so `'B'` is **66**. This is AQA pseudo-code's `CHAR_TO_CODE`, and `(char)66` goes back the other way, like `CODE_TO_CHAR`.",
+        "markScheme": [
+          {
+            "code": "B1",
+            "marks": 1,
+            "description": "66"
+          }
+        ],
+        "answer": 66,
+        "tolerance": 0
+      },
+      "run": {
+        "code": "Console.WriteLine((int)'B');",
+        "output": [
+          "66"
+        ]
+      }
+    },
+    {
+      "id": "postcode-area",
+      "title": "The first part of a postcode",
+      "rung": "blocks",
+      "marks": 2,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.8"
+      ],
+      "scenario": "A delivery firm sorts parcels by the first part of the postcode: everything before the space.",
+      "requirements": [
+        "find the position of the space with `IndexOf`",
+        "output the part of `postcode` before the space."
+      ],
+      "values": [
+        {
+          "name": "postcode",
+          "type": "string",
+          "about": "a postcode with one space in it, such as `LS6 2QT`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for finding the position of the space with `IndexOf(\" \")`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for `Substring(0, …)` with that position, and outputting it."
+          }
+        ]
+      },
+      "hints": [
+        "The position of the space is also how many characters come before it.",
+        "int space = postcode.IndexOf(___);\nConsole.WriteLine(postcode.Substring(___, ___));"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "postcode": "\"LS6 2QT\""
+          },
+          "input": [],
+          "output": [
+            "LS6"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "postcode": "\"M1 1AE\""
+          },
+          "input": [],
+          "output": [
+            "M1"
+          ],
+          "note": "a two-character first part"
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "postcode": "\"SW1A 1AA\""
+          },
+          "input": [],
+          "output": [
+            "SW1A"
+          ],
+          "note": "a four-character first part"
+        }
+      ],
+      "model": "int space = postcode.IndexOf(\" \"); // @A\nConsole.WriteLine(postcode.Substring(0, space)); // @B",
+      "wrong": [
+        {
+          "code": "Console.WriteLine(postcode.Substring(0, 3));",
+          "loses": [
+            "A",
+            "B"
+          ],
+          "mistake": "fixed-position",
+          "why": "Three characters is right for `LS6` only: `M1 1AE` prints `M1 ` with the space on the end, and `SW1A 1AA` prints `SW1`."
+        },
+        {
+          "code": "int space = postcode.IndexOf(\" \");\nConsole.WriteLine(postcode.Substring(1, space));",
+          "loses": [
+            "B"
+          ],
+          "mistake": "substring-from-1",
+          "why": "Positions count from 0, so `Substring(1, …)` misses the first letter: `LS6 2QT` prints `S6 `."
+        }
+      ],
+      "mistakes": [
+        "fixed-position",
+        "substring-from-1",
+        "out-of-range"
+      ]
+    },
+    {
+      "id": "reverse-word",
+      "title": "A word backwards",
+      "rung": "blocks",
+      "marks": 3,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.8",
+        "3.2.2"
+      ],
+      "topics": [
+        "strings-and-file-handling"
+      ],
+      "learn": [
+        "1.6",
+        "1.8"
+      ],
+      "scenario": "A word game shows each word backwards.",
+      "requirements": [
+        "use a loop to go through the characters of `word` from the last to the first",
+        "build the reversed word in a new string",
+        "output it once, after the loop."
+      ],
+      "values": [
+        {
+          "name": "word",
+          "type": "string",
+          "about": "the word, such as `stop`"
+        }
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a loop from `word.Length - 1` down to 0."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for adding each character to the end of a new string."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for outputting the new string once, after the loop."
+          }
+        ]
+      },
+      "hints": [
+        "Count down: the last character is at `word.Length - 1`, the first at 0.",
+        "string reversed = \"\";\nfor (int i = ___; i ___; i--)\n{\n   reversed = ___;\n}\nConsole.WriteLine(reversed);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "values": {
+            "word": "\"stop\""
+          },
+          "input": [],
+          "output": [
+            "pots"
+          ]
+        },
+        {
+          "kind": "normal",
+          "values": {
+            "word": "\"level\""
+          },
+          "input": [],
+          "output": [
+            "level"
+          ],
+          "note": "the same both ways"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "word": "\"a\""
+          },
+          "input": [],
+          "output": [
+            "a"
+          ],
+          "note": "a single letter"
+        },
+        {
+          "kind": "boundary",
+          "values": {
+            "word": "\"\""
+          },
+          "input": [],
+          "output": [],
+          "note": "no letters at all"
+        }
+      ],
+      "model": "string reversed = \"\";\nfor (int i = word.Length - 1; i >= 0; i--) // @A\n{\n   reversed = reversed + word[i]; // @B\n}\nConsole.WriteLine(reversed); // @C",
+      "wrong": [
+        {
+          "code": "string reversed = \"\";\nfor (int i = word.Length; i >= 0; i--)\n{\n   reversed = reversed + word[i];\n}\nConsole.WriteLine(reversed);",
+          "loses": [
+            "A"
+          ],
+          "mistake": "out-of-range",
+          "why": "The last character is at `word.Length - 1`. Starting at `word.Length` reads one past the end, and the program crashes."
+        },
+        {
+          "code": "string reversed = \"\";\nfor (int i = word.Length - 1; i >= 0; i--)\n{\n   reversed = reversed + word[i];\n   Console.WriteLine(reversed);\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "output-placement",
+          "why": "The output is inside the loop, so `stop` prints `p`, `po`, `pot` and `pots`, one under another. Output once, after the loop."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "output-placement",
+        "off-by-one"
+      ]
+    }
+  ]
+}
