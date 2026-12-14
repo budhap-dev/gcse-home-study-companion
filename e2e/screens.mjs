@@ -104,6 +104,12 @@ const ROUTES = [
   // Strings and arrays (box 4): the board game, whose given array, table and wrong answers are
   // the widest of the box, taken to its marking.
   { path: '/subjects/computer-science/programming/follow-the-arrows', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
+  // Box 5: a grid given row by row, the random numbers' column, a C# record with records in the
+  // given column, and a pseudo-code task, each taken to its marking.
+  { path: '/subjects/computer-science/programming/sprinkler', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
+  { path: '/subjects/computer-science/programming/times-tables-quiz', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
+  { path: '/subjects/computer-science/programming/reorder-stock', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
+  { path: '/subjects/computer-science/programming/locker-paid', tap: ['button:has-text("Stuck? Show a hint")', 'button:has-text("Still stuck? Show a skeleton")', 'button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
   // Turn the card, then send it off the deck: the flight must stay within the page.
   { path: '/subjects/physics/topics/behaviour-of-gases/flashcards', tap: ['.flashcard', 'button:has-text("Got it")'] },
 ]

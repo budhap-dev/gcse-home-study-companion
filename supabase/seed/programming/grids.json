@@ -1,0 +1,675 @@
+{
+  "tasks": [
+    {
+      "id": "hot-sensors",
+      "title": "Hot sensors",
+      "kind": "grids",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.7",
+        "1.6"
+      ],
+      "scenario": "A greenhouse has temperature sensors laid out in rows and columns. Each sensor’s reading, a whole number of °C, is kept in a two-dimensional array.",
+      "values": [
+        {
+          "name": "temps",
+          "type": "int[,]",
+          "about": "The readings: `temps[r, c]` is the sensor in row `r`, column `c`. The grid can have any number of rows and columns."
+        }
+      ],
+      "requirements": [
+        "count how many sensors read more than 30",
+        "work with any number of rows and columns",
+        "output the count."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for nested loops that visit every cell, using `GetLength(0)` for the rows and `GetLength(1)` for the columns, never past the last."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for comparing each reading with 30 so that 30 itself is not counted."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for adding 1 to a count for each reading over 30."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting the count once, after both loops."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "A grid needs a loop inside a loop: rows outside, columns inside. `temps.GetLength(0)` is the number of rows and `temps.GetLength(1)` the number of columns; `temps.Length` is every cell, rows times columns.",
+        "int hot = 0;\nfor (int r = 0; r < temps.GetLength(___); r++)\n{\n   for (int c = 0; c < temps.GetLength(___); c++)\n   {\n      if (temps[r, c] ___)\n      {\n         hot = hot + 1;\n      }\n   }\n}\nConsole.WriteLine(hot);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "3"
+          ],
+          "values": {
+            "temps": "{{28, 31, 30}, {33, 29, 35}}"
+          },
+          "note": "two rows of three"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "temps": "{{30, 31}}"
+          },
+          "note": "30 is not more than 30; 31 is"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "0"
+          ],
+          "values": {
+            "temps": "{{25}, {26}, {27}}"
+          },
+          "note": "three rows of one"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1"
+          ],
+          "values": {
+            "temps": "{{31}}"
+          },
+          "note": "one sensor"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "4"
+          ],
+          "values": {
+            "temps": "{{40, 40}, {40, 40}}"
+          }
+        }
+      ],
+      "model": "int hot = 0;\nfor (int r = 0; r < temps.GetLength(0); r++) // @A\n{\n   for (int c = 0; c < temps.GetLength(1); c++) // @A\n   {\n      if (temps[r, c] > 30) // @B\n      {\n         hot = hot + 1; // @C\n      }\n   }\n}\nConsole.WriteLine(hot); // @D",
+      "alternative": {
+        "code": "int hot = 0;\nforeach (int reading in temps)\n{\n   if (reading > 30)\n   {\n      hot = hot + 1;\n   }\n}\nConsole.WriteLine(hot);",
+        "note": "`foreach` visits every cell of a two-dimensional array, row by row, and cannot go past the end."
+      },
+      "wrong": [
+        {
+          "code": "int hot = 0;\nfor (int r = 0; r < temps.GetLength(1); r++)\n{\n   for (int c = 0; c < temps.GetLength(0); c++)\n   {\n      if (temps[r, c] > 30)\n      {\n         hot = hot + 1;\n      }\n   }\n}\nConsole.WriteLine(hot);",
+          "loses": [
+            "A"
+          ],
+          "mistake": "out-of-range",
+          "why": "`GetLength(0)` counts the rows and `GetLength(1)` the columns. Swapped, a grid of two rows of three reads `temps[2, 0]`, a row that is not there, and crashes. On a square grid it seems to work, which is why the table has grids that are not square."
+        },
+        {
+          "code": "int hot = 0;\nfor (int r = 0; r < temps.GetLength(0); r++)\n{\n   for (int c = 0; c < temps.GetLength(1); c++)\n   {\n      if (temps[r, c] >= 30)\n      {\n         hot = hot + 1;\n      }\n   }\n}\nConsole.WriteLine(hot);",
+          "loses": [
+            "B"
+          ],
+          "mistake": "boundary",
+          "why": "“More than 30” does not include 30, so it is `> 30`. With `>= 30` a reading of exactly 30 is counted."
+        },
+        {
+          "code": "int hot = 0;\nfor (int r = 0; r < temps.GetLength(0); r++)\n{\n   for (int c = 0; c < temps.GetLength(1); c++)\n   {\n      if (temps[r, c] > 30)\n      {\n         hot = hot + 1;\n      }\n   }\n   Console.WriteLine(hot);\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "output-placement",
+          "why": "Inside the row loop, the count is printed once for every row, as it grows. The count is only finished when both loops have ended."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "boundary",
+        "output-placement",
+        "off-by-one"
+      ]
+    },
+    {
+      "id": "week-of-sales",
+      "title": "A week of sales",
+      "kind": "grids",
+      "rung": "exam",
+      "marks": 5,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.11"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.7",
+        "1.6"
+      ],
+      "scenario": "A café records how many cakes it sells each day. In the two-dimensional array `sales`, each row is a week and each column a day, so `sales[0, 2]` is the third day of the first week. People call the weeks 1, 2, 3 and so on.",
+      "values": [
+        {
+          "name": "sales",
+          "type": "int[,]",
+          "about": "Cakes sold: a row for each week, a column for each day the café opens. Any number of weeks and days, at least one of each."
+        }
+      ],
+      "requirements": [
+        "get the user to enter a week number, counting from 1",
+        "if there is no such week, output `No such week`",
+        "otherwise, add up the sales for that week and output the total."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the week number and converting it to an integer."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for checking the week is from 1 to the number of rows, `sales.GetLength(0)`, inclusive, and outputting `No such week` when it is not."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for using `week - 1` as the row, since rows count from 0."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a loop along that row, using `GetLength(1)`, adding each day to a total that starts at 0."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting the total once, after the loop."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "Week 1 is row 0, so the row is `week - 1`. Check the week is in range before reading the row: `sales.GetLength(0)` is the number of weeks and `sales.GetLength(1)` the number of days.",
+        "int week = Convert.ToInt32(Console.ReadLine());\nif (week < 1 || week > ___)\n{\n   Console.WriteLine(\"No such week\");\n}\nelse\n{\n   int total = 0;\n   for (int day = 0; day < ___; day++)\n   {\n      total = total + sales[___, day];\n   }\n   Console.WriteLine(total);\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "1"
+          ],
+          "output": [
+            "36"
+          ],
+          "values": {
+            "sales": "{{12, 9, 15}, {20, 18, 11}}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2"
+          ],
+          "output": [
+            "49"
+          ],
+          "values": {
+            "sales": "{{12, 9, 15}, {20, 18, 11}}"
+          },
+          "note": "the last week"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "3"
+          ],
+          "output": [
+            "No such week"
+          ],
+          "values": {
+            "sales": "{{12, 9, 15}, {20, 18, 11}}"
+          },
+          "note": "one past the last week"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "No such week"
+          ],
+          "values": {
+            "sales": "{{12, 9, 15}, {20, 18, 11}}"
+          },
+          "note": "weeks count from 1"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "1"
+          ],
+          "output": [
+            "35"
+          ],
+          "values": {
+            "sales": "{{5, 6, 7, 8, 9}}"
+          },
+          "note": "one week of five days"
+        }
+      ],
+      "model": "int week = Convert.ToInt32(Console.ReadLine()); // @A\nif (week < 1 || week > sales.GetLength(0)) // @B\n{\n   Console.WriteLine(\"No such week\"); // @B\n}\nelse\n{\n   int total = 0;\n   for (int day = 0; day < sales.GetLength(1); day++) // @D\n   {\n      total = total + sales[week - 1, day]; // @C,D\n   }\n   Console.WriteLine(total); // @E\n}",
+      "wrong": [
+        {
+          "code": "int week = Convert.ToInt32(Console.ReadLine());\nif (week < 1 || week > sales.GetLength(0))\n{\n   Console.WriteLine(\"No such week\");\n}\nelse\n{\n   int total = 0;\n   for (int day = 0; day < sales.GetLength(1); day++)\n   {\n      total = total + sales[week, day];\n   }\n   Console.WriteLine(total);\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "substring-from-1",
+          "why": "The user counts weeks from 1 and the array counts rows from 0. Used as it is, week 1 reads the second week’s row, and the last week reads past the end and crashes."
+        },
+        {
+          "code": "int week = Convert.ToInt32(Console.ReadLine());\nif (week < 1 || week >= sales.GetLength(0))\n{\n   Console.WriteLine(\"No such week\");\n}\nelse\n{\n   int total = 0;\n   for (int day = 0; day < sales.GetLength(1); day++)\n   {\n      total = total + sales[week - 1, day];\n   }\n   Console.WriteLine(total);\n}",
+          "loses": [
+            "B"
+          ],
+          "mistake": "boundary",
+          "why": "With two weeks, week 2 is real, so the check is `week > sales.GetLength(0)`. `>=` turns the last week away."
+        },
+        {
+          "code": "int week = Convert.ToInt32(Console.ReadLine());\nif (week < 1 || week > sales.GetLength(0))\n{\n   Console.WriteLine(\"No such week\");\n}\nelse\n{\n   int total = 0;\n   for (int day = 0; day < 7; day++)\n   {\n      total = total + sales[week - 1, day];\n   }\n   Console.WriteLine(total);\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "fixed-position",
+          "why": "The task says the café may not open every day, so the number of days comes from the array: `sales.GetLength(1)`. A 7 written in reads past the end of a three-day row."
+        }
+      ],
+      "mistakes": [
+        "substring-from-1",
+        "boundary",
+        "fixed-position",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "highest-point",
+      "title": "The highest point on the map",
+      "kind": "grids",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.7",
+        "1.6"
+      ],
+      "scenario": "A map of an island is stored as the height of each square in metres, in a two-dimensional array. Some of the land is below sea level, so a height can be less than 0.",
+      "values": [
+        {
+          "name": "heights",
+          "type": "int[,]",
+          "about": "`heights[r, c]` is the height of the square in row `r`, column `c`. At least one row and one column, of any size."
+        }
+      ],
+      "requirements": [
+        "find the highest square on the map",
+        "output its height, then on the next line its row and column in the form `row 2, column 0`, counting from 0 as the array does",
+        "if two squares share the highest height, give the first one found going along row 0, then row 1, and so on."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using nested loops: rows outside, columns inside."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for starting the highest at the first square, `heights[0, 0]`, not at 0."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for visiting every square, using `GetLength(0)` and `GetLength(1)`."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for comparing with `>`, so the first of two equal heights is kept, and keeping that square’s row and column with its height."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the height, then the row and column in the form asked for, after the loops."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Start with the first square as the highest so far, then look at every square: when one is higher, keep its height *and* where it is. Starting at 0 fails when every square is below sea level.",
+        "int highest = heights[0, 0];\nint bestRow = 0;\nint bestColumn = 0;\nfor (int r = 0; r < heights.GetLength(0); r++)\n{\n   for (int c = 0; c < heights.GetLength(1); c++)\n   {\n      if (heights[r, c] ___ highest)\n      {\n         highest = ___;\n         bestRow = ___;\n         bestColumn = ___;\n      }\n   }\n}\nConsole.WriteLine(highest);\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "9",
+            "row 1, column 1"
+          ],
+          "values": {
+            "heights": "{{3, 7, 2}, {5, 9, 1}}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "-2",
+            "row 0, column 1"
+          ],
+          "values": {
+            "heights": "{{-4, -2}, {-3, -6}}"
+          },
+          "note": "all below sea level"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "6",
+            "row 0, column 0"
+          ],
+          "values": {
+            "heights": "{{6, 6}, {1, 6}}"
+          },
+          "note": "a tie: the first one found"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "8",
+            "row 0, column 0"
+          ],
+          "values": {
+            "heights": "{{8}}"
+          },
+          "note": "one square"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "12",
+            "row 2, column 1"
+          ],
+          "values": {
+            "heights": "{{1, 2}, {3, 4}, {5, 12}}"
+          },
+          "note": "the very last square"
+        }
+      ],
+      "model": "int highest = heights[0, 0]; // @C\nint bestRow = 0;\nint bestColumn = 0;\nfor (int r = 0; r < heights.GetLength(0); r++) // @B,D\n{\n   for (int c = 0; c < heights.GetLength(1); c++) // @B,D\n   {\n      if (heights[r, c] > highest) // @E\n      {\n         highest = heights[r, c]; // @E\n         bestRow = r; // @E\n         bestColumn = c; // @E\n      }\n   }\n}\nConsole.WriteLine(highest); // @F\nConsole.WriteLine(\"row \" + bestRow + \", column \" + bestColumn); // @F",
+      "wrong": [
+        {
+          "code": "int highest = 0;\nint bestRow = 0;\nint bestColumn = 0;\nfor (int r = 0; r < heights.GetLength(0); r++)\n{\n   for (int c = 0; c < heights.GetLength(1); c++)\n   {\n      if (heights[r, c] > highest)\n      {\n         highest = heights[r, c];\n         bestRow = r;\n         bestColumn = c;\n      }\n   }\n}\nConsole.WriteLine(highest);\nConsole.WriteLine(\"row \" + bestRow + \", column \" + bestColumn);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "start-at-zero",
+          "why": "When every square is below sea level, nothing is higher than 0, so the answer is a height of 0 that is not on the map. The 2025 examiner report says only a small number of students started the shortest time at one of the array’s items; many started it at 0, which “logically wouldn’t work”. The highest goes wrong the same way."
+        },
+        {
+          "code": "int highest = heights[0, 0];\nint bestRow = 0;\nint bestColumn = 0;\nfor (int r = 0; r < heights.GetLength(0); r++)\n{\n   for (int c = 0; c < heights.GetLength(1); c++)\n   {\n      if (heights[r, c] >= highest)\n      {\n         highest = heights[r, c];\n         bestRow = r;\n         bestColumn = c;\n      }\n   }\n}\nConsole.WriteLine(highest);\nConsole.WriteLine(\"row \" + bestRow + \", column \" + bestColumn);",
+          "loses": [
+            "E"
+          ],
+          "mistake": "boundary",
+          "why": "`>=` replaces the highest with every square that equals it, so a tie gives the *last* one found. The task asks for the first: only a higher square should replace it."
+        }
+      ],
+      "mistakes": [
+        "start-at-zero",
+        "boundary",
+        "out-of-range",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "sprinkler",
+      "title": "Where the sprinkler reaches",
+      "kind": "grids",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.5",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.7",
+        "1.5"
+      ],
+      "scenario": "A garden is a grid of plots, and the number of plants in each plot is kept in a two-dimensional array. A sprinkler placed on a plot waters that plot and the plots next to it above, below, to the left and to the right, but only those that are in the garden: at an edge or a corner there are fewer.",
+      "values": [
+        {
+          "name": "plants",
+          "type": "int[,]",
+          "about": "`plants[r, c]` is the number of plants in row `r`, column `c`. Any size, with at least one plot."
+        }
+      ],
+      "requirements": [
+        "get the user to enter a row, then a column, each counting from 0, for the sprinkler; you can assume the plot is in the garden",
+        "add up the plants on the sprinkler’s plot and on each plot next to it that is in the garden",
+        "output the total."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using selection to check each plot next to the sprinkler is in the garden before reading it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the row and the column and converting them to integers."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for adding the plants on the sprinkler’s own plot."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for adding the plots above and below, each only when it exists: `row - 1 >= 0` and `row + 1 < plants.GetLength(0)`."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for adding the plots to the left and right, each only when it exists: `column - 1 >= 0` and `column + 1 < plants.GetLength(1)`."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the total once, after all the plots are added."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "Check before you read: the plot above is `plants[row - 1, column]`, and it only exists when `row - 1` is 0 or more. The one below exists when `row + 1` is less than the number of rows. Left and right work the same way with the columns.",
+        "int row = Convert.ToInt32(Console.ReadLine());\nint column = Convert.ToInt32(Console.ReadLine());\nint total = plants[row, column];\nif (row - 1 >= 0)\n{\n   total = total + plants[row - 1, column];\n}\nif (row + 1 < ___)\n{\n   total = total + ___;\n}\nif (___)\n{\n   total = total + plants[row, column - 1];\n}\nif (___)\n{\n   total = total + ___;\n}\nConsole.WriteLine(total);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "1",
+            "1"
+          ],
+          "output": [
+            "25"
+          ],
+          "values": {
+            "plants": "{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}"
+          },
+          "note": "the middle: four plots next to it"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "0"
+          ],
+          "output": [
+            "7"
+          ],
+          "values": {
+            "plants": "{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}"
+          },
+          "note": "a corner: two next to it"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "2",
+            "2"
+          ],
+          "output": [
+            "23"
+          ],
+          "values": {
+            "plants": "{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}"
+          },
+          "note": "the opposite corner"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "1"
+          ],
+          "output": [
+            "11"
+          ],
+          "values": {
+            "plants": "{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}"
+          },
+          "note": "an edge: three next to it"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "3"
+          ],
+          "output": [
+            "7"
+          ],
+          "values": {
+            "plants": "{{1, 2, 3, 4}}"
+          },
+          "note": "one row: only the plot to the left"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "0"
+          ],
+          "output": [
+            "4"
+          ],
+          "values": {
+            "plants": "{{4}}"
+          },
+          "note": "a garden of one plot"
+        }
+      ],
+      "model": "int row = Convert.ToInt32(Console.ReadLine()); // @C\nint column = Convert.ToInt32(Console.ReadLine()); // @C\nint total = plants[row, column]; // @D\nif (row - 1 >= 0) // @B,E\n{\n   total = total + plants[row - 1, column]; // @E\n}\nif (row + 1 < plants.GetLength(0)) // @E\n{\n   total = total + plants[row + 1, column]; // @E\n}\nif (column - 1 >= 0) // @F\n{\n   total = total + plants[row, column - 1]; // @F\n}\nif (column + 1 < plants.GetLength(1)) // @F\n{\n   total = total + plants[row, column + 1]; // @F\n}\nConsole.WriteLine(total); // @G",
+      "alternative": {
+        "code": "int row = Convert.ToInt32(Console.ReadLine());\nint column = Convert.ToInt32(Console.ReadLine());\nint[] rowStep = { 0, -1, 1, 0, 0 };\nint[] columnStep = { 0, 0, 0, -1, 1 };\nint total = 0;\nfor (int i = 0; i < 5; i++)\n{\n   int r = row + rowStep[i];\n   int c = column + columnStep[i];\n   if (r >= 0 && r < plants.GetLength(0) && c >= 0 && c < plants.GetLength(1))\n   {\n      total = total + plants[r, c];\n   }\n}\nConsole.WriteLine(total);",
+        "note": "The five plots as steps from the sprinkler, each checked by one condition. `&&` stops at the first false part, so `plants[r, c]` is only read once it is known to be in the garden."
+      },
+      "wrong": [
+        {
+          "code": "int row = Convert.ToInt32(Console.ReadLine());\nint column = Convert.ToInt32(Console.ReadLine());\nint total = plants[row, column] + plants[row - 1, column] + plants[row + 1, column] + plants[row, column - 1] + plants[row, column + 1];\nConsole.WriteLine(total);",
+          "loses": [
+            "B",
+            "E",
+            "F"
+          ],
+          "mistake": "out-of-range",
+          "why": "It works in the middle, but at a corner `row - 1` is -1 and the program crashes. Moving to a neighbour “without going off the edge” is the skill the question tests."
+        },
+        {
+          "code": "int row = Convert.ToInt32(Console.ReadLine());\nint column = Convert.ToInt32(Console.ReadLine());\nint total = plants[row, column];\nif (row - 1 >= 0)\n{\n   total = total + plants[row - 1, column];\n}\nif (row + 1 <= plants.GetLength(0))\n{\n   total = total + plants[row + 1, column];\n}\nif (column - 1 >= 0)\n{\n   total = total + plants[row, column - 1];\n}\nif (column + 1 <= plants.GetLength(1))\n{\n   total = total + plants[row, column + 1];\n}\nConsole.WriteLine(total);",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "off-by-one",
+          "why": "With 3 rows the last is row 2, so row 3 must not be read: the test is `row + 1 < 3`. With `<=`, the sprinkler in the bottom corner reads a row that is not there."
+        },
+        {
+          "code": "int row = Convert.ToInt32(Console.ReadLine());\nint column = Convert.ToInt32(Console.ReadLine());\nint total = plants[row, column];\nif (row - 1 >= 0)\n{\n   total = total + plants[row - 1, column];\n}\nif (row + 1 < 3)\n{\n   total = total + plants[row + 1, column];\n}\nif (column - 1 >= 0)\n{\n   total = total + plants[row, column - 1];\n}\nif (column + 1 < 3)\n{\n   total = total + plants[row, column + 1];\n}\nConsole.WriteLine(total);",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "fixed-position",
+          "why": "3 is right for a 3 by 3 garden only. The garden can be any size, so the edges come from `plants.GetLength(0)` and `plants.GetLength(1)`."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "off-by-one",
+        "fixed-position",
+        "no-convert"
+      ]
+    }
+  ]
+}

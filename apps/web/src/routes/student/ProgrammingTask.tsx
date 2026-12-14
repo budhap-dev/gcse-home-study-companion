@@ -140,6 +140,7 @@ function TaskScreen({ task }: { task: Task }) {
   useEffect(() => saveDraft(task.id, text), [task.id, text])
 
   const attempted = text.replace(/\s/g, '').length >= minAttempt(task) || onPaper
+  const pseudo = task.language === 'pseudo'
   const points = [...task.scheme.design, ...task.scheme.logic]
   const score = programmingScore(task, ticked, worked ?? false)
   const past = markings(state.programming, task.id)
@@ -169,8 +170,8 @@ function TaskScreen({ task }: { task: Task }) {
       {phase === 'write' && (
         <section aria-labelledby="write-heading" className="flex flex-col gap-3">
           <h2 id="write-heading" className="text-lg font-bold">Write it</h2>
-          <AnswerBox value={text} onChange={setText} />
-          <p id="answer-keys" className="text-xs text-ink-2">Tab indents three spaces, like the lines on the exam’s answer grid; press Esc, then Tab, to move on. Your answer is kept on this device.</p>
+          <AnswerBox value={text} onChange={setText} pseudo={pseudo} />
+          <p id="answer-keys" className="text-xs text-ink-2">Tab indents three spaces, like the lines on the exam’s answer grid; press Esc, then Tab, to move on.{pseudo ? ' Type ← as <- if your keyboard has no arrow.' : ''} Your answer is kept on this device.</p>
           <Hints task={task} shown={hints} onMore={() => setHints((h) => Math.min(2, h + 1))} />
           <button type="button" onClick={() => setPhase('check')} disabled={!attempted} className="btn btn-primary w-fit">Check it by hand</button>
           {!attempted && (
@@ -207,7 +208,7 @@ function TaskScreen({ task }: { task: Task }) {
           <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-1">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink-3">Your answer</p>
-              {text.trim() ? <CodeView code={text} label="Your C# program" /> : <p className="rounded-lg border border-dashed border-rule p-3 text-sm text-ink-2">Written on paper. Have it beside you as you tick.</p>}
+              {text.trim() ? <CodeView code={text} label={pseudo ? 'Your pseudo-code' : 'Your C# program'} /> : <p className="rounded-lg border border-dashed border-rule p-3 text-sm text-ink-2">Written on paper. Have it beside you as you tick.</p>}
             </div>
             <div className="flex min-w-0 flex-col gap-1">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink-3">Model answer, full marks</p>
@@ -285,9 +286,11 @@ function TaskScreen({ task }: { task: Task }) {
 
 /** The task as the paper prints it: the scenario, what is given, the bullets, the marks. */
 function Statement({ task }: { task: Task }) {
-  const asks = task.requirements[0]!.startsWith('write a subroutine') ? 'Using C#, write a subroutine that meets these points:'
-    : task.rung === 'blocks' ? `Write C# that${task.given ? ', with the code above,' : ''}:`
-      : `Write a C# program that${task.given ? ' extends the code above so that it' : ''}:`
+  const pseudo = task.language === 'pseudo'
+  const asks = pseudo ? `Write an algorithm, using pseudo-code, that${task.given ? ' follows the code above and' : ''}:`
+    : task.requirements[0]!.startsWith('write a subroutine') ? 'Using C#, write a subroutine that meets these points:'
+      : task.rung === 'blocks' ? `Write C# that${task.given ? ', with the code above,' : ''}:`
+        : `Write a C# program that${task.given ? ' extends the code above so that it' : ''}:`
   return (
     <section aria-label="The task" className="flex flex-col gap-3 rounded-2xl border border-rule bg-surface p-4 sm:p-5">
       <RichText source={task.scenario} />
@@ -313,6 +316,12 @@ function Statement({ task }: { task: Task }) {
           </tbody>
         </table>
       )}
+      {task.record && (
+        <div className="flex flex-col gap-1">
+          <p className="text-sm">The record structure, declared as AQA’s C# guide declares one:</p>
+          <CodeView code={task.record} label="The record structure" />
+        </div>
+      )}
       {task.given && <CodeView code={task.given} label="The code you are given" />}
       <div className="flex flex-col gap-1">
         <p className="font-bold">{asks}</p>
@@ -320,7 +329,7 @@ function Statement({ task }: { task: Task }) {
           {task.requirements.map((r, i) => <li key={i}><RichText source={r} inline /></li>)}
         </ul>
       </div>
-      <p className="text-sm text-ink-2">You should use meaningful variable names and C# syntax in your answer. <strong className="text-ink">[{task.marks} mark{task.marks === 1 ? '' : 's'}]</strong></p>
+      <p className="text-sm text-ink-2">You should use meaningful variable names and {pseudo ? 'AQA pseudo-code' : 'C# syntax'} in your answer. <strong className="text-ink">[{task.marks} mark{task.marks === 1 ? '' : 's'}]</strong></p>
     </section>
   )
 }
@@ -338,12 +347,21 @@ function Hints({ task, shown, onMore }: { task: Task; shown: number; onMore: () 
 }
 
 const KIND_LABEL: Record<ProgrammingCheck['kind'], string> = { normal: 'Normal', boundary: 'Boundary', erroneous: 'Erroneous' }
-const lines = (xs: string[]) => (xs.length ? xs.map((x) => (x === '' ? '(blank)' : x)).join(' ⏎ ') : '(nothing)')
+/**
+ * What is typed or printed, a line of the program's to a line of the table. Joined with ⏎, a
+ * line such as `Wrong, it is 144` wrapped on a phone and read as two lines of output; now a
+ * line too long for the cell wraps with its continuation indented, so it reads as one.
+ */
+function Lines({ xs }: { xs: string[] }) {
+  if (!xs.length) return <>(nothing)</>
+  return <>{xs.map((x, i) => <span key={i} className="block pl-4 -indent-4">{x === '' ? '(blank)' : x}</span>)}</>
+}
 
 /** The hand-check table: one row per test, its kind, what it is given, and what it must give. */
 function CheckTable({ task }: { task: Task }) {
   const hasValues = task.values.length > 0
   const hasCall = task.checks.some((c) => c.call)
+  const hasRandom = task.checks.some((c) => c.random)
   // A program that reads nothing gets no "Typed in" column of "(nothing)", which on a phone
   // squeezed the given arrays onto three lines.
   const typed = task.checks.some((c) => c.input.length > 0)
@@ -355,6 +373,7 @@ function CheckTable({ task }: { task: Task }) {
             <th className="px-3 py-2">Test</th>
             {hasValues && <th className="px-3 py-2">Given</th>}
             {hasCall && <th className="px-3 py-2">Called as</th>}
+            {hasRandom && <th className="px-3 py-2">rGen.Next gives</th>}
             {typed && <th className="px-3 py-2">Typed in</th>}
             <th className="px-3 py-2">{hasCall ? 'Returns' : 'Should output'}</th>
           </tr>
@@ -366,17 +385,59 @@ function CheckTable({ task }: { task: Task }) {
                 <span className="font-bold">{KIND_LABEL[c.kind]}</span>
                 {c.note && <span className="block text-xs text-ink-2">{c.note}</span>}
               </td>
-              {hasValues && <td className="px-3 py-2 font-mono text-[13px]">{task.values.map((v) => `${v.name} = ${c.values?.[v.name] ?? ''}`).join('; ')}</td>}
+              {hasValues && (
+                <td className="px-3 py-2 font-mono text-[13px]">
+                  {task.values.map((v) => <GivenValue key={v.name} name={v.name} literal={c.values?.[v.name] ?? ''} />)}
+                </td>
+              )}
               {hasCall && <td className="px-3 py-2 font-mono text-[13px]">{c.call}</td>}
-              {typed && <td className="px-3 py-2 font-mono text-[13px]">{lines(c.input)}</td>}
-              <td className="px-3 py-2 font-mono text-[13px] font-bold">{c.call ? c.returns : lines(c.output)}</td>
+              {hasRandom && <td className="px-3 py-2 font-mono text-[13px]">{c.random?.length ? c.random.join(', ') : '(none)'}</td>}
+              {typed && <td className="px-3 py-2 font-mono text-[13px]"><Lines xs={c.input} /></td>}
+              <td className="px-3 py-2 font-mono text-[13px] font-bold">{c.call ? c.returns : <Lines xs={c.output} />}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {task.checks.some((c) => c.input.length > 1 || c.output.length > 1) && <p className="border-t border-rule px-3 py-2 text-xs text-ink-2">⏎ separates the lines: each is typed, or printed, on its own line.</p>}
+      {task.checks.some((c) => c.input.length > 1 || c.output.length > 1) && <p className="border-t border-rule px-3 py-2 text-xs text-ink-2">Each line in a cell is typed, or printed, on a line of its own. A line too long for the cell carries on indented.</p>}
+      {hasRandom && <p className="border-t border-rule px-3 py-2 text-xs text-ink-2">A random number cannot be predicted, so each row says which numbers <code>rGen.Next</code> gives, in order. Trace your program with those, one for each time it calls <code>rGen.Next</code>: it should use every one, and no more.</p>}
     </div>
   )
+}
+
+/**
+ * One given value in a row. A grid (`{{1, 2}, {3, 4}}`) or an array of records
+ * (`{ new Item("A1", 5, 5), … }`) is printed an item to a line, so it reads as the grid or list
+ * it is and a phone never breaks it mid-item; anything else on one line.
+ */
+function GivenValue({ name, literal }: { name: string; literal: string }) {
+  const items = /^\{\s*(\{|new )/.test(literal) ? topLevelItems(literal) : undefined
+  if (!items?.length) return <span className="block">{name} = {literal}</span>
+  return (
+    <span className="block">
+      {name} = {'{'}
+      {items.map((r, i) => <span key={i} className="block whitespace-nowrap pl-3">{r}{i < items.length - 1 ? ',' : ''}</span>)}
+      {'}'}
+    </span>
+  )
+}
+
+/** The items of a C# array literal, split at its top-level commas: `{ {1, 2}, {3} }` gives `{1, 2}` and `{3}`. */
+function topLevelItems(literal: string): string[] {
+  const inner = literal.trim().slice(1, -1)
+  const out: string[] = []
+  let depth = 0
+  let quoted = false
+  let from = 0
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i]
+    if (ch === '"') quoted = !quoted
+    if (quoted) continue
+    if (ch === '{' || ch === '(') depth++
+    else if (ch === '}' || ch === ')') depth--
+    else if (ch === ',' && depth === 0) { out.push(inner.slice(from, i).trim()); from = i + 1 }
+  }
+  out.push(inner.slice(from).trim())
+  return out.filter(Boolean)
 }
 
 function LearnLinks({ task }: { task: ProgrammingItem }) {

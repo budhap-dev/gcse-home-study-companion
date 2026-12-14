@@ -75,4 +75,24 @@ describe('the pseudo-code interpreter', () => {
     expect(run('a ← [1, 2]\nb ← a\nb[0] ← 9\nOUTPUT a[0]').outputs).toEqual([1])
     expect(run('g ← [[1, 2], [3, 4]]\ng[1][0] ← 7\nOUTPUT g[1][0] + g[0][1]').outputs).toEqual([9])
   })
+
+  // The records the C# programming tasks ask in pseudo-code (section 17), as AQA's 2023–2025 papers write them.
+  const RECORD = "RECORD Pet\n   name : String\n   age : Integer\n   insured : Boolean\nENDRECORD\n"
+  it('makes a record, reads and changes its fields, and prints each OUTPUT on a line', () => {
+    const r = run(RECORD + "p ← Pet('Biscuit', 3, False)\np.age ← p.age + 1\nOUTPUT p.name, ' is ', p.age\nOUTPUT p.insured")
+    expect(r.lines).toEqual(['Biscuit is 4', 'False'])
+  })
+
+  it('changes a field of a record in an array in place, and copies a record on assignment', () => {
+    const r = run(RECORD + "pets ← [Pet('Biscuit', 3, False), Pet('Nell', 9, True)]\npets[0].insured ← True\nq ← pets[1]\nq.age ← 1\nOUTPUT pets[0].insured, pets[1].age")
+    expect(r.lines).toEqual(['True9'])
+  })
+
+  it('refuses a field the record does not have, a record made with the wrong number of values, and printing a whole record', () => {
+    expect(() => run(RECORD + "p ← Pet('Biscuit', 3, False)\nOUTPUT p.colour")).toThrow(/no field colour/)
+    expect(() => run(RECORD + "p ← Pet('Biscuit', 3)")).toThrow(/3 fields/)
+    expect(() => run(RECORD + "p ← Pet('Biscuit', 3, False)\nOUTPUT p")).toThrow(/one of its fields/)
+    expect(() => parse('RECORD Pet\n   name String\nENDRECORD')).toThrow(/name : Type/)
+    expect(() => parse('RECORD Pet\n   name : String')).toThrow(/ENDRECORD/)
+  })
 })

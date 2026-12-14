@@ -1,0 +1,707 @@
+{
+  "tasks": [
+    {
+      "id": "fair-spinner",
+      "title": "The spinner at the fair",
+      "kind": "random",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.9",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.10",
+        "1.5"
+      ],
+      "scenario": "A school fair has a spinner numbered 1 to 20, and a program takes its place. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "generate a random whole number from 1 to 20 inclusive and output it",
+        "then output `Star prize` if it is 20, `Small prize` if it is 15 or more, and `Try again` otherwise: one message for each spin."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for `rGen.Next(1, 21)`, kept in a variable."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for outputting the number."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for checking 20 before “15 or more”, so a 20 gets `Star prize`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for 15 itself getting `Small prize`, and every number exactly one message."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "The second number in `rGen.Next` is one past the largest you want: 1 to 20 is `rGen.Next(1, 21)`. Keep the number in a variable, so the output and every check use the same spin.",
+        "int spin = rGen.Next(___, ___);\nConsole.WriteLine(spin);\nif (spin == 20)\n{\n   Console.WriteLine(\"Star prize\");\n}\nelse if (spin ___)\n{\n   Console.WriteLine(\"Small prize\");\n}\nelse\n{\n   ___\n}"
+      ],
+      "checks": [
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "20",
+            "Star prize"
+          ],
+          "note": "the largest number",
+          "random": [
+            20
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "15",
+            "Small prize"
+          ],
+          "random": [
+            15
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "14",
+            "Try again"
+          ],
+          "random": [
+            14
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1",
+            "Try again"
+          ],
+          "note": "the smallest number",
+          "random": [
+            1
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "17",
+            "Small prize"
+          ],
+          "random": [
+            17
+          ]
+        }
+      ],
+      "model": "int spin = rGen.Next(1, 21); // @A\nConsole.WriteLine(spin); // @B\nif (spin == 20) // @C\n{\n   Console.WriteLine(\"Star prize\"); // @C\n}\nelse if (spin >= 15) // @D\n{\n   Console.WriteLine(\"Small prize\"); // @D\n}\nelse\n{\n   Console.WriteLine(\"Try again\"); // @D\n}",
+      "wrong": [
+        {
+          "code": "int spin = rGen.Next(1, 20);\nConsole.WriteLine(spin);\nif (spin == 20)\n{\n   Console.WriteLine(\"Star prize\");\n}\nelse if (spin >= 15)\n{\n   Console.WriteLine(\"Small prize\");\n}\nelse\n{\n   Console.WriteLine(\"Try again\");\n}",
+          "loses": [
+            "A"
+          ],
+          "mistake": "random-bounds",
+          "why": "`rGen.Next(1, 20)` never gives 20, so nobody can win the star prize. The second number is one past the largest: `rGen.Next(1, 21)`."
+        },
+        {
+          "code": "int spin = rGen.Next(1, 21);\nConsole.WriteLine(spin);\nif (spin >= 15)\n{\n   Console.WriteLine(\"Small prize\");\n}\nelse if (spin == 20)\n{\n   Console.WriteLine(\"Star prize\");\n}\nelse\n{\n   Console.WriteLine(\"Try again\");\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "band-order",
+          "why": "20 is “15 or more”, so the first test catches it and the star prize is never reached. Test the narrower case first."
+        }
+      ],
+      "mistakes": [
+        "random-bounds",
+        "band-order",
+        "boundary",
+        "output-keyword"
+      ]
+    },
+    {
+      "id": "coin-tosses",
+      "title": "Is the coin fair?",
+      "kind": "random",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.9",
+        "3.2.2",
+        "3.2.8"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.10",
+        "1.6"
+      ],
+      "scenario": "A maths class wants to test whether a coin is fair, and a program stands in for the coin: `rGen.Next(0, 2)` gives 0 for heads and 1 for tails. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "get the user to enter how many times to toss the coin, 1 or more",
+        "toss it that many times, building a line with `H` for each head and `T` for each tail, in order",
+        "output the line",
+        "then, on the next line, output how many heads there were."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a definite (count-controlled) loop."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for converting the number entered and running the loop exactly that many times."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for `rGen.Next(0, 2)` inside the loop, once for each toss."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for adding `H` or `T` to the line for each toss, and adding 1 to a count of heads for each 0."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the line, then the number of heads, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "One toss each time round a `for` loop. Keep the toss in a variable, then use it twice: to choose the letter, and to count a head.",
+        "int tosses = Convert.ToInt32(Console.ReadLine());\nstring line = \"\";\nint heads = 0;\nfor (int i = 0; i < ___; i++)\n{\n   int coin = rGen.Next(___, ___);\n   if (coin == 0)\n   {\n      line = ___;\n      heads = heads + 1;\n   }\n   else\n   {\n      line = ___;\n   }\n}\nConsole.WriteLine(line);\nConsole.WriteLine(heads);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "4"
+          ],
+          "output": [
+            "HTTH",
+            "2"
+          ],
+          "random": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1"
+          ],
+          "output": [
+            "T",
+            "0"
+          ],
+          "note": "one toss",
+          "random": [
+            1
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1"
+          ],
+          "output": [
+            "H",
+            "1"
+          ],
+          "note": "one toss, a head",
+          "random": [
+            0
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "3"
+          ],
+          "output": [
+            "HHH",
+            "3"
+          ],
+          "random": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "5"
+          ],
+          "output": [
+            "THTTT",
+            "1"
+          ],
+          "random": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "model": "int tosses = Convert.ToInt32(Console.ReadLine()); // @C\nstring line = \"\";\nint heads = 0;\nfor (int i = 0; i < tosses; i++) // @B,C\n{\n   int coin = rGen.Next(0, 2); // @D\n   if (coin == 0) // @E\n   {\n      line = line + \"H\"; // @E\n      heads = heads + 1; // @E\n   }\n   else\n   {\n      line = line + \"T\"; // @E\n   }\n}\nConsole.WriteLine(line); // @F\nConsole.WriteLine(heads); // @F",
+      "wrong": [
+        {
+          "code": "int tosses = Convert.ToInt32(Console.ReadLine());\nstring line = \"\";\nint heads = 0;\nfor (int i = 0; i <= tosses; i++)\n{\n   int coin = rGen.Next(0, 2);\n   if (coin == 0)\n   {\n      line = line + \"H\";\n      heads = heads + 1;\n   }\n   else\n   {\n      line = line + \"T\";\n   }\n}\nConsole.WriteLine(line);\nConsole.WriteLine(heads);",
+          "loses": [
+            "C"
+          ],
+          "mistake": "off-by-one",
+          "why": "From 0 up to *and including* `tosses` is one toss too many: 4 asked for gives 5 letters. Starting at 0, the test is `i < tosses`."
+        },
+        {
+          "code": "int tosses = Convert.ToInt32(Console.ReadLine());\nstring line = \"\";\nint heads = 0;\nfor (int i = 0; i < tosses; i++)\n{\n   int coin = rGen.Next(0, 1);\n   if (coin == 0)\n   {\n      line = line + \"H\";\n      heads = heads + 1;\n   }\n   else\n   {\n      line = line + \"T\";\n   }\n}\nConsole.WriteLine(line);\nConsole.WriteLine(heads);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "random-bounds",
+          "why": "`rGen.Next(0, 1)` can only give 0, so every toss is a head. For 0 or 1 the second number is 2."
+        },
+        {
+          "code": "int tosses = Convert.ToInt32(Console.ReadLine());\nstring line = \"\";\nint heads = 0;\nfor (int i = 0; i < tosses; i++)\n{\n   int coin = rGen.Next(0, 2);\n   if (coin == 0)\n   {\n      line = line + \"H\";\n      heads = heads + 1;\n   }\n   else\n   {\n      line = line + \"T\";\n   }\n   Console.WriteLine(line);\n}\nConsole.WriteLine(heads);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "Printed inside the loop, the line comes out after every toss as it grows: `H`, `HT`, `HTT`… The task asks for it once, finished."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "random-bounds",
+        "output-placement",
+        "no-convert"
+      ]
+    },
+    {
+      "id": "times-tables-quiz",
+      "title": "A times-tables quiz",
+      "kind": "random",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.9",
+        "3.2.2",
+        "3.2.7"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.10",
+        "1.6"
+      ],
+      "scenario": "A times-tables app asks three questions. For each one it picks two random whole numbers, each from 2 to 12 inclusive. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "ask three questions: for each, generate two numbers from 2 to 12 inclusive and output the question in the form `7 x 8`",
+        "get the user’s answer, and output `Correct` if it is right, or otherwise `Wrong, it is ` followed by the right answer, as in `Wrong, it is 56`",
+        "after the three questions, output the score in the form `Score: 2 out of 3`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop that runs three times."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for `rGen.Next(2, 13)` for each number, two new numbers for each question."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting each question with its two numbers, in the form asked for."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for comparing the answer, converted to an integer, with the product, and outputting `Correct` or `Wrong, it is ` and the product."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for adding 1 to a score for each right answer, and outputting the score once, after the loop, in the form asked for."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Generate both numbers inside the loop, so each question gets new ones. 2 to 12 is `rGen.Next(2, 13)`. Read the answer as a number before comparing it with `a * b`.",
+        "int score = 0;\nfor (int q = 1; q <= 3; q++)\n{\n   int a = rGen.Next(___, ___);\n   int b = ___;\n   Console.WriteLine(a + \" x \" + b);\n   int answer = Convert.ToInt32(Console.ReadLine());\n   if (answer == ___)\n   {\n      Console.WriteLine(\"Correct\");\n      score = ___;\n   }\n   else\n   {\n      Console.WriteLine(\"Wrong, it is \" + ___);\n   }\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "boundary",
+          "input": [
+            "56",
+            "24",
+            "140"
+          ],
+          "output": [
+            "7 x 8",
+            "Correct",
+            "2 x 12",
+            "Correct",
+            "12 x 12",
+            "Wrong, it is 144",
+            "Score: 2 out of 3"
+          ],
+          "note": "12, the largest, comes out",
+          "random": [
+            7,
+            8,
+            2,
+            12,
+            12,
+            12
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4",
+            "12",
+            "30"
+          ],
+          "output": [
+            "2 x 2",
+            "Correct",
+            "3 x 4",
+            "Correct",
+            "5 x 6",
+            "Correct",
+            "Score: 3 out of 3"
+          ],
+          "note": "2, the smallest, comes out",
+          "random": [
+            2,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "18",
+            "42",
+            "44"
+          ],
+          "output": [
+            "9 x 9",
+            "Wrong, it is 81",
+            "6 x 7",
+            "Correct",
+            "4 x 11",
+            "Correct",
+            "Score: 2 out of 3"
+          ],
+          "note": "18 is 9 + 9, not 9 x 9",
+          "random": [
+            9,
+            9,
+            6,
+            7,
+            4,
+            11
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "0",
+            "0",
+            "0"
+          ],
+          "output": [
+            "3 x 5",
+            "Wrong, it is 15",
+            "8 x 8",
+            "Wrong, it is 64",
+            "10 x 2",
+            "Wrong, it is 20",
+            "Score: 0 out of 3"
+          ],
+          "random": [
+            3,
+            5,
+            8,
+            8,
+            10,
+            2
+          ]
+        }
+      ],
+      "model": "int score = 0;\nfor (int q = 1; q <= 3; q++) // @B\n{\n   int a = rGen.Next(2, 13); // @C\n   int b = rGen.Next(2, 13); // @C\n   Console.WriteLine(a + \" x \" + b); // @D\n   int answer = Convert.ToInt32(Console.ReadLine()); // @E\n   if (answer == a * b) // @E\n   {\n      Console.WriteLine(\"Correct\"); // @E\n      score = score + 1; // @F\n   }\n   else\n   {\n      Console.WriteLine(\"Wrong, it is \" + a * b); // @E\n   }\n}\nConsole.WriteLine(\"Score: \" + score + \" out of 3\"); // @F",
+      "wrong": [
+        {
+          "code": "int score = 0;\nfor (int q = 1; q <= 3; q++)\n{\n   int a = rGen.Next(2, 12);\n   int b = rGen.Next(2, 12);\n   Console.WriteLine(a + \" x \" + b);\n   int answer = Convert.ToInt32(Console.ReadLine());\n   if (answer == a * b)\n   {\n      Console.WriteLine(\"Correct\");\n      score = score + 1;\n   }\n   else\n   {\n      Console.WriteLine(\"Wrong, it is \" + a * b);\n   }\n}\nConsole.WriteLine(\"Score: \" + score + \" out of 3\");",
+          "loses": [
+            "C"
+          ],
+          "mistake": "random-bounds",
+          "why": "`rGen.Next(2, 12)` stops at 11, so the 12 times table is never asked. 2 to 12 inclusive is `rGen.Next(2, 13)`."
+        },
+        {
+          "code": "int score = 0;\nfor (int q = 1; q <= 3; q++)\n{\n   int a = rGen.Next(2, 13);\n   int b = rGen.Next(2, 13);\n   Console.WriteLine(a + \" x \" + b);\n   if (Console.ReadLine() == a * b)\n   {\n      Console.WriteLine(\"Correct\");\n      score = score + 1;\n   }\n   else\n   {\n      Console.WriteLine(\"Wrong, it is \" + a * b);\n   }\n}\nConsole.WriteLine(\"Score: \" + score + \" out of 3\");",
+          "loses": [
+            "E"
+          ],
+          "mistake": "no-convert",
+          "compiles": false,
+          "why": "`Console.ReadLine()` gives text, and C# will not compare text with a number: this does not compile. Convert the answer with `Convert.ToInt32` first."
+        },
+        {
+          "code": "int score = 0;\nfor (int q = 1; q <= 3; q++)\n{\n   int a = rGen.Next(2, 13);\n   int b = rGen.Next(2, 13);\n   Console.WriteLine(a + \" x \" + b);\n   int answer = Convert.ToInt32(Console.ReadLine());\n   if (answer == a * b)\n   {\n      Console.WriteLine(\"Correct\");\n      score = score + 1;\n   }\n   else\n   {\n      Console.WriteLine(\"Wrong, it is \" + a * b);\n   }\n   Console.WriteLine(\"Score: \" + score + \" out of 3\");\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "Inside the loop the score is printed after every question, three times in all. It is asked for once, after the last question."
+        }
+      ],
+      "mistakes": [
+        "random-bounds",
+        "no-convert",
+        "output-placement",
+        "off-by-one"
+      ]
+    },
+    {
+      "id": "raffle-draw",
+      "title": "The raffle draw",
+      "kind": "random",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.9",
+        "3.2.6",
+        "3.2.2"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "arrays-and-records"
+      ],
+      "learn": [
+        "1.10",
+        "1.7"
+      ],
+      "scenario": "A class raffle sells tickets numbered 1 to 30. Three winning tickets are drawn, and a ticket cannot win twice. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "draw three different winning tickets: generate a random number from 1 to 30 inclusive, and if that ticket has already won, draw again",
+        "keep the winning tickets in an array",
+        "output each winning ticket as it is drawn, so that three numbers are output in all."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop that keeps drawing until three different winners are found."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for `rGen.Next(1, 31)`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for checking the new number against every winner drawn so far."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for drawing again when the ticket has already won, without keeping, counting or outputting it."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for putting each new winner in the next place in the array and counting it."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting each new winner once, three in all."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "You do not know how many draws it will take, so loop *while* fewer than three have won. For each draw, look through the winners so far; only a ticket that is not among them is kept, counted and output.",
+        "int[] winners = new int[3];\nint found = 0;\nwhile (found < 3)\n{\n   int ticket = rGen.Next(___, ___);\n   bool already = false;\n   for (int i = 0; i < ___; i++)\n   {\n      if (winners[i] == ticket)\n      {\n         already = true;\n      }\n   }\n   if (!already)\n   {\n      winners[___] = ticket;\n      found = ___;\n      Console.WriteLine(ticket);\n   }\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "5",
+            "12",
+            "20"
+          ],
+          "note": "no repeats",
+          "random": [
+            5,
+            12,
+            20
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "5",
+            "12",
+            "20"
+          ],
+          "note": "5 again is drawn again",
+          "random": [
+            5,
+            12,
+            5,
+            20
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "30",
+            "1",
+            "2"
+          ],
+          "note": "30, the highest, and repeats of it",
+          "random": [
+            30,
+            30,
+            30,
+            1,
+            30,
+            2
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1",
+            "2",
+            "3"
+          ],
+          "note": "a repeat of the first winner and of the second",
+          "random": [
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "7",
+            "9",
+            "4"
+          ],
+          "note": "four repeats before the third winner",
+          "random": [
+            7,
+            9,
+            9,
+            7,
+            9,
+            7,
+            4
+          ]
+        }
+      ],
+      "model": "int[] winners = new int[3];\nint found = 0;\nwhile (found < 3) // @B\n{\n   int ticket = rGen.Next(1, 31); // @C\n   bool already = false;\n   for (int i = 0; i < found; i++) // @D\n   {\n      if (winners[i] == ticket) // @D\n      {\n         already = true; // @D\n      }\n   }\n   if (!already) // @E\n   {\n      winners[found] = ticket; // @F\n      found = found + 1; // @F\n      Console.WriteLine(ticket); // @G\n   }\n}",
+      "wrong": [
+        {
+          "code": "int[] winners = new int[3];\nfor (int found = 0; found < 3; found++)\n{\n   int ticket = rGen.Next(1, 31);\n   winners[found] = ticket;\n   Console.WriteLine(ticket);\n}",
+          "loses": [
+            "B",
+            "D",
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Three draws, kept whatever they are, so the same ticket can win twice. “Cannot win twice” is the whole difficulty: each draw is checked against the winners so far, and drawn again if it has won."
+        },
+        {
+          "code": "int[] winners = new int[3];\nint found = 0;\nwhile (found < 3)\n{\n   int ticket = rGen.Next(1, 30);\n   bool already = false;\n   for (int i = 0; i < found; i++)\n   {\n      if (winners[i] == ticket)\n      {\n         already = true;\n      }\n   }\n   if (!already)\n   {\n      winners[found] = ticket;\n      found = found + 1;\n      Console.WriteLine(ticket);\n   }\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "random-bounds",
+          "why": "`rGen.Next(1, 30)` never gives 30, so ticket 30 can never win. 1 to 30 inclusive is `rGen.Next(1, 31)`."
+        },
+        {
+          "code": "int[] winners = new int[3];\nint found = 0;\nwhile (found < 3)\n{\n   int ticket = rGen.Next(1, 31);\n   Console.WriteLine(ticket);\n   bool already = false;\n   for (int i = 0; i < found; i++)\n   {\n      if (winners[i] == ticket)\n      {\n         already = true;\n      }\n   }\n   if (!already)\n   {\n      winners[found] = ticket;\n      found = found + 1;\n   }\n}",
+          "loses": [
+            "G"
+          ],
+          "mistake": "output-placement",
+          "why": "Output before the check, every draw is announced, repeats too: 5, 12, 5, 20 announces four winners. Output a ticket only once it is known to be new."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "random-bounds",
+        "output-placement",
+        "out-of-range"
+      ]
+    }
+  ]
+}

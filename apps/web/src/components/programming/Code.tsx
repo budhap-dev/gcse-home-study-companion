@@ -38,7 +38,7 @@ const INDENT = '   '
  * and corrections are off, since a phone would otherwise "correct" `int` to "Int". It never
  * takes the focus by itself: opening a task must not raise the phone keyboard.
  */
-export function AnswerBox({ value, onChange, disabled = false }: { value: string; onChange: (v: string) => void; disabled?: boolean }) {
+export function AnswerBox({ value, onChange, disabled = false, pseudo = false }: { value: string; onChange: (v: string) => void; disabled?: boolean; pseudo?: boolean }) {
   const released = useRef(false)
   function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     const box = e.currentTarget
@@ -82,9 +82,9 @@ export function AnswerBox({ value, onChange, disabled = false }: { value: string
       autoCorrect="off"
       autoComplete="off"
       wrap="off"
-      aria-label="Your C# program"
+      aria-label={pseudo ? 'Your pseudo-code' : 'Your C# program'}
       aria-describedby="answer-keys"
-      placeholder="Write your C# here, or on paper."
+      placeholder={pseudo ? 'Write your pseudo-code here, or on paper.' : 'Write your C# here, or on paper.'}
       className="code-answer w-full rounded-xl border border-rule p-3 focus:border-[color:var(--subject)] disabled:opacity-80"
     />
   )
