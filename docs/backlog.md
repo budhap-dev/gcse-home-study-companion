@@ -1875,7 +1875,7 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
     game: each square says how far to move.
 - [x] **5. Exam programs: E, F, G and records (16).** Shipped 14 December 2026 (10.175.0): four
   of each, so the Programming page has six subroutines tasks and four of each of the rest.
-  - **Subroutines:** the highest common factor, boxes needed (rounding a part-full box up), a
+  - **Subroutines:** is a number prime, boxes needed (rounding a part-full box up), a
     canteen till that calls `priceOf` and `inPounds` from a table, and digit sums down to one
     digit (a subroutine written and then called in a loop).
   - **Two-dimensional arrays:** counting hot sensors (`GetLength(0)` and `GetLength(1)`), one
@@ -1895,7 +1895,8 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
   - 4 to 7 marks: four tasks at grades 4–5, eight at 6–7 and four at 8–9. Scenarios were
     checked against the five C# Paper 1s: none of the bingo ticket, music votes, tile puzzle,
     dice game to 21, number guess, ten random picks, word game, films, books or runners is
-    reused. A leap-year subroutine was dropped because a building block already asks it.
+    reused. A leap-year subroutine was dropped because a building block already asks it, and a
+    highest common factor one because the sample paper's Q17 finds the error in one.
   - The check script now reports a crash with its message: an unhandled .NET exception
     aborts the process, and every abort had been reported as an endless loop.
   - The hand-check table prints each typed or printed line on a line of its own, a long one

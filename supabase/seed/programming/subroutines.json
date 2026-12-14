@@ -319,8 +319,8 @@
       ]
     },
     {
-      "id": "highest-common-factor",
-      "title": "Highest common factor",
+      "id": "is-it-prime",
+      "title": "Is it prime?",
       "kind": "subroutines",
       "rung": "exam",
       "marks": 5,
@@ -328,7 +328,7 @@
       "specPoints": [
         "3.2.10",
         "3.2.3",
-        "3.2.5"
+        "3.2.2"
       ],
       "topics": [
         "subroutines-procedures-and-functions",
@@ -338,11 +338,11 @@
         "1.9",
         "1.4"
       ],
-      "scenario": "A maths app simplifies fractions. To simplify 12 over 18 it divides the top and the bottom by their highest common factor, 6: the largest whole number that divides both of them exactly.",
+      "scenario": "A number puzzle app needs to know which numbers are prime. A prime number is a whole number greater than 1 that only 1 and the number itself divide exactly: 7 is prime, and 9 is not, because 3 divides it. 1 is not prime.",
       "requirements": [
-        "write a subroutine with the identifier `highestCommonFactor`",
-        "it has two parameters, both whole numbers of 1 or more",
-        "it returns the largest whole number that divides both of them exactly",
+        "write a subroutine with the identifier `isPrime`",
+        "it has one parameter: a whole number of 1 or more",
+        "it returns `true` if the number is prime and `false` if it is not",
         "it outputs nothing."
       ],
       "scheme": {
@@ -355,98 +355,111 @@
         "logic": [
           {
             "letter": "B",
-            "text": "Mark B for a subroutine called `highestCommonFactor` with two integer parameters and an integer return type."
+            "text": "Mark B for a subroutine called `isPrime` with one integer parameter and a `bool` return type."
           },
           {
             "letter": "C",
-            "text": "Mark C for trying numbers from the smaller of the two down to 1, or from 1 up to it, including the smaller number itself."
+            "text": "Mark C for returning `false` for 1, which is not prime."
           },
           {
             "letter": "D",
-            "text": "Mark D for using `%` to test that a number divides *both* exactly."
+            "text": "Mark D for trying each number from 2 up to one less than the number, and no further, using `%` to test whether it divides exactly."
           },
           {
             "letter": "E",
-            "text": "Mark E for returning the largest such number, and outputting nothing."
+            "text": "Mark E for returning `false` as soon as one divides exactly, and `true` only after every one has been tried."
           }
         ],
         "cap": 4
       },
       "hints": [
-        "No factor of both can be bigger than the smaller number, so start there and count down: the first number that divides both exactly is the highest. `a % f == 0` is true when `f` divides `a` exactly.",
-        "int highestCommonFactor(int a, int b)\n{\n   int factor = a;\n   if (b < a)\n   {\n      factor = ___;\n   }\n   while (a % factor != 0 ___ b % factor != 0)\n   {\n      factor = ___;\n   }\n   ___\n}"
+        "Try every possible divisor from 2 up to one less than the number. One that divides exactly proves it is not prime, so return `false` there; only when the loop has tried them all is it prime.",
+        "bool isPrime(int number)\n{\n   if (number < 2)\n   {\n      return ___;\n   }\n   for (int d = 2; d < ___; d++)\n   {\n      if (number % d == 0)\n      {\n         return ___;\n      }\n   }\n   return ___;\n}"
       ],
       "checks": [
         {
           "kind": "normal",
           "input": [],
           "output": [],
-          "call": "highestCommonFactor(12, 18)",
-          "returns": "6"
-        },
-        {
-          "kind": "boundary",
-          "input": [],
-          "output": [],
-          "call": "highestCommonFactor(7, 5)",
-          "returns": "1",
-          "note": "nothing bigger than 1 divides both"
-        },
-        {
-          "kind": "boundary",
-          "input": [],
-          "output": [],
-          "call": "highestCommonFactor(9, 9)",
-          "returns": "9",
-          "note": "the same number twice: the answer is the number itself"
-        },
-        {
-          "kind": "boundary",
-          "input": [],
-          "output": [],
-          "call": "highestCommonFactor(10, 5)",
-          "returns": "5",
-          "note": "the smaller divides the larger"
+          "call": "isPrime(7)",
+          "returns": "True"
         },
         {
           "kind": "normal",
           "input": [],
           "output": [],
-          "call": "highestCommonFactor(36, 24)",
-          "returns": "12",
-          "note": "the larger one first"
+          "call": "isPrime(9)",
+          "returns": "False",
+          "note": "3 divides it"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "isPrime(2)",
+          "returns": "True",
+          "note": "the smallest prime"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "isPrime(1)",
+          "returns": "False",
+          "note": "1 is not prime"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [],
+          "call": "isPrime(25)",
+          "returns": "False",
+          "note": "only 5 divides it"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [],
+          "call": "isPrime(97)",
+          "returns": "True"
         }
       ],
-      "model": "int highestCommonFactor(int a, int b) // @B\n{\n   int factor = a; // @C\n   if (b < a) // @C\n   {\n      factor = b; // @C\n   }\n   while (a % factor != 0 || b % factor != 0) // @D\n   {\n      factor = factor - 1; // @C\n   }\n   return factor; // @E\n}",
+      "model": "bool isPrime(int number) // @B\n{\n   if (number < 2) // @C\n   {\n      return false; // @C\n   }\n   for (int d = 2; d < number; d++) // @D\n   {\n      if (number % d == 0) // @D\n      {\n         return false; // @E\n      }\n   }\n   return true; // @E\n}",
       "alternative": {
-        "code": "int highestCommonFactor(int a, int b)\n{\n   int highest = 1;\n   for (int f = 1; f <= Math.Min(a, b); f++)\n   {\n      if (a % f == 0 && b % f == 0)\n      {\n         highest = f;\n      }\n   }\n   return highest;\n}",
-        "note": "Counting up and keeping the last number that divides both works too. `Math.Min(a, b)` is the smaller of the two, and `<=` lets the smaller number itself be tried."
+        "code": "bool isPrime(int number)\n{\n   int divisors = 0;\n   for (int d = 1; d <= number; d++)\n   {\n      if (number % d == 0)\n      {\n         divisors = divisors + 1;\n      }\n   }\n   return divisors == 2;\n}",
+        "note": "Counting every number that divides it exactly: a prime has exactly two, 1 and itself. 1 has only one, so it comes out `false` with no special case."
       },
       "wrong": [
         {
-          "code": "int highestCommonFactor(int a, int b)\n{\n   int highest = 1;\n   for (int f = 1; f < Math.Min(a, b); f++)\n   {\n      if (a % f == 0 && b % f == 0)\n      {\n         highest = f;\n      }\n   }\n   return highest;\n}",
+          "code": "bool isPrime(int number)\n{\n   if (number < 2)\n   {\n      return false;\n   }\n   for (int d = 2; d <= number; d++)\n   {\n      if (number % d == 0)\n      {\n         return false;\n      }\n   }\n   return true;\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "off-by-one",
+          "why": "Every number divides itself, so a loop that reaches `number` always finds a divisor and calls every number not prime. Stop one before: `d < number`."
+        },
+        {
+          "code": "bool isPrime(int number)\n{\n   if (number < 2)\n   {\n      return false;\n   }\n   for (int d = 2; d < number; d++)\n   {\n      if (number % d == 0)\n      {\n         return false;\n      }\n      else\n      {\n         return true;\n      }\n   }\n   return true;\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "output-placement",
+          "why": "The `else` returns after trying only 2, so 9 is called prime because 2 does not divide it. A number is only known to be prime once *every* divisor has been tried, after the loop."
+        },
+        {
+          "code": "bool isPrime(int number)\n{\n   for (int d = 2; d < number; d++)\n   {\n      if (number % d == 0)\n      {\n         return false;\n      }\n   }\n   return true;\n}",
           "loses": [
             "C"
           ],
-          "mistake": "off-by-one",
-          "why": "`f < Math.Min(a, b)` stops one short, so the smaller number itself is never tried: 9 and 9 gives 3, and 10 and 5 gives 1. Use `<=`."
-        },
-        {
-          "code": "void highestCommonFactor(int a, int b)\n{\n   int factor = Math.Min(a, b);\n   while (a % factor != 0 || b % factor != 0)\n   {\n      factor = factor - 1;\n   }\n   Console.WriteLine(factor);\n}",
-          "loses": [
-            "B",
-            "E"
-          ],
-          "mistake": "output-vs-return",
-          "compiles": false,
-          "why": "The task says *returns*. A `void` subroutine gives nothing back, so the app cannot divide by the answer: `int f = highestCommonFactor(12, 18);` will not compile. The examiner reports name this every year from 2022 to 2025."
+          "mistake": "boundary",
+          "why": "For 1 the loop never runs, so it falls through to `return true`. 1 is not prime: it needs its own check before the loop."
         }
       ],
       "mistakes": [
         "off-by-one",
-        "output-vs-return",
+        "output-placement",
         "boundary",
-        "missed-requirement"
+        "output-vs-return"
       ]
     },
     {
