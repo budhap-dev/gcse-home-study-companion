@@ -5,8 +5,8 @@
  * whether Supabase works, never why not. If HEALTH_TOKEN is set, callers must send it as the
  * x-health-token header. Family sign-in goes through Supabase Auth, so this covers it too.
  *
- * Lives at the repo root because that is where Vercel looks for functions in this project
- * (vercel.json builds apps/web, but /api is served from here).
+ * Lives in apps/web because the Vercel project's root directory is apps/web: Vercel only
+ * deploys functions from <root>/api, and it reads apps/web/vercel.json, not the one at the repo root.
  */
 const SLOW_MS = 3000;
 const TIMEOUT_MS = 6000;
