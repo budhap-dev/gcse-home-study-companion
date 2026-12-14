@@ -24,10 +24,18 @@ const specCodes = new Set(specPoints(PROGRAMMING_SUBJECT).flatMap((s) => s.point
  * collection. That the answers are right is held by real .NET in CI: check-programming.mjs.
  */
 describe('the programming tasks', () => {
-  it('are filed one kind to a file, named for the kind', () => {
+  it('are filed one kind to a file, named for the kind, and the final questions in final.json', () => {
     for (const { file, tasks } of byFile) {
-      expect(PROGRAMMING_KINDS as readonly string[]).toContain(file.replace('.json', ''))
-      for (const t of tasks) expect(t.kind, t.id).toBe(file.replace('.json', ''))
+      const name = file.replace('.json', '')
+      if (name === 'final') {
+        for (const t of tasks) expect(t.rung, t.id).toBe('final')
+        continue
+      }
+      expect(PROGRAMMING_KINDS as readonly string[]).toContain(name)
+      for (const t of tasks) {
+        expect(t.kind, t.id).toBe(name)
+        expect(t.rung, t.id).toBe('exam')
+      }
     }
   })
 

@@ -110,6 +110,10 @@ const ROUTES = [
   { path: '/subjects/computer-science/programming/times-tables-quiz', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
   { path: '/subjects/computer-science/programming/reorder-stock', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
   { path: '/subjects/computer-science/programming/locker-paid', tap: ['button:has-text("Stuck? Show a hint")', 'button:has-text("Still stuck? Show a skeleton")', 'button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
+  // Final questions (box 6): the longest model answers and schemes, to K. The robot's grid is
+  // given in every row; the fishing pond has a grid, random numbers and a local subroutine.
+  { path: '/subjects/computer-science/programming/robot-vacuum', tap: ['button:has-text("Stuck? Show a hint")', 'button:has-text("Still stuck? Show a skeleton")', 'button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("No, at least one was wrong")'] },
+  { path: '/subjects/computer-science/programming/fishing-pond', tap: ['button:has-text("I wrote it on paper")', 'button:has-text("Check it by hand")', 'button:has-text("Yes, every row")'] },
   // Turn the card, then send it off the deck: the flight must stay within the page.
   { path: '/subjects/physics/topics/behaviour-of-gases/flashcards', tap: ['.flashcard', 'button:has-text("Got it")'] },
 ]
