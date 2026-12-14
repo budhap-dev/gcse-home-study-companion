@@ -112,7 +112,14 @@ export function Programming() {
             <h2 id={`rung-${rung}`} className="text-2xl font-bold">{RUNG_INFO[rung].label}</h2>
             <p className="text-sm text-ink-2">{RUNG_INFO[rung].about}</p>
           </div>
-          {PROGRAMMING_KINDS.map((kind, i) => {
+          {rung === 'final' ? (
+            <section aria-label="The final questions" className="flex flex-col gap-2 rounded-2xl border border-rule bg-surface p-4 sm:p-5">
+              <p className="text-sm text-ink-2">Each mixes two or three kinds of program, as the last question on the paper does. Paper 1 allows about a minute and a third a mark, so 11 to 15 minutes for one.</p>
+              <ul className="flex flex-col divide-y divide-rule">
+                {EXAM_TASKS.filter((t) => t.rung === 'final').map((t) => <TaskRow key={t.id} task={t} logs={logs} />)}
+              </ul>
+            </section>
+          ) : PROGRAMMING_KINDS.map((kind, i) => {
             const tasks = EXAM_TASKS.filter((t) => t.rung === rung && t.kind === kind)
             return (
               <section key={kind} aria-labelledby={`kind-${rung}-${kind}`} className="flex flex-col gap-2 rounded-2xl border border-rule bg-surface p-4 sm:p-5">
@@ -153,7 +160,7 @@ function TaskRow({ task, logs }: { task: ProgrammingItem; logs: ProgrammingLog[]
       <Link to={`/subjects/${PROGRAMMING_SUBJECT}/programming/${task.id}`} className="flex min-h-11 items-center justify-between gap-3 py-2 hover:underline">
         <span className="flex flex-col">
           <span className="font-bold">{task.title}</span>
-          <span className="text-xs text-ink-2">{marks} mark{marks === 1 ? '' : 's'} · {bandLabel(band)}{isBlockQuestion(task) ? ' · marked for you' : task.rung === 'blocks' ? ' · you write it and mark it' : ''}</span>
+          <span className="text-xs text-ink-2">{marks} mark{marks === 1 ? '' : 's'} · {bandLabel(band)}{isBlockQuestion(task) ? ' · marked for you' : task.rung === 'blocks' ? ' · you write it and mark it' : ''}{!isBlockQuestion(task) && task.rung === 'final' ? ` · ${[task.kind!, ...task.also].map((k) => KIND_INFO[k].label.toLowerCase()).join(', ')}` : ''}</span>
         </span>
         <span className={`shrink-0 text-sm ${last ? 'font-bold' : 'text-ink-2'}`}>{last ? `${last.score} of ${last.marks}` : 'Not tried'}</span>
       </Link>

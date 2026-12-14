@@ -1,0 +1,2538 @@
+{
+  "tasks": [
+    {
+      "id": "parking-meter",
+      "title": "The parking meter",
+      "kind": "tiers",
+      "also": [
+        "repeat"
+      ],
+      "marks": 10,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.2",
+        "3.2.3",
+        "3.2.11"
+      ],
+      "topics": [
+        "selection-iteration-and-tracing",
+        "robust-and-secure-programming"
+      ],
+      "learn": [
+        "1.6",
+        "1.4"
+      ],
+      "scenario": "A car park lets drivers stay for up to 4 hours. The first 30 minutes are free. After that it charges 40p for each 15 minutes, or part of 15 minutes, over the first 30: so 31 to 45 minutes costs 40p, and 46 to 60 minutes costs 80p. The meter takes 10p, 20p, 50p, £1 and £2 coins, entered as their value in pence.",
+      "requirements": [
+        "keep asking the user how many minutes they will stay until they enter a whole number from 1 to 240 inclusive",
+        "work out the charge in pence, as described above, and output it in the form `Charge: 80`",
+        "while the coins accepted add up to less than the charge, get another coin; only 10, 20, 50, 100 and 200 are accepted, and for any other value output `Coin not accepted` and do not count it",
+        "when enough has been paid, output the change in pence in the form `Change: 20`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using indefinite loops with selection inside them."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the minutes as an integer and asking again until they are from 1 to 240 inclusive."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for no charge for 30 minutes or less."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for working out the number of 15-minute blocks over 30, a part-block counting as a whole one."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for a charge of 40p a block, output in the form asked for."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for a loop that gets a new coin each time while the amount paid is less than the charge, so no coin is asked for when it is free."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for a condition that tests the coin against all five values, the variable named in each part."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for adding only accepted coins, and outputting `Coin not accepted` for the rest."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for outputting the amount paid take away the charge once, after the coin loop."
+          }
+        ],
+        "cap": 9
+      },
+      "hints": [
+        "Three parts, one after the other: a validation loop for the minutes, the charge (minutes over 30, divided by 15 and rounded up), then a loop for the coins that runs while the amount paid is less than the charge.",
+        "int minutes = Convert.ToInt32(Console.ReadLine());\nwhile (___)\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n}\nint charge = 0;\nif (minutes > 30)\n{\n   int over = minutes - 30;\n   int blocks = over / 15;\n   if (over % 15 > 0)\n   {\n      blocks = ___;\n   }\n   charge = ___;\n}\nConsole.WriteLine(\"Charge: \" + charge);\nint paid = 0;\nwhile (paid < charge)\n{\n   int coin = Convert.ToInt32(Console.ReadLine());\n   if (coin == 10 || ___)\n   {\n      paid = paid + coin;\n   }\n   else\n   {\n      Console.WriteLine(\"Coin not accepted\");\n   }\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "45",
+            "50"
+          ],
+          "output": [
+            "Charge: 40",
+            "Change: 10"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "30"
+          ],
+          "output": [
+            "Charge: 0",
+            "Change: 0"
+          ],
+          "note": "30 minutes is free: no coins"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "31",
+            "20",
+            "20"
+          ],
+          "output": [
+            "Charge: 40",
+            "Change: 0"
+          ],
+          "note": "one minute over 30 is a whole block"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "46",
+            "50",
+            "50"
+          ],
+          "output": [
+            "Charge: 80",
+            "Change: 20"
+          ],
+          "note": "one minute into the second block"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "60",
+            "100"
+          ],
+          "output": [
+            "Charge: 80",
+            "Change: 20"
+          ],
+          "note": "exactly two blocks"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "241",
+            "240",
+            "200",
+            "5",
+            "200",
+            "200"
+          ],
+          "output": [
+            "Charge: 560",
+            "Coin not accepted",
+            "Change: 40"
+          ],
+          "note": "0 and 241 are refused; 240 is the most; a 5p coin is refused"
+        }
+      ],
+      "model": "int minutes = Convert.ToInt32(Console.ReadLine()); // @C\nwhile (minutes < 1 || minutes > 240) // @B,C\n{\n   minutes = Convert.ToInt32(Console.ReadLine()); // @C\n}\nint charge = 0;\nif (minutes > 30) // @D\n{\n   int over = minutes - 30;\n   int blocks = over / 15; // @E\n   if (over % 15 > 0) // @E\n   {\n      blocks = blocks + 1; // @E\n   }\n   charge = blocks * 40; // @F\n}\nConsole.WriteLine(\"Charge: \" + charge); // @F\nint paid = 0;\nwhile (paid < charge) // @G\n{\n   int coin = Convert.ToInt32(Console.ReadLine()); // @G\n   if (coin == 10 || coin == 20 || coin == 50 || coin == 100 || coin == 200) // @H\n   {\n      paid = paid + coin; // @I\n   }\n   else\n   {\n      Console.WriteLine(\"Coin not accepted\"); // @I\n   }\n}\nConsole.WriteLine(\"Change: \" + (paid - charge)); // @J",
+      "wrong": [
+        {
+          "code": "int minutes = Convert.ToInt32(Console.ReadLine());\nwhile (minutes < 1 || minutes > 240)\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n}\nint charge = 0;\nif (minutes > 30)\n{\n   charge = (minutes - 30) / 15 * 40;\n}\nConsole.WriteLine(\"Charge: \" + charge);\nint paid = 0;\nwhile (paid < charge)\n{\n   int coin = Convert.ToInt32(Console.ReadLine());\n   if (coin == 10 || coin == 20 || coin == 50 || coin == 100 || coin == 200)\n   {\n      paid = paid + coin;\n   }\n   else\n   {\n      Console.WriteLine(\"Coin not accepted\");\n   }\n}\nConsole.WriteLine(\"Change: \" + (paid - charge));",
+          "loses": [
+            "E"
+          ],
+          "mistake": "whole-division",
+          "why": "Whole-number division throws away a part-block, so 31 to 44 minutes are free and 46 minutes costs 40p. A part-block counts as a whole one: add one more block when `%` leaves something over."
+        },
+        {
+          "code": "int minutes = Convert.ToInt32(Console.ReadLine());\nwhile (minutes < 1 || minutes > 240)\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n}\nint charge = 0;\nif (minutes > 30)\n{\n   int over = minutes - 30;\n   int blocks = over / 15;\n   if (over % 15 > 0)\n   {\n      blocks = blocks + 1;\n   }\n   charge = blocks * 40;\n}\nConsole.WriteLine(\"Charge: \" + charge);\nint paid = 0;\nwhile (paid < charge)\n{\n   int coin = Convert.ToInt32(Console.ReadLine());\n   if (coin == 10 || 20 || 50 || 100 || 200)\n   {\n      paid = paid + coin;\n   }\n   else\n   {\n      Console.WriteLine(\"Coin not accepted\");\n   }\n}\nConsole.WriteLine(\"Change: \" + (paid - charge));",
+          "loses": [
+            "H"
+          ],
+          "mistake": "or-not-tested",
+          "compiles": false,
+          "why": "`20` on its own is not a test: each part of the condition must compare the coin, `coin == 20`. In C# this does not compile; the examiner reports see the same thing with usernames every year it is asked."
+        },
+        {
+          "code": "int minutes = Convert.ToInt32(Console.ReadLine());\nwhile (minutes < 1 || minutes >= 240)\n{\n   minutes = Convert.ToInt32(Console.ReadLine());\n}\nint charge = 0;\nif (minutes > 30)\n{\n   int over = minutes - 30;\n   int blocks = over / 15;\n   if (over % 15 > 0)\n   {\n      blocks = blocks + 1;\n   }\n   charge = blocks * 40;\n}\nConsole.WriteLine(\"Charge: \" + charge);\nint paid = 0;\nwhile (paid < charge)\n{\n   int coin = Convert.ToInt32(Console.ReadLine());\n   if (coin == 10 || coin == 20 || coin == 50 || coin == 100 || coin == 200)\n   {\n      paid = paid + coin;\n   }\n   else\n   {\n      Console.WriteLine(\"Coin not accepted\");\n   }\n}\nConsole.WriteLine(\"Change: \" + (paid - charge));",
+          "loses": [
+            "C"
+          ],
+          "mistake": "boundary",
+          "why": "“1 to 240 inclusive” includes 240, so only more than 240 is refused: `minutes > 240`. With `>= 240` the longest stay is turned away."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "or-not-tested",
+        "boundary",
+        "no-loop",
+        "output-placement"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "trail-game",
+      "title": "The trail game",
+      "kind": "random",
+      "also": [
+        "subroutines",
+        "repeat"
+      ],
+      "marks": 11,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.9",
+        "3.2.10",
+        "3.2.5",
+        "3.2.2"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "subroutines-procedures-and-functions",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.10",
+        "1.9",
+        "1.6"
+      ],
+      "scenario": "A board game has a trail of squares numbered 0 to 30. The player starts on 0 and wants to land exactly on 30. Some squares have a shortcut or a slide: 4 goes on to 14, 9 goes on to 21, 17 slides back to 7, and 26 slides back to 12. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "subroutines": [
+        {
+          "signature": "shortcut(square)",
+          "purpose": "Returns the square that a shortcut or slide on `square` takes the player to, or `square` itself if it has none: `shortcut(4)` returns 14 and `shortcut(5)` returns 5."
+        }
+      ],
+      "support": "int shortcut(int square)\n{\n   switch (square)\n   {\n      case 4: return 14;\n      case 9: return 21;\n      case 17: return 7;\n      case 26: return 12;\n      default: return square;\n   }\n}",
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "start the player on square 0, and repeat turns until they are on square 30 or have had 12 turns",
+        "each turn, roll a dice with `rGen.Next`, giving 1 to 6; if the roll would take the player past 30 they stay where they are, otherwise they move on by the roll and then `shortcut` gives the square they end up on",
+        "after each turn, output the square the player is on",
+        "at the end, output `Home in 5 turns`, with the number of turns, if they reached 30, or otherwise `Out of turns`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a loop that stops when the player is on 30 or has had 12 turns, the two conditions joined with `&&` in a `while`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for `rGen.Next(1, 7)`, once each turn."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting the turns."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for moving only when the square plus the roll is 30 or less."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for calling `shortcut` with the square moved to, and keeping the square it returns."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the square after every turn, moved or not."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for deciding the message after the loop by whether the player is on 30."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for `Home in `, the number of turns and ` turns` when they reached 30."
+          },
+          {
+            "letter": "K",
+            "text": "Mark K for `Out of turns` only when they did not."
+          }
+        ],
+        "cap": 10
+      },
+      "hints": [
+        "The loop goes on while *both* are true: not yet on 30, *and* fewer than 12 turns. Inside it: roll, count the turn, move only if the roll fits, ask `shortcut` where the move ends, output. After it, the square says which message.",
+        "int square = 0;\nint turns = 0;\nwhile (square != 30 ___ turns < 12)\n{\n   int roll = rGen.Next(___, ___);\n   turns = turns + 1;\n   if (square + roll ___ 30)\n   {\n      square = ___;\n   }\n   Console.WriteLine(square);\n}\nif (___)\n{\n   Console.WriteLine(\"Home in \" + turns + \" turns\");\n}\nelse\n{\n   Console.WriteLine(\"Out of turns\");\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "14",
+            "20",
+            "25",
+            "30",
+            "Home in 4 turns"
+          ],
+          "note": "the shortcut on 4",
+          "random": [
+            4,
+            6,
+            5,
+            5
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "3",
+            "21",
+            "27",
+            "27",
+            "30",
+            "Home in 5 turns"
+          ],
+          "note": "a 6 from 27 would pass 30, so no move",
+          "random": [
+            3,
+            6,
+            6,
+            6,
+            3
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "6",
+            "12",
+            "18",
+            "24",
+            "12",
+            "18",
+            "24",
+            "30",
+            "Home in 8 turns"
+          ],
+          "note": "the slide on 26",
+          "random": [
+            6,
+            6,
+            6,
+            6,
+            2,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1",
+            "2",
+            "3",
+            "14",
+            "15",
+            "16",
+            "7",
+            "8",
+            "21",
+            "22",
+            "23",
+            "24",
+            "Out of turns"
+          ],
+          "note": "12 turns and never home",
+          "random": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "1",
+            "2",
+            "3",
+            "14",
+            "15",
+            "16",
+            "7",
+            "8",
+            "21",
+            "22",
+            "24",
+            "30",
+            "Home in 12 turns"
+          ],
+          "note": "home on the last turn allowed",
+          "random": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            6
+          ]
+        }
+      ],
+      "model": "int square = 0;\nint turns = 0;\nwhile (square != 30 && turns < 12) // @B,C\n{\n   int roll = rGen.Next(1, 7); // @D\n   turns = turns + 1; // @E\n   if (square + roll <= 30) // @F\n   {\n      square = shortcut(square + roll); // @G\n   }\n   Console.WriteLine(square); // @H\n}\nif (square == 30) // @I\n{\n   Console.WriteLine(\"Home in \" + turns + \" turns\"); // @J\n}\nelse\n{\n   Console.WriteLine(\"Out of turns\"); // @K\n}",
+      "wrong": [
+        {
+          "code": "int square = 0;\nint turns = 0;\nwhile (square != 30 || turns < 12)\n{\n   int roll = rGen.Next(1, 7);\n   turns = turns + 1;\n   if (square + roll <= 30)\n   {\n      square = shortcut(square + roll);\n   }\n   Console.WriteLine(square);\n}\nif (square == 30)\n{\n   Console.WriteLine(\"Home in \" + turns + \" turns\");\n}\nelse\n{\n   Console.WriteLine(\"Out of turns\");\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "and-or",
+          "why": "With `||` the loop goes on while *either* is true, so a player home in 4 turns keeps rolling until turn 12. A `while` that should stop on either of two things joins the reasons to go on with `&&`."
+        },
+        {
+          "code": "int square = 0;\nint turns = 0;\nwhile (square != 30 && turns < 12)\n{\n   int roll = rGen.Next(1, 7);\n   turns = turns + 1;\n   if (square + roll <= 30)\n   {\n      square = square + roll;\n   }\n   Console.WriteLine(square);\n}\nif (square == 30)\n{\n   Console.WriteLine(\"Home in \" + turns + \" turns\");\n}\nelse\n{\n   Console.WriteLine(\"Out of turns\");\n}",
+          "loses": [
+            "G"
+          ],
+          "mistake": "given-not-used",
+          "why": "Without `shortcut`, landing on 4 leaves the player on 4. The task gives the subroutine and says what it is for: in 2024 many students lost marks by not using the subroutines a question gave."
+        },
+        {
+          "code": "int square = 0;\nint turns = 0;\nwhile (square != 30 && turns < 12)\n{\n   int roll = rGen.Next(1, 7);\n   turns = turns + 1;\n   if (square + roll < 30)\n   {\n      square = shortcut(square + roll);\n   }\n   Console.WriteLine(square);\n}\nif (square == 30)\n{\n   Console.WriteLine(\"Home in \" + turns + \" turns\");\n}\nelse\n{\n   Console.WriteLine(\"Out of turns\");\n}",
+          "loses": [
+            "F",
+            "J"
+          ],
+          "mistake": "boundary",
+          "why": "Landing exactly on 30 is the point of the game, so a roll that reaches 30 must be allowed: `<= 30`. With `< 30` nobody ever gets home."
+        }
+      ],
+      "mistakes": [
+        "and-or",
+        "given-not-used",
+        "boundary",
+        "random-bounds",
+        "output-placement"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "class-averages",
+      "title": "Class averages",
+      "kind": "grids",
+      "also": [
+        "subroutines"
+      ],
+      "marks": 9,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.10",
+        "3.2.3"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "subroutines-procedures-and-functions"
+      ],
+      "learn": [
+        "1.7",
+        "1.9"
+      ],
+      "scenario": "A teacher keeps test results in a two-dimensional array `scores`: each row is a student, each column a test. Students are numbered from 1, so row 0 is Student 1.",
+      "values": [
+        {
+          "name": "scores",
+          "type": "int[,]",
+          "about": "`scores[s, t]` is student `s`’s mark on test `t`. At least one student and one test, and any number of each."
+        }
+      ],
+      "requirements": [
+        "includes a subroutine with the identifier `rowMean`, which takes the grid and a row number and returns the mean of that row, with its decimals",
+        "uses `rowMean` to output each student’s mean, one a line, in the form `Student 1: 72.5`",
+        "then outputs the student with the highest mean in the form `Top: Student 2`; if two share it, the first of them."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for a loop in the program that calls the subroutine for each row."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a subroutine called `rowMean` with a two-dimensional integer array and an integer as parameters, and a `double` return type."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for adding up the row, along its columns, using `GetLength(1)`."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for dividing by the number of columns so that the decimals are kept."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for returning the mean, not outputting it."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting each student’s number, counted from 1, and mean, using `GetLength(0)` for the rows."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for keeping the highest mean and its student, starting from the first student and replacing only on a higher mean."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for outputting the top student once, after the loop, in the form asked for."
+          }
+        ],
+        "cap": 8
+      },
+      "hints": [
+        "Write `rowMean` first: a loop along one row, then divide by the number of columns with a `double` on one side. The program then loops over the rows, calling it once for each, and keeps the best as it goes.",
+        "double rowMean(int[,] grid, int row)\n{\n   int total = 0;\n   for (int c = 0; c < grid.GetLength(___); c++)\n   {\n      total = total + grid[row, c];\n   }\n   return ___;\n}\n\nint top = 0;\ndouble best = rowMean(scores, 0);\nfor (int r = 0; r < scores.GetLength(___); r++)\n{\n   double mean = rowMean(scores, r);\n   Console.WriteLine(\"Student \" + ___ + \": \" + mean);\n   if (mean ___ best)\n   {\n      best = mean;\n      top = r;\n   }\n}\nConsole.WriteLine(\"Top: Student \" + ___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "Student 1: 72.5",
+            "Student 2: 85",
+            "Student 3: 62.5",
+            "Top: Student 2"
+          ],
+          "values": {
+            "scores": "{{70, 75}, {80, 90}, {60, 65}}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Student 1: 65",
+            "Top: Student 1"
+          ],
+          "values": {
+            "scores": "{{50, 60, 70, 80}}"
+          },
+          "note": "one student"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Student 1: 85",
+            "Student 2: 85",
+            "Top: Student 1"
+          ],
+          "values": {
+            "scores": "{{90, 80}, {85, 85}}"
+          },
+          "note": "a tie: the first"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Student 1: 40",
+            "Student 2: 41",
+            "Student 3: 39",
+            "Top: Student 2"
+          ],
+          "values": {
+            "scores": "{{40}, {41}, {39}}"
+          },
+          "note": "one test each"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "Student 1: 0.5",
+            "Student 2: 0",
+            "Top: Student 1"
+          ],
+          "values": {
+            "scores": "{{0, 1}, {0, 0}}"
+          },
+          "note": "a mean below 1"
+        }
+      ],
+      "model": "double rowMean(int[,] grid, int row) // @C\n{\n   int total = 0;\n   for (int c = 0; c < grid.GetLength(1); c++) // @D\n   {\n      total = total + grid[row, c]; // @D\n   }\n   return Convert.ToDouble(total) / grid.GetLength(1); // @E,F\n}\n\nint top = 0;\ndouble best = rowMean(scores, 0); // @H\nfor (int r = 0; r < scores.GetLength(0); r++) // @B,G\n{\n   double mean = rowMean(scores, r); // @G\n   Console.WriteLine(\"Student \" + (r + 1) + \": \" + mean); // @G\n   if (mean > best) // @H\n   {\n      best = mean; // @H\n      top = r; // @H\n   }\n}\nConsole.WriteLine(\"Top: Student \" + (top + 1)); // @I",
+      "wrong": [
+        {
+          "code": "double rowMean(int[,] grid, int row)\n{\n   int total = 0;\n   for (int c = 0; c < grid.GetLength(1); c++)\n   {\n      total = total + grid[row, c];\n   }\n   return total / grid.GetLength(1);\n}\n\nint top = 0;\ndouble best = rowMean(scores, 0);\nfor (int r = 0; r < scores.GetLength(0); r++)\n{\n   double mean = rowMean(scores, r);\n   Console.WriteLine(\"Student \" + (r + 1) + \": \" + mean);\n   if (mean > best)\n   {\n      best = mean;\n      top = r;\n   }\n}\nConsole.WriteLine(\"Top: Student \" + (top + 1));",
+          "loses": [
+            "E"
+          ],
+          "mistake": "whole-division",
+          "why": "`total / grid.GetLength(1)` divides two `int`s, so 145 / 2 is 72, and only then becomes a `double`: the .5 is already gone. Make one side a `double` before dividing."
+        },
+        {
+          "code": "void rowMean(int[,] grid, int row)\n{\n   int total = 0;\n   for (int c = 0; c < grid.GetLength(1); c++)\n   {\n      total = total + grid[row, c];\n   }\n   Console.WriteLine(Convert.ToDouble(total) / grid.GetLength(1));\n}\n\nint top = 0;\ndouble best = rowMean(scores, 0);\nfor (int r = 0; r < scores.GetLength(0); r++)\n{\n   double mean = rowMean(scores, r);\n   Console.WriteLine(\"Student \" + (r + 1) + \": \" + mean);\n   if (mean > best)\n   {\n      best = mean;\n      top = r;\n   }\n}\nConsole.WriteLine(\"Top: Student \" + (top + 1));",
+          "loses": [
+            "C",
+            "F"
+          ],
+          "mistake": "output-vs-return",
+          "compiles": false,
+          "why": "The program needs the mean back to compare it, so `rowMean` must return it. A `void` subroutine gives nothing to put in `mean`, and this does not compile."
+        },
+        {
+          "code": "double rowMean(int[,] grid, int row)\n{\n   int total = 0;\n   for (int c = 0; c < grid.GetLength(1); c++)\n   {\n      total = total + grid[row, c];\n   }\n   return Convert.ToDouble(total) / grid.GetLength(1);\n}\n\nint top = 0;\ndouble best = rowMean(scores, 0);\nfor (int r = 0; r < scores.GetLength(0); r++)\n{\n   double mean = rowMean(scores, r);\n   Console.WriteLine(\"Student \" + (r + 1) + \": \" + mean);\n   if (mean >= best)\n   {\n      best = mean;\n      top = r;\n   }\n}\nConsole.WriteLine(\"Top: Student \" + (top + 1));",
+          "loses": [
+            "H"
+          ],
+          "mistake": "boundary",
+          "why": "`>=` moves the top to every student who equals it, so a tie gives the last of them. Only a higher mean should replace the first."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "output-vs-return",
+        "boundary",
+        "substring-from-1"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "next-train",
+      "title": "The next train",
+      "kind": "strings",
+      "also": [
+        "arrays",
+        "subroutines"
+      ],
+      "marks": 10,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.8",
+        "3.2.6",
+        "3.2.10",
+        "3.1.3"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "arrays-and-records",
+        "linear-and-binary-search"
+      ],
+      "learn": [
+        "1.8",
+        "1.7",
+        "1.9"
+      ],
+      "scenario": "A station’s departure board keeps today’s train times, in time order, in a string array. Each time is in 24-hour form `HH:MM`, with two digits each side of the colon, such as `07:15` or `13:30`.",
+      "values": [
+        {
+          "name": "departures",
+          "type": "string[]",
+          "about": "Today’s departure times, earliest first. Any number of trains, possibly none."
+        }
+      ],
+      "requirements": [
+        "get the user to enter the time now, in the same form",
+        "find the first train that leaves at or after that time, with your own search: no built-in search or compare routine",
+        "output it and how many minutes there are to wait, in the form `Next train 08:05, in 49 minutes`",
+        "if there is no such train, output `No more trains today`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for turning a time into minutes after midnight, the hours from `Substring(0, 2)` times 60 plus the minutes from `Substring(3, 2)`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for turning each departure into minutes the same way (a subroutine used twice earns C and D together)."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for a loop through `departures` that never goes past the last item."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for finding the first departure at or after the time now (`>=`), and stopping, or ignoring the later ones, once it is found."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for working out the wait as the departure in minutes take away the time now in minutes."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the train and the wait in the form asked for."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for outputting `No more trains today` only when no train was found, after the search."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for a program that works with any number of trains, none included."
+          }
+        ],
+        "cap": 9
+      },
+      "hints": [
+        "Times as text are awkward to subtract, so turn each into minutes after midnight: `07:15` is 7 × 60 + 15 = 435. A small subroutine does it for the time now and for each departure. Then search the array for the first one at or after now.",
+        "int toMinutes(string time)\n{\n   return Convert.ToInt32(time.Substring(___, ___)) * 60 + Convert.ToInt32(time.Substring(___, ___));\n}\n\nint now = toMinutes(Console.ReadLine());\nint found = -1;\nint i = 0;\nwhile (found == -1 && i < ___)\n{\n   int leaves = toMinutes(departures[i]);\n   if (leaves ___ now)\n   {\n      found = i;\n      Console.WriteLine(\"Next train \" + departures[i] + \", in \" + ___ + \" minutes\");\n   }\n   i = i + 1;\n}\nif (found == -1)\n{\n   Console.WriteLine(\"No more trains today\");\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "07:00"
+          ],
+          "output": [
+            "Next train 07:15, in 15 minutes"
+          ],
+          "values": {
+            "departures": "{\"06:40\", \"07:15\", \"08:05\", \"13:30\"}"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "07:15"
+          ],
+          "output": [
+            "Next train 07:15, in 0 minutes"
+          ],
+          "values": {
+            "departures": "{\"06:40\", \"07:15\", \"08:05\", \"13:30\"}"
+          },
+          "note": "a train leaving now"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "07:16"
+          ],
+          "output": [
+            "Next train 08:05, in 49 minutes"
+          ],
+          "values": {
+            "departures": "{\"06:40\", \"07:15\", \"08:05\", \"13:30\"}"
+          },
+          "note": "just missed one"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "13:31"
+          ],
+          "output": [
+            "No more trains today"
+          ],
+          "values": {
+            "departures": "{\"06:40\", \"07:15\", \"08:05\", \"13:30\"}"
+          },
+          "note": "just missed the last"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "00:00"
+          ],
+          "output": [
+            "Next train 06:40, in 400 minutes"
+          ],
+          "values": {
+            "departures": "{\"06:40\", \"07:15\", \"08:05\", \"13:30\"}"
+          },
+          "note": "midnight: the first train"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "12:55"
+          ],
+          "output": [
+            "Next train 13:05, in 10 minutes"
+          ],
+          "values": {
+            "departures": "{\"13:05\"}"
+          },
+          "note": "across the hour"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "09:00"
+          ],
+          "output": [
+            "No more trains today"
+          ],
+          "values": {
+            "departures": "{}"
+          },
+          "note": "no trains at all"
+        }
+      ],
+      "model": "int toMinutes(string time) // @C\n{\n   return Convert.ToInt32(time.Substring(0, 2)) * 60 + Convert.ToInt32(time.Substring(3, 2)); // @C\n}\n\nint now = toMinutes(Console.ReadLine()); // @C\nint found = -1;\nint i = 0;\nwhile (found == -1 && i < departures.Length) // @B,E,J\n{\n   int leaves = toMinutes(departures[i]); // @D\n   if (leaves >= now) // @F\n   {\n      found = i; // @F\n      Console.WriteLine(\"Next train \" + departures[i] + \", in \" + (leaves - now) + \" minutes\"); // @G,H\n   }\n   i = i + 1;\n}\nif (found == -1) // @I\n{\n   Console.WriteLine(\"No more trains today\"); // @I\n}",
+      "wrong": [
+        {
+          "code": "int toMinutes(string time)\n{\n   return Convert.ToInt32(time.Substring(1, 2)) * 60 + Convert.ToInt32(time.Substring(4, 2));\n}\n\nint now = toMinutes(Console.ReadLine());\nint found = -1;\nint i = 0;\nwhile (found == -1 && i < departures.Length)\n{\n   int leaves = toMinutes(departures[i]);\n   if (leaves >= now)\n   {\n      found = i;\n      Console.WriteLine(\"Next train \" + departures[i] + \", in \" + (leaves - now) + \" minutes\");\n   }\n   i = i + 1;\n}\nif (found == -1)\n{\n   Console.WriteLine(\"No more trains today\");\n}",
+          "loses": [
+            "C",
+            "D"
+          ],
+          "mistake": "substring-from-1",
+          "why": "C# counts a string’s characters from 0, so the hours are `Substring(0, 2)`. From 1, `07:15` gives `7:`, which is not a number, and the program crashes."
+        },
+        {
+          "code": "int toMinutes(string time)\n{\n   return Convert.ToInt32(time.Substring(0, 2)) * 60 + Convert.ToInt32(time.Substring(3, 2));\n}\n\nint now = toMinutes(Console.ReadLine());\nint found = -1;\nint i = 0;\nwhile (found == -1 && i < departures.Length)\n{\n   int leaves = toMinutes(departures[i]);\n   if (leaves > now)\n   {\n      found = i;\n      Console.WriteLine(\"Next train \" + departures[i] + \", in \" + (leaves - now) + \" minutes\");\n   }\n   i = i + 1;\n}\nif (found == -1)\n{\n   Console.WriteLine(\"No more trains today\");\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "A train leaving at exactly the time now is still there to catch: “at or after” is `>=`. With `>` it is skipped for the one after."
+        },
+        {
+          "code": "int toMinutes(string time)\n{\n   return Convert.ToInt32(time.Substring(0, 2)) * 60 + Convert.ToInt32(time.Substring(3, 2));\n}\n\nint now = toMinutes(Console.ReadLine());\nbool found = false;\nfor (int i = 0; i < departures.Length; i++)\n{\n   int leaves = toMinutes(departures[i]);\n   if (leaves >= now)\n   {\n      found = true;\n      Console.WriteLine(\"Next train \" + departures[i] + \", in \" + (leaves - now) + \" minutes\");\n   }\n}\nif (!found)\n{\n   Console.WriteLine(\"No more trains today\");\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "The search never stops, so every later train is printed as the “next” one. Stop at the first, or only output when nothing has been found yet."
+        }
+      ],
+      "mistakes": [
+        "substring-from-1",
+        "boundary",
+        "output-placement",
+        "out-of-range"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "top-scorer",
+      "title": "Goals per game",
+      "kind": "records",
+      "also": [
+        "arrays"
+      ],
+      "marks": 9,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.3",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.7",
+        "1.4"
+      ],
+      "scenario": "A football club keeps a record for each player: their name, the goals they have scored and the games they have played. The best scorer is the one with the most goals per game. A player who has not played yet has no goals-per-game figure at all.",
+      "record": "struct Player\n{\n   public string name;\n   public int goals;\n   public int games;\n\n   public Player(string n, int gl, int gm)\n   {\n      this.name = n;\n      this.goals = gl;\n      this.games = gm;\n   }\n}",
+      "values": [
+        {
+          "name": "players",
+          "type": "Player[]",
+          "about": "The club’s players, each a `Player` record. Any number of players."
+        }
+      ],
+      "requirements": [
+        "find the player with the most goals per game, leaving out anyone who has played no games; if two share it, the first of them",
+        "output their name and goals per game, rounded to 2 decimal places with `Math.Round(x, 2)`, in the form `Best: Ana, 1.75 goals a game`",
+        "if nobody has played a game, output `No games played`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a loop over every record, using `players.Length`, never past the last."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for leaving out a player with 0 games before dividing."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for goals divided by games as a `double`, so the decimals are kept."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for keeping the best so far, started from the first player who has played (not from 0), and replacing it only on a higher figure."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the name and the rounded figure in the form asked for."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for `No games played` only when no player has played."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for using the fields of the same record, `players[i].goals` and `players[i].games`."
+          }
+        ],
+        "cap": 8
+      },
+      "hints": [
+        "Keep the position of the best player, starting at -1 for “none yet”. A player who has played replaces it if there is none yet, or if their figure is higher. After the loop, -1 still means nobody played.",
+        "int best = -1;\ndouble bestRate = 0;\nfor (int i = 0; i < players.Length; i++)\n{\n   if (players[i].games ___ 0)\n   {\n      double rate = ___;\n      if (best == -1 || rate ___ bestRate)\n      {\n         best = i;\n         bestRate = rate;\n      }\n   }\n}\nif (best == -1)\n{\n   Console.WriteLine(\"No games played\");\n}\nelse\n{\n   Console.WriteLine(\"Best: \" + ___ + \", \" + Math.Round(bestRate, 2) + \" goals a game\");\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "Best: Ana, 1.75 goals a game"
+          ],
+          "values": {
+            "players": "{ new Player(\"Ana\", 7, 4), new Player(\"Ben\", 3, 2) }"
+          }
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "Best: Cy, 3 goals a game"
+          ],
+          "values": {
+            "players": "{ new Player(\"Ana\", 7, 4), new Player(\"Ben\", 9, 6), new Player(\"Cy\", 3, 1) }"
+          },
+          "note": "the most goals is not the most per game"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Best: Eli, 0.67 goals a game"
+          ],
+          "values": {
+            "players": "{ new Player(\"Dev\", 5, 0), new Player(\"Eli\", 2, 3) }"
+          },
+          "note": "Dev has played no games"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "No games played"
+          ],
+          "values": {
+            "players": "{ new Player(\"Fay\", 0, 0) }"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Best: Gus, 2 goals a game"
+          ],
+          "values": {
+            "players": "{ new Player(\"Gus\", 4, 2), new Player(\"Hal\", 6, 3) }"
+          },
+          "note": "a tie: the first"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Best: Ivy, 0 goals a game"
+          ],
+          "values": {
+            "players": "{ new Player(\"Ivy\", 0, 5), new Player(\"Jo\", 0, 2) }"
+          },
+          "note": "nobody has scored"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Best: Lee, 0 goals a game"
+          ],
+          "values": {
+            "players": "{ new Player(\"Kim\", 3, 0), new Player(\"Lee\", 0, 4) }"
+          },
+          "note": "the first player has not played; the only one who has, has not scored"
+        }
+      ],
+      "model": "int best = -1;\ndouble bestRate = 0;\nfor (int i = 0; i < players.Length; i++) // @B,C\n{\n   if (players[i].games > 0) // @D\n   {\n      double rate = Convert.ToDouble(players[i].goals) / players[i].games; // @E,I\n      if (best == -1 || rate > bestRate) // @F\n      {\n         best = i; // @F\n         bestRate = rate; // @F\n      }\n   }\n}\nif (best == -1) // @H\n{\n   Console.WriteLine(\"No games played\"); // @H\n}\nelse\n{\n   Console.WriteLine(\"Best: \" + players[best].name + \", \" + Math.Round(bestRate, 2) + \" goals a game\"); // @G\n}",
+      "wrong": [
+        {
+          "code": "int best = -1;\ndouble bestRate = 0;\nfor (int i = 0; i < players.Length; i++)\n{\n   if (players[i].games > 0)\n   {\n      double rate = players[i].goals / players[i].games;\n      if (best == -1 || rate > bestRate)\n      {\n         best = i;\n         bestRate = rate;\n      }\n   }\n}\nif (best == -1)\n{\n   Console.WriteLine(\"No games played\");\n}\nelse\n{\n   Console.WriteLine(\"Best: \" + players[best].name + \", \" + Math.Round(bestRate, 2) + \" goals a game\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "whole-division",
+          "why": "Both fields are `int`s, so 7 / 4 is 1 before it is put in the `double`. Convert one of them first, or the figures tie and the wrong player can win."
+        },
+        {
+          "code": "int best = -1;\ndouble bestRate = 0;\nfor (int i = 0; i < players.Length; i++)\n{\n   double rate = Convert.ToDouble(players[i].goals) / players[i].games;\n   if (best == -1 || rate > bestRate)\n   {\n      best = i;\n      bestRate = rate;\n   }\n}\nif (best == -1)\n{\n   Console.WriteLine(\"No games played\");\n}\nelse\n{\n   Console.WriteLine(\"Best: \" + players[best].name + \", \" + Math.Round(bestRate, 2) + \" goals a game\");\n}",
+          "loses": [
+            "D",
+            "H"
+          ],
+          "mistake": "missed-requirement",
+          "why": "5 goals in 0 games is a division by 0. With a `double` C# does not crash but gives infinity, so a player who has never played comes out best. Leave them out before dividing."
+        },
+        {
+          "code": "int best = 0;\ndouble bestRate = 0;\nbool played = false;\nfor (int i = 0; i < players.Length; i++)\n{\n   if (players[i].games > 0)\n   {\n      played = true;\n      double rate = Convert.ToDouble(players[i].goals) / players[i].games;\n      if (rate > bestRate)\n      {\n         best = i;\n         bestRate = rate;\n      }\n   }\n}\nif (!played)\n{\n   Console.WriteLine(\"No games played\");\n}\nelse\n{\n   Console.WriteLine(\"Best: \" + players[best].name + \", \" + Math.Round(bestRate, 2) + \" goals a game\");\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "start-at-zero",
+          "why": "Starting with player 0 and a best of 0 goes wrong when nobody who has played has scored: nothing beats 0, so player 0 stays best even though Kim has played no games. Start from the first player who has played, as `best == -1` does."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "missed-requirement",
+        "start-at-zero",
+        "record-field"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "delivery-drone",
+      "title": "The delivery drone",
+      "kind": "random",
+      "also": [
+        "repeat"
+      ],
+      "marks": 8,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.9",
+        "3.2.2",
+        "3.2.5"
+      ],
+      "topics": [
+        "data-types-and-operators",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.10",
+        "1.6"
+      ],
+      "scenario": "A delivery drone starts with its battery at 100%. Each delivery uses a random amount of battery, from 5% to 15% inclusive. Before setting off on a delivery the drone checks itself: if its battery is below 25% it goes back to base, and it never makes more than 8 deliveries on one trip. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "start with the battery at 100 and no deliveries made",
+        "repeat until the battery is below 25 or 8 deliveries have been made: each delivery uses a random amount from 5 to 15 inclusive; take it off the battery and output what is left, in the form `Battery 88`",
+        "then output `Back to base after 6 deliveries`, with the number made."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a loop that goes on while the battery is 25 or more and fewer than 8 deliveries have been made, both tested before each delivery."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for `rGen.Next(5, 16)`, once for each delivery."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for taking the amount off the battery."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for counting the deliveries."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting the battery after each delivery, in the form asked for."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for the final message, with the number of deliveries, once, after the loop."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "Two reasons to stop means two reasons to go on, joined with `&&`: the battery is 25 or more, *and* fewer than 8 deliveries. 5 to 15 inclusive is `rGen.Next(5, 16)`.",
+        "int battery = 100;\nint deliveries = 0;\nwhile (battery ___ 25 ___ deliveries < 8)\n{\n   int used = rGen.Next(___, ___);\n   battery = ___;\n   deliveries = deliveries + 1;\n   Console.WriteLine(\"Battery \" + battery);\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Battery 85",
+            "Battery 70",
+            "Battery 55",
+            "Battery 40",
+            "Battery 25",
+            "Battery 10",
+            "Back to base after 6 deliveries"
+          ],
+          "note": "25 is not below 25, so it sets off once more",
+          "random": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Battery 95",
+            "Battery 90",
+            "Battery 85",
+            "Battery 80",
+            "Battery 75",
+            "Battery 70",
+            "Battery 65",
+            "Battery 60",
+            "Back to base after 8 deliveries"
+          ],
+          "note": "8 deliveries, battery to spare",
+          "random": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Battery 85",
+            "Battery 70",
+            "Battery 55",
+            "Battery 40",
+            "Battery 29",
+            "Battery 24",
+            "Back to base after 6 deliveries"
+          ],
+          "note": "24 is below 25",
+          "random": [
+            15,
+            15,
+            15,
+            15,
+            11,
+            5
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "Battery 88",
+            "Battery 79",
+            "Battery 64",
+            "Battery 58",
+            "Battery 45",
+            "Battery 38",
+            "Battery 27",
+            "Battery 13",
+            "Back to base after 8 deliveries"
+          ],
+          "note": "both reasons at once",
+          "random": [
+            12,
+            9,
+            15,
+            6,
+            13,
+            7,
+            11,
+            14
+          ]
+        }
+      ],
+      "model": "int battery = 100;\nint deliveries = 0;\nwhile (battery >= 25 && deliveries < 8) // @B,C\n{\n   int used = rGen.Next(5, 16); // @D\n   battery = battery - used; // @E\n   deliveries = deliveries + 1; // @F\n   Console.WriteLine(\"Battery \" + battery); // @G\n}\nConsole.WriteLine(\"Back to base after \" + deliveries + \" deliveries\"); // @H",
+      "wrong": [
+        {
+          "code": "int battery = 100;\nint deliveries = 0;\nwhile (battery >= 25 || deliveries < 8)\n{\n   int used = rGen.Next(5, 16);\n   battery = battery - used;\n   deliveries = deliveries + 1;\n   Console.WriteLine(\"Battery \" + battery);\n}\nConsole.WriteLine(\"Back to base after \" + deliveries + \" deliveries\");",
+          "loses": [
+            "C"
+          ],
+          "mistake": "and-or",
+          "why": "With `||` the drone keeps going while *either* is true: after 8 deliveries it still sets off whenever the battery is 25 or more. Both have to be true to go on, so `&&`."
+        },
+        {
+          "code": "int battery = 100;\nint deliveries = 0;\nwhile (battery > 25 && deliveries < 8)\n{\n   int used = rGen.Next(5, 16);\n   battery = battery - used;\n   deliveries = deliveries + 1;\n   Console.WriteLine(\"Battery \" + battery);\n}\nConsole.WriteLine(\"Back to base after \" + deliveries + \" deliveries\");",
+          "loses": [
+            "C"
+          ],
+          "mistake": "boundary",
+          "why": "It goes back only when the battery is *below* 25, so at exactly 25 it still sets off: `>= 25`. With `> 25` it turns back one delivery early."
+        },
+        {
+          "code": "int battery = 100;\nint deliveries = 0;\nwhile (battery >= 25 && deliveries < 8)\n{\n   int used = rGen.Next(5, 15);\n   battery = battery - used;\n   deliveries = deliveries + 1;\n   Console.WriteLine(\"Battery \" + battery);\n}\nConsole.WriteLine(\"Back to base after \" + deliveries + \" deliveries\");",
+          "loses": [
+            "D"
+          ],
+          "mistake": "random-bounds",
+          "why": "`rGen.Next(5, 15)` stops at 14, so a delivery never uses the full 15%. The second number is one past the largest: `rGen.Next(5, 16)`."
+        }
+      ],
+      "mistakes": [
+        "and-or",
+        "boundary",
+        "random-bounds",
+        "output-placement"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "robot-vacuum",
+      "title": "The robot vacuum",
+      "kind": "grids",
+      "also": [
+        "repeat",
+        "strings"
+      ],
+      "marks": 11,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.5",
+        "3.2.11"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.7",
+        "1.6"
+      ],
+      "scenario": "A robot vacuum cleans a room kept as a two-dimensional array of characters: `.` is floor and `#` is furniture. The robot starts in row 0, column 0, which is always floor. Row 0 is the top of the room and column 0 its left side.",
+      "values": [
+        {
+          "name": "room",
+          "type": "char[,]",
+          "about": "The room: `room[r, c]` is `.` or `#`. Any size, at least one square."
+        }
+      ],
+      "requirements": [
+        "clean the starting square by putting `c` in it",
+        "get moves from the user, one at a time, until they enter `Q`: `U` moves up a row, `D` down a row, `L` left a column and `R` right a column",
+        "if a move would take the robot out of the room or onto furniture, output `Blocked` and leave it where it is; otherwise move it and put `c` in the square it moves to",
+        "after `Q`, output how many different squares were cleaned, in the form `Cleaned 5`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for marking the starting square cleaned."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for getting a new move each time round, and stopping at `Q` without treating it as a move."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for working out the new row or column for each of `U`, `D`, `L` and `R`."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for checking the new square is inside the room, using `GetLength(0)` and `GetLength(1)`, before it is read."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for checking the new square is not furniture."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting `Blocked` and not moving when either check fails."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for moving the robot and putting `c` in its new square otherwise."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for counting each cleaned square once, however often the robot crosses it."
+          },
+          {
+            "letter": "K",
+            "text": "Mark K for outputting the count once, after `Q`, in the form asked for."
+          }
+        ],
+        "cap": 10
+      },
+      "hints": [
+        "Work out where a move *would* go in two new variables first, then check that square: inside the room, then not `#`. Only then move. Squares crossed twice count once, so count the `c`s in the grid at the end rather than counting moves.",
+        "int row = 0;\nint column = 0;\nroom[0, 0] = 'c';\nstring move = Console.ReadLine();\nwhile (move != \"Q\")\n{\n   int newRow = row;\n   int newColumn = column;\n   if (move == \"U\")\n   {\n      newRow = row - 1;\n   }\n   ___\n   if (newRow < 0 || newRow >= ___ || newColumn < 0 || newColumn >= ___)\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else if (room[newRow, newColumn] == ___)\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else\n   {\n      ___\n   }\n   move = Console.ReadLine();\n}\n___"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "R",
+            "R",
+            "D",
+            "L",
+            "D",
+            "D",
+            "R",
+            "R",
+            "U",
+            "Q"
+          ],
+          "output": [
+            "Blocked",
+            "Blocked",
+            "Cleaned 7"
+          ],
+          "values": {
+            "room": "{{'.', '.', '#'}, {'.', '#', '.'}, {'.', '.', '.'}}"
+          },
+          "note": "furniture to the right, then below"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "U",
+            "L",
+            "Q"
+          ],
+          "output": [
+            "Blocked",
+            "Blocked",
+            "Cleaned 1"
+          ],
+          "values": {
+            "room": "{{'.', '.', '#'}, {'.', '#', '.'}, {'.', '.', '.'}}"
+          },
+          "note": "off the top, off the left"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Q"
+          ],
+          "output": [
+            "Cleaned 1"
+          ],
+          "values": {
+            "room": "{{'.', '.', '#'}, {'.', '#', '.'}, {'.', '.', '.'}}"
+          },
+          "note": "no moves: only the start"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "R",
+            "L",
+            "R",
+            "L",
+            "Q"
+          ],
+          "output": [
+            "Cleaned 2"
+          ],
+          "values": {
+            "room": "{{'.', '.', '#'}, {'.', '#', '.'}, {'.', '.', '.'}}"
+          },
+          "note": "the same squares twice count once"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "D",
+            "D",
+            "D",
+            "Q"
+          ],
+          "output": [
+            "Blocked",
+            "Cleaned 3"
+          ],
+          "values": {
+            "room": "{{'.', '.', '#'}, {'.', '#', '.'}, {'.', '.', '.'}}"
+          },
+          "note": "off the bottom"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "R",
+            "R",
+            "R",
+            "R",
+            "Q"
+          ],
+          "output": [
+            "Blocked",
+            "Cleaned 4"
+          ],
+          "values": {
+            "room": "{{'.', '.', '.', '.'}}"
+          },
+          "note": "one row: off the right end"
+        }
+      ],
+      "model": "int row = 0;\nint column = 0;\nroom[0, 0] = 'c'; // @C\nstring move = Console.ReadLine(); // @D\nwhile (move != \"Q\") // @B,D\n{\n   int newRow = row;\n   int newColumn = column;\n   if (move == \"U\") // @E\n   {\n      newRow = row - 1; // @E\n   }\n   else if (move == \"D\") // @E\n   {\n      newRow = row + 1; // @E\n   }\n   else if (move == \"L\") // @E\n   {\n      newColumn = column - 1; // @E\n   }\n   else if (move == \"R\") // @E\n   {\n      newColumn = column + 1; // @E\n   }\n   if (newRow < 0 || newRow >= room.GetLength(0) || newColumn < 0 || newColumn >= room.GetLength(1)) // @F\n   {\n      Console.WriteLine(\"Blocked\"); // @H\n   }\n   else if (room[newRow, newColumn] == '#') // @G\n   {\n      Console.WriteLine(\"Blocked\"); // @H\n   }\n   else\n   {\n      row = newRow; // @I\n      column = newColumn; // @I\n      room[row, column] = 'c'; // @I\n   }\n   move = Console.ReadLine(); // @D\n}\nint cleaned = 0;\nfor (int r = 0; r < room.GetLength(0); r++) // @J\n{\n   for (int c = 0; c < room.GetLength(1); c++) // @J\n   {\n      if (room[r, c] == 'c') // @J\n      {\n         cleaned = cleaned + 1; // @J\n      }\n   }\n}\nConsole.WriteLine(\"Cleaned \" + cleaned); // @K",
+      "wrong": [
+        {
+          "code": "int row = 0;\nint column = 0;\nroom[0, 0] = 'c';\nstring move = Console.ReadLine();\nwhile (move != \"Q\")\n{\n   int newRow = row;\n   int newColumn = column;\n   if (move == \"U\")\n   {\n      newRow = row - 1;\n   }\n   else if (move == \"D\")\n   {\n      newRow = row + 1;\n   }\n   else if (move == \"L\")\n   {\n      newColumn = column - 1;\n   }\n   else if (move == \"R\")\n   {\n      newColumn = column + 1;\n   }\n   if (room[newRow, newColumn] == '#')\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else\n   {\n      row = newRow;\n      column = newColumn;\n      room[row, column] = 'c';\n   }\n   move = Console.ReadLine();\n}\nint cleaned = 0;\nfor (int r = 0; r < room.GetLength(0); r++)\n{\n   for (int c = 0; c < room.GetLength(1); c++)\n   {\n      if (room[r, c] == 'c')\n      {\n         cleaned = cleaned + 1;\n      }\n   }\n}\nConsole.WriteLine(\"Cleaned \" + cleaned);",
+          "loses": [
+            "F",
+            "H"
+          ],
+          "mistake": "out-of-range",
+          "why": "Only the furniture is checked, so a move off the edge reads `room[-1, 0]` and the program crashes. Check the square is in the room first; `||` stops at the first true part, so the square is never read when it is outside."
+        },
+        {
+          "code": "int row = 0;\nint column = 0;\nint cleaned = 1;\nstring move = Console.ReadLine();\nwhile (move != \"Q\")\n{\n   int newRow = row;\n   int newColumn = column;\n   if (move == \"U\")\n   {\n      newRow = row - 1;\n   }\n   else if (move == \"D\")\n   {\n      newRow = row + 1;\n   }\n   else if (move == \"L\")\n   {\n      newColumn = column - 1;\n   }\n   else if (move == \"R\")\n   {\n      newColumn = column + 1;\n   }\n   if (newRow < 0 || newRow >= room.GetLength(0) || newColumn < 0 || newColumn >= room.GetLength(1))\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else if (room[newRow, newColumn] == '#')\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else\n   {\n      row = newRow;\n      column = newColumn;\n      cleaned = cleaned + 1;\n   }\n   move = Console.ReadLine();\n}\nConsole.WriteLine(\"Cleaned \" + cleaned);",
+          "loses": [
+            "C",
+            "I",
+            "J"
+          ],
+          "mistake": "missed-requirement",
+          "why": "This counts moves, not squares: going right, left, right and left cleans 2 squares, not 5. Marking each square with `c` and counting the `c`s at the end counts a square once, however often it is crossed."
+        },
+        {
+          "code": "int row = 0;\nint column = 0;\nroom[0, 0] = 'c';\nstring move = Console.ReadLine();\nwhile (move != \"Q\")\n{\n   int newRow = row;\n   int newColumn = column;\n   if (move == \"U\")\n   {\n      newRow = row - 1;\n   }\n   else if (move == \"D\")\n   {\n      newRow = row + 1;\n   }\n   else if (move == \"L\")\n   {\n      newColumn = column - 1;\n   }\n   else if (move == \"R\")\n   {\n      newColumn = column + 1;\n   }\n   if (newRow < 0 || newRow > room.GetLength(0) || newColumn < 0 || newColumn > room.GetLength(1))\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else if (room[newRow, newColumn] == '#')\n   {\n      Console.WriteLine(\"Blocked\");\n   }\n   else\n   {\n      row = newRow;\n      column = newColumn;\n      room[row, column] = 'c';\n   }\n   move = Console.ReadLine();\n}\nint cleaned = 0;\nfor (int r = 0; r < room.GetLength(0); r++)\n{\n   for (int c = 0; c < room.GetLength(1); c++)\n   {\n      if (room[r, c] == 'c')\n      {\n         cleaned = cleaned + 1;\n      }\n   }\n}\nConsole.WriteLine(\"Cleaned \" + cleaned);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "off-by-one",
+          "why": "A room 3 rows high has rows 0, 1 and 2, so row 3 is already outside: `newRow >= room.GetLength(0)`. With `>`, a move off the bottom or the right reads a row or column that is not there."
+        }
+      ],
+      "mistakes": [
+        "out-of-range",
+        "missed-requirement",
+        "off-by-one",
+        "or-not-tested"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "lift-journey",
+      "title": "The lift",
+      "kind": "subroutines",
+      "also": [
+        "repeat"
+      ],
+      "marks": 8,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.10",
+        "3.2.2",
+        "3.2.3"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.9",
+        "1.6"
+      ],
+      "scenario": "A lift serves floors 0 to 9 and starts at floor 0. People type in the floor they want, and the lift program uses a subroutine that is already written.",
+      "subroutines": [
+        {
+          "signature": "goTo(floor)",
+          "purpose": "Moves the lift to that floor and outputs `Floor` and the number, as in `Floor 5`. Returns nothing."
+        }
+      ],
+      "support": "void goTo(int floor)\n{\n   Console.WriteLine(\"Floor \" + floor);\n}",
+      "requirements": [
+        "get floor requests from the user until they enter -1, which is not a request",
+        "for a floor outside 0 to 9, output `No such floor`; for the floor the lift is already on, output `Already here`",
+        "otherwise, use `goTo` to move the lift, and add how many floors it moved, up or down, to a total",
+        "after -1, output the total in the form `Travelled 15 floors`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting a new request each time round, as an integer, and stopping at -1 without treating it as a floor."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for `No such floor` for a floor below 0 or above 9, and only then."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for `Already here` when the request is the floor the lift is on."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for calling `goTo` with the floor, on its own line since it returns nothing, only for a real move."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for adding the distance moved whichever way the lift goes (`Math.Abs`, or the larger take away the smaller), and keeping the new floor."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the total once, after the loop, in the form asked for."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "Keep the floor the lift is on in a variable. Going from 5 down to 2 is 3 floors, not -3: `Math.Abs(floor - current)` gives the distance either way. `goTo` gives nothing back, so it is a statement on its own.",
+        "int current = 0;\nint travelled = 0;\nint floor = Convert.ToInt32(Console.ReadLine());\nwhile (floor != -1)\n{\n   if (floor < 0 || floor ___ 9)\n   {\n      Console.WriteLine(\"No such floor\");\n   }\n   else if (___)\n   {\n      Console.WriteLine(\"Already here\");\n   }\n   else\n   {\n      ___\n      travelled = travelled + ___;\n      current = floor;\n   }\n   floor = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(\"Travelled \" + travelled + \" floors\");"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "5",
+            "2",
+            "9",
+            "-1"
+          ],
+          "output": [
+            "Floor 5",
+            "Floor 2",
+            "Floor 9",
+            "Travelled 15 floors"
+          ],
+          "note": "up 5, down 3, up 7"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0",
+            "-1"
+          ],
+          "output": [
+            "Already here",
+            "Travelled 0 floors"
+          ],
+          "note": "it starts on floor 0"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "-2",
+            "10",
+            "9",
+            "-1"
+          ],
+          "output": [
+            "No such floor",
+            "No such floor",
+            "Floor 9",
+            "Travelled 9 floors"
+          ],
+          "note": "-2 and 10 are not floors; 9 is the top"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "-1"
+          ],
+          "output": [
+            "Travelled 0 floors"
+          ],
+          "note": "no requests"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "3",
+            "3",
+            "0",
+            "-1"
+          ],
+          "output": [
+            "Floor 3",
+            "Already here",
+            "Floor 0",
+            "Travelled 6 floors"
+          ],
+          "note": "back down to 0"
+        }
+      ],
+      "model": "int current = 0;\nint travelled = 0;\nint floor = Convert.ToInt32(Console.ReadLine()); // @C\nwhile (floor != -1) // @B,C\n{\n   if (floor < 0 || floor > 9) // @D\n   {\n      Console.WriteLine(\"No such floor\"); // @D\n   }\n   else if (floor == current) // @E\n   {\n      Console.WriteLine(\"Already here\"); // @E\n   }\n   else\n   {\n      goTo(floor); // @F\n      travelled = travelled + Math.Abs(floor - current); // @G\n      current = floor; // @G\n   }\n   floor = Convert.ToInt32(Console.ReadLine()); // @C\n}\nConsole.WriteLine(\"Travelled \" + travelled + \" floors\"); // @H",
+      "wrong": [
+        {
+          "code": "int current = 0;\nint travelled = 0;\nint floor = Convert.ToInt32(Console.ReadLine());\nwhile (floor != -1)\n{\n   if (floor < 0 || floor > 9)\n   {\n      Console.WriteLine(\"No such floor\");\n   }\n   else if (floor == current)\n   {\n      Console.WriteLine(\"Already here\");\n   }\n   else\n   {\n      goTo(floor);\n      travelled = travelled + floor - current;\n      current = floor;\n   }\n   floor = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(\"Travelled \" + travelled + \" floors\");",
+          "loses": [
+            "G"
+          ],
+          "mistake": "missed-requirement",
+          "why": "Going down makes `floor - current` negative, so 5 floors up and 3 down adds up to 2. The task asks for floors moved “up or down”: a distance, which is never negative."
+        },
+        {
+          "code": "int current = 0;\nint travelled = 0;\nint floor = Convert.ToInt32(Console.ReadLine());\nwhile (floor != -1)\n{\n   if (floor < 0 || floor > 9)\n   {\n      Console.WriteLine(\"No such floor\");\n   }\n   else if (floor == current)\n   {\n      Console.WriteLine(\"Already here\");\n   }\n   else\n   {\n      current = goTo(floor);\n      travelled = travelled + Math.Abs(floor - current);\n   }\n   floor = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(\"Travelled \" + travelled + \" floors\");",
+          "loses": [
+            "F"
+          ],
+          "mistake": "given-not-used",
+          "compiles": false,
+          "why": "The table says `goTo` returns nothing, so there is no value to put in `current`: this does not compile. The examiner reports have seen the same with `solved = solved()`. Call it on its own line, and set the floor yourself."
+        },
+        {
+          "code": "int current = 0;\nint travelled = 0;\nint floor = Convert.ToInt32(Console.ReadLine());\nwhile (floor != -1)\n{\n   if (floor < 0 || floor > 10)\n   {\n      Console.WriteLine(\"No such floor\");\n   }\n   else if (floor == current)\n   {\n      Console.WriteLine(\"Already here\");\n   }\n   else\n   {\n      goTo(floor);\n      travelled = travelled + Math.Abs(floor - current);\n      current = floor;\n   }\n   floor = Convert.ToInt32(Console.ReadLine());\n}\nConsole.WriteLine(\"Travelled \" + travelled + \" floors\");",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "The top floor is 9, so 10 is already outside: `floor > 9`. With `> 10` the lift is sent to a floor that does not exist."
+        }
+      ],
+      "mistakes": [
+        "missed-requirement",
+        "given-not-used",
+        "boundary",
+        "no-convert"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "run-length",
+      "title": "Run-length encoding",
+      "kind": "strings",
+      "also": [
+        "subroutines",
+        "repeat"
+      ],
+      "marks": 10,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.8",
+        "3.2.10",
+        "3.2.2"
+      ],
+      "topics": [
+        "strings-and-file-handling",
+        "subroutines-procedures-and-functions",
+        "data-compression"
+      ],
+      "learn": [
+        "1.8",
+        "1.9"
+      ],
+      "scenario": "Run-length encoding is a way of compressing data: each run of the same character is stored as the character followed by how many times it repeats. So `aaabcc` becomes `a3b1c2`. It only saves space when the runs are long.",
+      "requirements": [
+        "includes a subroutine with the identifier `encode`, which takes a word of one or more letters and returns its run-length encoding",
+        "gets words from the user until they enter `END`",
+        "for each word, outputs its encoding, then `Shorter` if the encoding has fewer characters than the word, or otherwise `Not shorter`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using loops with selection inside them."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a subroutine called `encode` with a string parameter and a string return type."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a loop through the characters that never reads past the end."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting a run while each character is the same as the one before it."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for adding the character and its count to the result when a run ends, the last run included, and starting the count again."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for returning the result, not outputting it."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for getting a new word each time round and stopping at `END` without encoding it."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for calling `encode` with the word and outputting what it returns."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for comparing the two lengths with `<` and outputting `Shorter` or `Not shorter`."
+          }
+        ],
+        "cap": 9
+      },
+      "hints": [
+        "Compare each character with the one before it. While they match, add 1 to the count; when they do not, the run before has ended, so add its character and count to the result and start counting again. The last run ends at the end of the word, so it needs adding after the last character too.",
+        "string encode(string text)\n{\n   string result = \"\";\n   int count = 1;\n   for (int i = 1; i <= text.Length; i++)\n   {\n      if (i < text.Length && text[i] == ___)\n      {\n         count = count + 1;\n      }\n      else\n      {\n         result = result + text[i - 1] + ___;\n         count = ___;\n      }\n   }\n   return result;\n}\n\nstring word = Console.ReadLine();\nwhile (word != ___)\n{\n   string code = encode(word);\n   Console.WriteLine(code);\n   if (___)\n   {\n      Console.WriteLine(\"Shorter\");\n   }\n   else\n   {\n      Console.WriteLine(\"Not shorter\");\n   }\n   word = Console.ReadLine();\n}"
+      ],
+      "checks": [
+        {
+          "kind": "boundary",
+          "input": [
+            "aaabcc",
+            "END"
+          ],
+          "output": [
+            "a3b1c2",
+            "Not shorter"
+          ],
+          "note": "the same length is not shorter"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "zzzzzz",
+            "END"
+          ],
+          "output": [
+            "z6",
+            "Shorter"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "a",
+            "END"
+          ],
+          "output": [
+            "a1",
+            "Not shorter"
+          ],
+          "note": "one letter"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "END"
+          ],
+          "output": [],
+          "note": "no words"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "bookkeeper",
+            "abbbb",
+            "END"
+          ],
+          "output": [
+            "b1o2k2e2p1e1r1",
+            "Not shorter",
+            "a1b4",
+            "Shorter"
+          ],
+          "note": "two words; a run at the very end"
+        }
+      ],
+      "model": "string encode(string text) // @C\n{\n   string result = \"\";\n   int count = 1;\n   for (int i = 1; i <= text.Length; i++) // @B,D\n   {\n      if (i < text.Length && text[i] == text[i - 1]) // @D,E\n      {\n         count = count + 1; // @E\n      }\n      else\n      {\n         result = result + text[i - 1] + count; // @F\n         count = 1; // @F\n      }\n   }\n   return result; // @G\n}\n\nstring word = Console.ReadLine(); // @H\nwhile (word != \"END\") // @H\n{\n   string code = encode(word); // @I\n   Console.WriteLine(code); // @I\n   if (code.Length < word.Length) // @J\n   {\n      Console.WriteLine(\"Shorter\"); // @J\n   }\n   else\n   {\n      Console.WriteLine(\"Not shorter\"); // @J\n   }\n   word = Console.ReadLine(); // @H\n}",
+      "wrong": [
+        {
+          "code": "string encode(string text)\n{\n   string result = \"\";\n   int count = 1;\n   for (int i = 1; i < text.Length; i++)\n   {\n      if (text[i] == text[i - 1])\n      {\n         count = count + 1;\n      }\n      else\n      {\n         result = result + text[i - 1] + count;\n         count = 1;\n      }\n   }\n   return result;\n}\n\nstring word = Console.ReadLine();\nwhile (word != \"END\")\n{\n   string code = encode(word);\n   Console.WriteLine(code);\n   if (code.Length < word.Length)\n   {\n      Console.WriteLine(\"Shorter\");\n   }\n   else\n   {\n      Console.WriteLine(\"Not shorter\");\n   }\n   word = Console.ReadLine();\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "off-by-one",
+          "why": "A run is only added when a different character follows it, and nothing follows the last one: `aaabcc` comes out as `a3b1`. Add the last run after the loop, or let the loop go one further, as the model does."
+        },
+        {
+          "code": "string encode(string text)\n{\n   string result = \"\";\n   int count = 1;\n   for (int i = 1; i <= text.Length; i++)\n   {\n      if (i < text.Length && text[i] == text[i - 1])\n      {\n         count = count + 1;\n      }\n      else\n      {\n         result = result + (text[i - 1] + count);\n         count = 1;\n      }\n   }\n   return result;\n}\n\nstring word = Console.ReadLine();\nwhile (word != \"END\")\n{\n   string code = encode(word);\n   Console.WriteLine(code);\n   if (code.Length < word.Length)\n   {\n      Console.WriteLine(\"Shorter\");\n   }\n   else\n   {\n      Console.WriteLine(\"Not shorter\");\n   }\n   word = Console.ReadLine();\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "join",
+          "why": "The brackets add the character to the count *first*, and a `char` plus an `int` is a number: `a` is 97, so `a` and 3 give 100. Joined onto the string one at a time, left to right, each stays as it is."
+        },
+        {
+          "code": "string encode(string text)\n{\n   string result = \"\";\n   int count = 1;\n   for (int i = 1; i <= text.Length; i++)\n   {\n      if (i < text.Length && text[i] == text[i - 1])\n      {\n         count = count + 1;\n      }\n      else\n      {\n         result = result + text[i - 1] + count;\n         count = 1;\n      }\n   }\n   return result;\n}\n\nstring word = Console.ReadLine();\nwhile (word != \"END\")\n{\n   string code = encode(word);\n   Console.WriteLine(code);\n   if (code.Length <= word.Length)\n   {\n      Console.WriteLine(\"Shorter\");\n   }\n   else\n   {\n      Console.WriteLine(\"Not shorter\");\n   }\n   word = Console.ReadLine();\n}",
+          "loses": [
+            "J"
+          ],
+          "mistake": "boundary",
+          "why": "`a3b1c2` has as many characters as `aaabcc`, so it saves nothing: “fewer” is `<`. With `<=` an encoding of the same length is called shorter."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "join",
+        "boundary",
+        "output-vs-return",
+        "out-of-range"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "week-of-weather",
+      "title": "A week of weather",
+      "kind": "arrays",
+      "also": [
+        "repeat",
+        "tiers"
+      ],
+      "marks": 11,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.11",
+        "3.2.3",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "robust-and-secure-programming",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.7",
+        "1.6",
+        "1.4"
+      ],
+      "scenario": "A school weather club records the temperature at midday for 7 days, as whole numbers of °C. A reading must be from -30 to 45 inclusive; anything else is a mistake in typing it in.",
+      "requirements": [
+        "get 7 readings into an array, asking again for a reading until it is from -30 to 45 inclusive and outputting `Out of range` each time one is not",
+        "output the highest and the lowest readings, in the form `Highest 21` then `Lowest -3`",
+        "work out the mean of the 7 readings, with its decimals, and output how many days were above it, in the form `Days above the mean: 3`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for a count-controlled loop with an indefinite (validation) loop inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for an array that holds 7 integers."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for asking again, with `Out of range`, until a reading is from -30 to 45 inclusive."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for storing each valid reading in the next place in the array."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for starting the highest and the lowest at the first reading, not at 0."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for comparing every reading to update the highest and the lowest."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for outputting the highest and the lowest in the form asked for."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for the total, and the mean with its decimals."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for counting the readings strictly above the mean."
+          },
+          {
+            "letter": "K",
+            "text": "Mark K for outputting the count in the form asked for, after the counting loop."
+          }
+        ],
+        "cap": 10
+      },
+      "hints": [
+        "Three loops: one to fill the array (with a `while` inside it for each reading), one for the highest, lowest and total, and one to count the days above the mean, which is only known once the total is.",
+        "int[] temps = new int[7];\nfor (int day = 0; day < 7; day++)\n{\n   int t = Convert.ToInt32(Console.ReadLine());\n   while (___)\n   {\n      Console.WriteLine(\"Out of range\");\n      t = Convert.ToInt32(Console.ReadLine());\n   }\n   temps[day] = t;\n}\nint highest = ___;\nint lowest = ___;\nint total = 0;\nfor (int i = 0; i < 7; i++)\n{\n   ___\n}\nConsole.WriteLine(\"Highest \" + highest);\nConsole.WriteLine(\"Lowest \" + lowest);\ndouble mean = ___;\nint above = 0;\nfor (int i = 0; i < 7; i++)\n{\n   ___\n}\nConsole.WriteLine(\"Days above the mean: \" + above);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "12",
+            "15",
+            "9",
+            "20",
+            "18",
+            "11",
+            "13"
+          ],
+          "output": [
+            "Highest 20",
+            "Lowest 9",
+            "Days above the mean: 3"
+          ],
+          "note": "the mean is 14"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "-5",
+            "-3",
+            "-8",
+            "-1",
+            "-4",
+            "-6",
+            "-2"
+          ],
+          "output": [
+            "Highest -1",
+            "Lowest -8",
+            "Days above the mean: 4"
+          ],
+          "note": "all below 0; the mean is about -4.14, so -4 is above it"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "46",
+            "-31",
+            "45",
+            "-30",
+            "10",
+            "10",
+            "10",
+            "10",
+            "10"
+          ],
+          "output": [
+            "Out of range",
+            "Out of range",
+            "Highest 45",
+            "Lowest -30",
+            "Days above the mean: 6"
+          ],
+          "note": "46 and -31 are refused; 45 and -30 are allowed"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "7",
+            "7",
+            "7",
+            "7",
+            "7",
+            "7",
+            "7"
+          ],
+          "output": [
+            "Highest 7",
+            "Lowest 7",
+            "Days above the mean: 0"
+          ],
+          "note": "all the same: none above"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "50",
+            "60",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          "output": [
+            "Out of range",
+            "Out of range",
+            "Highest 26",
+            "Lowest 20",
+            "Days above the mean: 3"
+          ],
+          "note": "two mistakes in a row on the first day"
+        }
+      ],
+      "model": "int[] temps = new int[7]; // @C\nfor (int day = 0; day < 7; day++) // @B\n{\n   int t = Convert.ToInt32(Console.ReadLine());\n   while (t < -30 || t > 45) // @B,D\n   {\n      Console.WriteLine(\"Out of range\"); // @D\n      t = Convert.ToInt32(Console.ReadLine()); // @D\n   }\n   temps[day] = t; // @E\n}\nint highest = temps[0]; // @F\nint lowest = temps[0]; // @F\nint total = 0;\nfor (int i = 0; i < 7; i++) // @G\n{\n   if (temps[i] > highest) // @G\n   {\n      highest = temps[i]; // @G\n   }\n   if (temps[i] < lowest) // @G\n   {\n      lowest = temps[i]; // @G\n   }\n   total = total + temps[i]; // @I\n}\nConsole.WriteLine(\"Highest \" + highest); // @H\nConsole.WriteLine(\"Lowest \" + lowest); // @H\ndouble mean = Convert.ToDouble(total) / 7; // @I\nint above = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > mean) // @J\n   {\n      above = above + 1; // @J\n   }\n}\nConsole.WriteLine(\"Days above the mean: \" + above); // @K",
+      "wrong": [
+        {
+          "code": "int[] temps = new int[7];\nfor (int day = 0; day < 7; day++)\n{\n   int t = Convert.ToInt32(Console.ReadLine());\n   while (t < -30 || t > 45)\n   {\n      Console.WriteLine(\"Out of range\");\n      t = Convert.ToInt32(Console.ReadLine());\n   }\n   temps[day] = t;\n}\nint highest = temps[0];\nint lowest = temps[0];\nint total = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > highest)\n   {\n      highest = temps[i];\n   }\n   if (temps[i] < lowest)\n   {\n      lowest = temps[i];\n   }\n   total = total + temps[i];\n}\nConsole.WriteLine(\"Highest \" + highest);\nConsole.WriteLine(\"Lowest \" + lowest);\nint mean = total / 7;\nint above = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > mean)\n   {\n      above = above + 1;\n   }\n}\nConsole.WriteLine(\"Days above the mean: \" + above);",
+          "loses": [
+            "I"
+          ],
+          "mistake": "whole-division",
+          "why": "Whole-number division throws the decimals away, and C# rounds towards 0: a total of -29 gives a mean of -4, not -4.14, so a day at -4 is no longer above it. The task asks for the mean with its decimals."
+        },
+        {
+          "code": "int[] temps = new int[7];\nfor (int day = 0; day < 7; day++)\n{\n   int t = Convert.ToInt32(Console.ReadLine());\n   while (t < -30 || t > 45)\n   {\n      Console.WriteLine(\"Out of range\");\n      t = Convert.ToInt32(Console.ReadLine());\n   }\n   temps[day] = t;\n}\nint highest = 0;\nint lowest = 0;\nint total = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > highest)\n   {\n      highest = temps[i];\n   }\n   if (temps[i] < lowest)\n   {\n      lowest = temps[i];\n   }\n   total = total + temps[i];\n}\nConsole.WriteLine(\"Highest \" + highest);\nConsole.WriteLine(\"Lowest \" + lowest);\ndouble mean = Convert.ToDouble(total) / 7;\nint above = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > mean)\n   {\n      above = above + 1;\n   }\n}\nConsole.WriteLine(\"Days above the mean: \" + above);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "start-at-zero",
+          "why": "Started at 0, the highest stays 0 in a week below freezing and the lowest stays 0 in a warm week: neither is a reading at all. Start both at the first reading."
+        },
+        {
+          "code": "int[] temps = new int[7];\nfor (int day = 0; day < 7; day++)\n{\n   int t = Convert.ToInt32(Console.ReadLine());\n   if (t < -30 || t > 45)\n   {\n      Console.WriteLine(\"Out of range\");\n      t = Convert.ToInt32(Console.ReadLine());\n   }\n   temps[day] = t;\n}\nint highest = temps[0];\nint lowest = temps[0];\nint total = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > highest)\n   {\n      highest = temps[i];\n   }\n   if (temps[i] < lowest)\n   {\n      lowest = temps[i];\n   }\n   total = total + temps[i];\n}\nConsole.WriteLine(\"Highest \" + highest);\nConsole.WriteLine(\"Lowest \" + lowest);\ndouble mean = Convert.ToDouble(total) / 7;\nint above = 0;\nfor (int i = 0; i < 7; i++)\n{\n   if (temps[i] > mean)\n   {\n      above = above + 1;\n   }\n}\nConsole.WriteLine(\"Days above the mean: \" + above);",
+          "loses": [
+            "D"
+          ],
+          "mistake": "no-loop",
+          "why": "An `if` asks again only once, so a second mistake in a row is stored as a reading: 50 then 60 keeps 60. “Asking again until” needs a loop; the examiner reports call this the most common mistake."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "start-at-zero",
+        "no-loop",
+        "boundary",
+        "off-by-one"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "recipe-scaler",
+      "title": "Scale a recipe",
+      "kind": "records",
+      "also": [
+        "arrays",
+        "tiers"
+      ],
+      "marks": 8,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.3",
+        "3.2.7"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.7",
+        "1.4"
+      ],
+      "scenario": "A cooking app keeps each recipe as an array of records, one for each ingredient, giving the grams needed to feed 4 people. It scales the recipe for any number of people, in whole grams.",
+      "record": "struct Ingredient\n{\n   public string name;\n   public int grams;\n\n   public Ingredient(string n, int g)\n   {\n      this.name = n;\n      this.grams = g;\n   }\n}",
+      "values": [
+        {
+          "name": "recipe",
+          "type": "Ingredient[]",
+          "about": "The ingredients for 4 people, each an `Ingredient` record. Any number of ingredients, possibly none."
+        }
+      ],
+      "requirements": [
+        "get the number of people from the user; you can assume it is from 1 to 12",
+        "for each ingredient, work out the grams for that many people as a whole number: the grams times the people, divided by 4, using whole-number division",
+        "output each ingredient in the form `flour 375g`, or, if its amount comes to 0, in the form `salt a pinch`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting the number of people as an integer."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a loop over every record, using `recipe.Length`."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for multiplying by the people *before* dividing by 4."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for using the fields of each record, `recipe[i].grams` and `recipe[i].name`."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for `a pinch` when the amount is 0."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for the other ingredients in the form asked for."
+          }
+        ],
+        "cap": 7
+      },
+      "hints": [
+        "Each ingredient is a record, so its grams are `recipe[i].grams`. Whole-number division throws away the remainder each time it is used, so multiply first and divide once at the end.",
+        "int people = Convert.ToInt32(Console.ReadLine());\nfor (int i = 0; i < ___; i++)\n{\n   int amount = ___;\n   if (amount == 0)\n   {\n      Console.WriteLine(recipe[i].name + \" a pinch\");\n   }\n   else\n   {\n      Console.WriteLine(___);\n   }\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "6"
+          ],
+          "output": [
+            "flour 375g",
+            "sugar 150g",
+            "salt 1g"
+          ],
+          "values": {
+            "recipe": "{ new Ingredient(\"flour\", 250), new Ingredient(\"sugar\", 100), new Ingredient(\"salt\", 1) }"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "4"
+          ],
+          "output": [
+            "flour 250g",
+            "sugar 100g",
+            "salt 1g"
+          ],
+          "values": {
+            "recipe": "{ new Ingredient(\"flour\", 250), new Ingredient(\"sugar\", 100), new Ingredient(\"salt\", 1) }"
+          },
+          "note": "the recipe as written"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "1"
+          ],
+          "output": [
+            "flour 62g",
+            "sugar 25g",
+            "salt a pinch"
+          ],
+          "values": {
+            "recipe": "{ new Ingredient(\"flour\", 250), new Ingredient(\"sugar\", 100), new Ingredient(\"salt\", 1) }"
+          },
+          "note": "one person: 1 × 1 ÷ 4 is 0"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "12"
+          ],
+          "output": [
+            "flour 750g",
+            "sugar 300g",
+            "salt 3g"
+          ],
+          "values": {
+            "recipe": "{ new Ingredient(\"flour\", 250), new Ingredient(\"sugar\", 100), new Ingredient(\"salt\", 1) }"
+          },
+          "note": "the most people"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "2"
+          ],
+          "output": [
+            "yeast 3g"
+          ],
+          "values": {
+            "recipe": "{ new Ingredient(\"yeast\", 7) }"
+          },
+          "note": "7 × 2 ÷ 4 is 3, the 0.5 dropped"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "3"
+          ],
+          "output": [],
+          "values": {
+            "recipe": "{ }"
+          },
+          "note": "no ingredients"
+        }
+      ],
+      "model": "int people = Convert.ToInt32(Console.ReadLine()); // @C\nfor (int i = 0; i < recipe.Length; i++) // @B,D\n{\n   int amount = recipe[i].grams * people / 4; // @E,F\n   if (amount == 0) // @G\n   {\n      Console.WriteLine(recipe[i].name + \" a pinch\"); // @G\n   }\n   else\n   {\n      Console.WriteLine(recipe[i].name + \" \" + amount + \"g\"); // @H\n   }\n}",
+      "wrong": [
+        {
+          "code": "int people = Convert.ToInt32(Console.ReadLine());\nfor (int i = 0; i < recipe.Length; i++)\n{\n   int amount = recipe[i].grams / 4 * people;\n   if (amount == 0)\n   {\n      Console.WriteLine(recipe[i].name + \" a pinch\");\n   }\n   else\n   {\n      Console.WriteLine(recipe[i].name + \" \" + amount + \"g\");\n   }\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "whole-division",
+          "why": "Dividing first loses the remainder before it is multiplied: 250 / 4 is 62, and 62 × 6 is 372, not 375. Multiply first, so the remainder is only lost once."
+        },
+        {
+          "code": "int people = Convert.ToInt32(Console.ReadLine());\nfor (int i = 0; i < recipe.Length; i++)\n{\n   int amount = recipe[i] * people / 4;\n   if (amount == 0)\n   {\n      Console.WriteLine(recipe[i].name + \" a pinch\");\n   }\n   else\n   {\n      Console.WriteLine(recipe[i].name + \" \" + amount + \"g\");\n   }\n}",
+          "loses": [
+            "E",
+            "F"
+          ],
+          "mistake": "record-field",
+          "compiles": false,
+          "why": "`recipe[i]` is a whole record, name and grams together, and cannot be multiplied: this does not compile. Name the field, `recipe[i].grams`."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "record-field",
+        "out-of-range",
+        "missed-requirement"
+      ],
+      "rung": "final"
+    },
+    {
+      "id": "fishing-pond",
+      "title": "The fishing pond",
+      "kind": "grids",
+      "also": [
+        "random",
+        "subroutines"
+      ],
+      "marks": 10,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.9",
+        "3.2.10",
+        "3.2.5"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "data-types-and-operators",
+        "subroutines-procedures-and-functions"
+      ],
+      "learn": [
+        "1.7",
+        "1.10",
+        "1.9"
+      ],
+      "scenario": "In a fishing game the pond is a two-dimensional array: each square holds how many fish are in it. A cast lands on a random square and catches every fish there, leaving it empty. The player has 5 casts, but the game ends early if the pond is empty. `rGen.Next(a, b)` gives a random whole number from `a` up to one before `b`.",
+      "values": [
+        {
+          "name": "pond",
+          "type": "int[,]",
+          "about": "The fish in each square: `pond[r, c]` is row `r`, column `c`. Any size, at least one square."
+        }
+      ],
+      "given": "Random rGen = new Random();",
+      "requirements": [
+        "before each cast, check that there are still fish in the pond; the game ends when it is empty or 5 casts have been made",
+        "for each cast, pick a random row and a random column with `rGen.Next`, each from 0 to the last; output the fish caught there in the form `Caught 3`, and leave the square with 0",
+        "at the end, output the total caught in the form `Total 9`, then `Pond empty` if there are no fish left, or otherwise `Out of casts`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop, and nested loops to look at every square."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for adding up the fish in every square with nested loops using `GetLength(0)` and `GetLength(1)` (a subroutine earns it once)."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for a loop that goes on while there are fish left and fewer than 5 casts have been made, tested before each cast."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for `rGen.Next(0, pond.GetLength(0))` for the row and `rGen.Next(0, pond.GetLength(1))` for the column."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting the fish in that square and adding them to the total."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for setting the square to 0 after the catch."
+          },
+          {
+            "letter": "H",
+            "text": "Mark H for counting the casts."
+          },
+          {
+            "letter": "I",
+            "text": "Mark I for outputting the total once, after the loop."
+          },
+          {
+            "letter": "J",
+            "text": "Mark J for choosing `Pond empty` or `Out of casts` by whether fish are left, not by the number of casts."
+          }
+        ],
+        "cap": 9
+      },
+      "hints": [
+        "The pond is checked twice, before each cast and at the end, so a small subroutine that adds up every square saves writing the nested loops twice. The game goes on while there are fish *and* casts left.",
+        "int fishLeft(int[,] water)\n{\n   int fish = 0;\n   for (int r = 0; r < water.GetLength(0); r++)\n   {\n      for (int c = 0; c < water.GetLength(1); c++)\n      {\n         fish = ___;\n      }\n   }\n   return fish;\n}\n\nint casts = 0;\nint total = 0;\nwhile (fishLeft(pond) > 0 ___ casts < 5)\n{\n   int row = rGen.Next(0, ___);\n   int column = rGen.Next(0, ___);\n   ___\n   casts = casts + 1;\n}\nConsole.WriteLine(\"Total \" + total);\nif (___)\n{\n   Console.WriteLine(\"Pond empty\");\n}\nelse\n{\n   Console.WriteLine(\"Out of casts\");\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "Caught 3",
+            "Caught 4",
+            "Caught 0",
+            "Caught 2",
+            "Caught 0",
+            "Total 9",
+            "Out of casts"
+          ],
+          "values": {
+            "pond": "{{2, 0, 3}, {1, 4, 0}}"
+          },
+          "note": "a square fished twice gives 0 the second time",
+          "random": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Caught 2",
+            "Caught 3",
+            "Caught 1",
+            "Caught 4",
+            "Total 10",
+            "Pond empty"
+          ],
+          "values": {
+            "pond": "{{2, 0, 3}, {1, 4, 0}}"
+          },
+          "note": "empty after 4 casts: no fifth",
+          "random": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Caught 5",
+            "Total 5",
+            "Pond empty"
+          ],
+          "values": {
+            "pond": "{{5}}"
+          },
+          "note": "a pond of one square",
+          "random": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Total 0",
+            "Pond empty"
+          ],
+          "values": {
+            "pond": "{{0, 0}, {0, 0}}"
+          },
+          "note": "no fish at all: no casts",
+          "random": []
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Caught 1",
+            "Caught 1",
+            "Caught 0",
+            "Caught 1",
+            "Caught 1",
+            "Total 4",
+            "Pond empty"
+          ],
+          "values": {
+            "pond": "{{1, 1, 1, 1}}"
+          },
+          "note": "emptied by the last cast: the pond is empty, not out of casts",
+          "random": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0,
+            2
+          ]
+        }
+      ],
+      "model": "int fishLeft(int[,] water) // @C\n{\n   int fish = 0;\n   for (int r = 0; r < water.GetLength(0); r++) // @B,C\n   {\n      for (int c = 0; c < water.GetLength(1); c++) // @B,C\n      {\n         fish = fish + water[r, c]; // @C\n      }\n   }\n   return fish;\n}\n\nint casts = 0;\nint total = 0;\nwhile (fishLeft(pond) > 0 && casts < 5) // @B,D\n{\n   int row = rGen.Next(0, pond.GetLength(0)); // @E\n   int column = rGen.Next(0, pond.GetLength(1)); // @E\n   Console.WriteLine(\"Caught \" + pond[row, column]); // @F\n   total = total + pond[row, column]; // @F\n   pond[row, column] = 0; // @G\n   casts = casts + 1; // @H\n}\nConsole.WriteLine(\"Total \" + total); // @I\nif (fishLeft(pond) == 0) // @J\n{\n   Console.WriteLine(\"Pond empty\"); // @J\n}\nelse\n{\n   Console.WriteLine(\"Out of casts\"); // @J\n}",
+      "wrong": [
+        {
+          "code": "int fishLeft(int[,] water)\n{\n   int fish = 0;\n   for (int r = 0; r < water.GetLength(0); r++)\n   {\n      for (int c = 0; c < water.GetLength(1); c++)\n      {\n         fish = fish + water[r, c];\n      }\n   }\n   return fish;\n}\n\nint casts = 0;\nint total = 0;\nwhile (fishLeft(pond) > 0 && casts < 5)\n{\n   int row = rGen.Next(0, pond.GetLength(0) - 1);\n   int column = rGen.Next(0, pond.GetLength(1) - 1);\n   Console.WriteLine(\"Caught \" + pond[row, column]);\n   total = total + pond[row, column];\n   pond[row, column] = 0;\n   casts = casts + 1;\n}\nConsole.WriteLine(\"Total \" + total);\nif (fishLeft(pond) == 0)\n{\n   Console.WriteLine(\"Pond empty\");\n}\nelse\n{\n   Console.WriteLine(\"Out of casts\");\n}",
+          "loses": [
+            "E"
+          ],
+          "mistake": "random-bounds",
+          "why": "`rGen.Next(0, pond.GetLength(0) - 1)` stops one short of the last row, which can then never be fished. The second number is already one past the largest, so `rGen.Next(0, pond.GetLength(0))` covers every row."
+        },
+        {
+          "code": "int fishLeft(int[,] water)\n{\n   int fish = 0;\n   for (int r = 0; r < water.GetLength(0); r++)\n   {\n      for (int c = 0; c < water.GetLength(1); c++)\n      {\n         fish = fish + water[r, c];\n      }\n   }\n   return fish;\n}\n\nint casts = 0;\nint total = 0;\nwhile (fishLeft(pond) > 0 && casts < 5)\n{\n   int row = rGen.Next(0, pond.GetLength(0));\n   int column = rGen.Next(0, pond.GetLength(1));\n   Console.WriteLine(\"Caught \" + pond[row, column]);\n   total = total + pond[row, column];\n   pond[row, column] = 0;\n   casts = casts + 1;\n}\nConsole.WriteLine(\"Total \" + total);\nif (casts == 5)\n{\n   Console.WriteLine(\"Out of casts\");\n}\nelse\n{\n   Console.WriteLine(\"Pond empty\");\n}",
+          "loses": [
+            "J"
+          ],
+          "mistake": "missed-requirement",
+          "why": "The last cast can empty the pond, so 5 casts made does not mean fish are left. The message is about the pond, so test the pond."
+        },
+        {
+          "code": "int casts = 0;\nint total = 0;\nwhile (casts < 5)\n{\n   int row = rGen.Next(0, pond.GetLength(0));\n   int column = rGen.Next(0, pond.GetLength(1));\n   Console.WriteLine(\"Caught \" + pond[row, column]);\n   total = total + pond[row, column];\n   pond[row, column] = 0;\n   casts = casts + 1;\n}\nConsole.WriteLine(\"Total \" + total);\nConsole.WriteLine(\"Out of casts\");",
+          "loses": [
+            "C",
+            "D",
+            "J"
+          ],
+          "mistake": "missed-requirement",
+          "why": "This always casts 5 times, so an empty pond is fished on and on, and `Pond empty` is never said. The game has two ways to end, and the loop must test both."
+        }
+      ],
+      "mistakes": [
+        "random-bounds",
+        "missed-requirement",
+        "and-or",
+        "out-of-range"
+      ],
+      "rung": "final"
+    }
+  ]
+}

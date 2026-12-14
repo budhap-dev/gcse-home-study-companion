@@ -84,9 +84,9 @@ export const RUNG_INFO: Record<ProgrammingRung, { label: string; about: string }
 }
 
 /**
- * The mistakes AQA's examiner reports name, June 2022 to June 2025, then five the building
- * blocks practise (from `wrong-type` on): the slips behind them, rather than a line the
- * reports quote. While marking, the student ticks the ones they made, and a building block
+ * The mistakes AQA's examiner reports name, June 2022 to June 2025, then the slips the
+ * building blocks practise (from `wrong-type` on) rather than a line the reports quote, and
+ * `and-or`, which the 2025 mark scheme gives a mark for getting right. While marking, the student ticks the ones they made, and a building block
  * missed adds its own; the Programming page counts them across tasks.
  */
 export const MISTAKES = {
@@ -110,6 +110,7 @@ export const MISTAKES = {
   'whole-division': 'Two whole numbers divided when the answer needed its decimals, or / and % mixed up',
   'fixed-position': 'A position or length written into the code that should come from the data (Length, IndexOf)',
   'random-bounds': 'rGen.Next(1, 6) for 1 to 6: the second number itself never comes out',
+  'and-or': '&& and || mixed up, so a loop meant to stop on either of two things stops on one only, or never',
 } as const
 export type MistakeId = keyof typeof MISTAKES
 const MistakeId = z.enum(Object.keys(MISTAKES) as [MistakeId, ...MistakeId[]])
@@ -156,6 +157,8 @@ export const ProgrammingTask = z
     title: z.string().min(3),
     /** The kind of program, A to G. A building block is a piece of one, filed by its group instead. */
     kind: ProgrammingKind.optional(),
+    /** A final question mixes kinds, as the paper's last question does: `kind` is the main one, these the rest. */
+    also: z.array(ProgrammingKind).default([]),
     rung: ProgrammingRung,
     marks: z.number().int().min(1).max(12),
     band: GradeBand,
@@ -228,6 +231,8 @@ export const ProgrammingTask = z
       if ((c.call === undefined) !== (c.returns === undefined)) ctx.addIssue({ code: 'custom', message: `${t.id}: a row with a call needs what it returns, and only then` })
     }
     if (t.rung !== 'blocks' && !t.kind) ctx.addIssue({ code: 'custom', message: `${t.id}: an exam task needs its kind, A to G` })
+    if (t.rung === 'final' && (t.marks < 8 || t.also.length === 0 || t.also.includes(t.kind!))) ctx.addIssue({ code: 'custom', message: `${t.id}: a final question is 8 marks or more and mixes its kind with others` })
+    if (t.rung !== 'final' && t.also.length) ctx.addIssue({ code: 'custom', message: `${t.id}: only a final question mixes kinds` })
     // A block such as "print the area" has no limit, so no boundary to sit either side of.
     if (t.rung !== 'blocks' && !t.checks.some((c) => c.kind === 'boundary')) ctx.addIssue({ code: 'custom', message: `${t.id}: no boundary row` })
     if (t.given?.includes(ANSWER_SLOT) === false && t.given.includes('/*')) ctx.addIssue({ code: 'custom', message: `${t.id}: given code has a comment that is not the answer slot` })

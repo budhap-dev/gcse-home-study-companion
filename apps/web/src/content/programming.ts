@@ -9,10 +9,13 @@ const files = import.meta.glob('../../../../supabase/seed/programming/*.json', {
 const blockFiles = import.meta.glob('../../../../supabase/seed/programming/blocks/*.json', { eager: true, import: 'default' })
 const name = (path: string) => path.replace(/^.*\//, '').replace('.json', '')
 
-/** The exam-sized tasks, in kind order (A to G) and in their file's order within a kind. */
+/** Where a file's tasks go on the ladder: the kinds in order (A to G, then records), then the final questions. */
+const fileOrder = (file: string) => (file === 'final' ? PROGRAMMING_KINDS.length : PROGRAMMING_KINDS.indexOf(file as never))
+
+/** The exam-sized tasks, in kind order and in their file's order within a kind, then the final questions. */
 export const EXAM_TASKS: ProgrammingTask[] = Object.entries(files)
-  .map(([path, raw]) => ({ kind: name(path), tasks: ProgrammingFile.parse(raw).tasks }))
-  .sort((a, b) => PROGRAMMING_KINDS.indexOf(a.kind as never) - PROGRAMMING_KINDS.indexOf(b.kind as never))
+  .map(([path, raw]) => ({ file: name(path), tasks: ProgrammingFile.parse(raw).tasks }))
+  .sort((a, b) => fileOrder(a.file) - fileOrder(b.file))
   .flatMap((f) => f.tasks)
 
 /** The building blocks (box 2), group by group in the plan's order, each group in its file's order. */

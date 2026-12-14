@@ -1902,9 +1902,22 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
   - The hand-check table prints each typed or printed line on a line of its own, a long one
     carrying on indented: joined with ⏎, `Wrong, it is 144` wrapped on a phone and read as two
     lines. A grid, or an array of records, is given an item to a line.
-- [ ] **6. Final questions (12).** 8 to 11 marks, mixing kinds as the last question does. For
-  example, a game on a board using given subroutines, or a simulation with random numbers and a
-  loop that stops on either of two conditions.
+- [x] **6. Final questions (12).** Shipped 14 December 2026 (10.176.0): 8 to 11 marks, each
+  mixing two or three kinds as the paper's last question does, in a Final questions section
+  of their own after the eight kinds.
+  - **The twelve:** a parking meter (charge by part-blocks, then coins until paid), a trail
+    game to 30 with a given `shortcut` subroutine and 12 turns at most, each student's mean
+    from a `rowMean` subroutine and the top student, the next train from `HH:MM` times, the best scorer from records of goals and games,
+    a delivery drone that stops when its battery falls below 25% *or* after 8 deliveries, a robot
+    vacuum on a grid with furniture, a lift that calls a given `goTo`, run-length encoding, a
+    week of temperatures with validation, the mean and days above it, a recipe scaled with
+    whole-number division, and a fishing pond with random casts and a pond-counting subroutine.
+  - Four at grades 6–7 and eight at 8–9. Every row of each table runs on .NET; every wrong
+    answer fails a row or is refused by the compiler. A new mistake to tick: `&&` and `||`
+    mixed up in a loop that stops on either of two things.
+  - Scenarios were checked against the five C# Paper 1s, the last question of each included:
+    none of the bingo ticket, dice game to 21, row of cells with Xs, word game, go-kart braking
+    distance, tile puzzle, theme park, stock codes, films, books or runners is reused.
 - [ ] **7. Reading C# (40).** C# printed in the AQA teaching guide's style:
   - trace tables, including output inside a loop;
   - the output for a given input;

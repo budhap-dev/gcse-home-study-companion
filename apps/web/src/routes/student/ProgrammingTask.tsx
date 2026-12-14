@@ -66,7 +66,9 @@ export function ProgrammingTask() {
 function itemLabel(item: ProgrammingItem): string {
   const group = blockGroup(item.id)
   if (group) return `Building block · ${BLOCK_INFO[group].label}`
-  return !isBlockQuestion(item) && item.kind ? KIND_INFO[item.kind].label : ''
+  if (isBlockQuestion(item) || !item.kind) return ''
+  if (item.rung === 'final') return `Final question · ${[item.kind, ...item.also].map((k) => KIND_INFO[k].label.toLowerCase()).join(', ').replace(/^./, (c) => c.toUpperCase())}`
+  return KIND_INFO[item.kind].label
 }
 
 /** The next item on the ladder, for the button after marking. */
