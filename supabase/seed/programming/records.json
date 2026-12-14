@@ -1,0 +1,611 @@
+{
+  "tasks": [
+    {
+      "id": "late-buses",
+      "title": "Which buses are late?",
+      "kind": "records",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "language": "pseudo",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "flow-charts-and-pseudo-code"
+      ],
+      "learn": [],
+      "scenario": "A bus station keeps a record for each bus due this morning: its route and how many minutes late it is. The array `buses` holds five of these records. The paper asks records in AQA pseudo-code, so this one is answered in pseudo-code.",
+      "given": "RECORD Bus\n   route : String\n   minutesLate : Integer\nENDRECORD\nbuses ← [Bus('12', 0),\n         Bus('7A', 6),\n         Bus('31', 15),\n         Bus('7', 4),\n         Bus('X2', 10)]",
+      "requirements": [
+        "gets the user to enter a number of minutes",
+        "outputs the route of every bus that is at least that many minutes late, in the order they are in `buses`",
+        "then outputs how many buses that was."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the minutes and converting them with `STRING_TO_INT`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for a loop over every record in `buses`, from index 0 to the last, `LEN(buses) - 1`."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for comparing the field, `buses[i].minutesLate`, with the minutes using `≥`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting the `route` field of each late bus, and the count once, after the loop."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "A record’s field is the record, a dot and the field’s name: `buses[i].route`. The records are in an array, so loop through it as through any array, from 0 to `LEN(buses) - 1`.",
+        "limit ← STRING_TO_INT(USERINPUT)\ncount ← 0\nFOR i ← 0 TO ___\n   IF buses[i].___ ≥ limit THEN\n      OUTPUT ___\n      count ← count + 1\n   ENDIF\nENDFOR\nOUTPUT count"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "5"
+          ],
+          "output": [
+            "7A",
+            "31",
+            "X2",
+            "3"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10"
+          ],
+          "output": [
+            "31",
+            "X2",
+            "2"
+          ],
+          "note": "X2 is exactly 10 minutes late, so it counts"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "11"
+          ],
+          "output": [
+            "31",
+            "1"
+          ],
+          "note": "one more than X2"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "12",
+            "7A",
+            "31",
+            "7",
+            "X2",
+            "5"
+          ],
+          "note": "a bus on time is 0 minutes late"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "20"
+          ],
+          "output": [
+            "0"
+          ],
+          "note": "none that late"
+        }
+      ],
+      "model": "limit ← STRING_TO_INT(USERINPUT) // @A\ncount ← 0\nFOR i ← 0 TO LEN(buses) - 1 // @B\n   IF buses[i].minutesLate ≥ limit THEN // @C\n      OUTPUT buses[i].route // @D\n      count ← count + 1\n   ENDIF\nENDFOR\nOUTPUT count // @D",
+      "wrong": [
+        {
+          "code": "limit ← STRING_TO_INT(USERINPUT)\ncount ← 0\nFOR i ← 0 TO LEN(buses) - 1\n   IF buses[i].minutesLate > limit THEN\n      OUTPUT buses[i].route\n      count ← count + 1\n   ENDIF\nENDFOR\nOUTPUT count",
+          "loses": [
+            "C"
+          ],
+          "mistake": "boundary",
+          "why": "“At least 10 minutes late” includes 10, so it is `≥`. With `>` the X2, exactly 10 minutes late, is left out."
+        },
+        {
+          "code": "limit ← STRING_TO_INT(USERINPUT)\ncount ← 0\nFOR i ← 0 TO LEN(buses) - 1\n   IF buses[i] ≥ limit THEN\n      OUTPUT buses[i]\n      count ← count + 1\n   ENDIF\nENDFOR\nOUTPUT count",
+          "loses": [
+            "C",
+            "D"
+          ],
+          "mistake": "record-field",
+          "why": "`buses[i]` is the whole record, route and minutes together, and cannot be compared with a number. Name the field: `buses[i].minutesLate`. In 2024 only a third of students got full marks on the record question, and the commonest slip was writing B1 and B2 without their fields."
+        },
+        {
+          "code": "limit ← STRING_TO_INT(USERINPUT)\ncount ← 0\nFOR i ← 0 TO LEN(buses)\n   IF buses[i].minutesLate ≥ limit THEN\n      OUTPUT buses[i].route\n      count ← count + 1\n   ENDIF\nENDFOR\nOUTPUT count",
+          "loses": [
+            "B"
+          ],
+          "mistake": "out-of-range",
+          "why": "A pseudo-code `FOR` includes its last value, so `0 TO LEN(buses)` reaches index 5, one past the last bus. It is `LEN(buses) - 1`."
+        }
+      ],
+      "mistakes": [
+        "record-field",
+        "boundary",
+        "out-of-range",
+        "output-placement"
+      ]
+    },
+    {
+      "id": "locker-paid",
+      "title": "Pay for a locker",
+      "kind": "records",
+      "rung": "exam",
+      "marks": 5,
+      "band": "6-7",
+      "language": "pseudo",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "flow-charts-and-pseudo-code"
+      ],
+      "learn": [],
+      "scenario": "A school rents out lockers for the year. A record for each locker gives its number, whose it is and whether they have paid. The array `lockers` holds four of these records. The paper asks records in AQA pseudo-code, so this one is answered in pseudo-code.",
+      "given": "RECORD Locker\n   number : Integer\n   owner : String\n   paid : Boolean\nENDRECORD\nlockers ← [Locker(101, 'Asha', True),\n           Locker(102, 'Ben', False),\n           Locker(103, 'Chloe', False),\n           Locker(104, 'Dev', True)]",
+      "requirements": [
+        "gets the user to enter a locker number",
+        "if a record in `lockers` has that number, changes that record to show the locker is paid for, and outputs its owner",
+        "if no record has that number, outputs `No such locker`, once",
+        "then outputs how many lockers are paid for now."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for getting the number and converting it with `STRING_TO_INT`."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for a loop through every record, comparing its `number` field with the number entered."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for changing the field in the array, `lockers[i].paid ← True`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for outputting the `owner` field when the locker is found, and `No such locker` once, only when no record matched."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for counting the records whose `paid` field is `True`, after the change, and outputting the count."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "Change one field of the record where it is: `lockers[i].paid ← True`. Whether any locker matched is only known when the loop has finished, so keep a flag and output `No such locker` after it.",
+        "wanted ← STRING_TO_INT(USERINPUT)\nfound ← False\nFOR i ← 0 TO LEN(lockers) - 1\n   IF lockers[i].number = wanted THEN\n      ___\n      OUTPUT ___\n      found ← True\n   ENDIF\nENDFOR\nIF found = False THEN\n   OUTPUT 'No such locker'\nENDIF\npaidCount ← 0\nFOR i ← 0 TO LEN(lockers) - 1\n   IF ___ THEN\n      paidCount ← paidCount + 1\n   ENDIF\nENDFOR\nOUTPUT paidCount"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "102"
+          ],
+          "output": [
+            "Ben",
+            "3"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "101"
+          ],
+          "output": [
+            "Asha",
+            "2"
+          ],
+          "note": "already paid: still 2"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "104"
+          ],
+          "output": [
+            "Dev",
+            "2"
+          ],
+          "note": "the last locker"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "105"
+          ],
+          "output": [
+            "No such locker",
+            "2"
+          ],
+          "note": "one past the last number"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "100"
+          ],
+          "output": [
+            "No such locker",
+            "2"
+          ],
+          "note": "one before the first"
+        }
+      ],
+      "model": "wanted ← STRING_TO_INT(USERINPUT) // @A\nfound ← False\nFOR i ← 0 TO LEN(lockers) - 1 // @B\n   IF lockers[i].number = wanted THEN // @B\n      lockers[i].paid ← True // @C\n      OUTPUT lockers[i].owner // @D\n      found ← True\n   ENDIF\nENDFOR\nIF found = False THEN // @D\n   OUTPUT 'No such locker' // @D\nENDIF\npaidCount ← 0\nFOR i ← 0 TO LEN(lockers) - 1 // @E\n   IF lockers[i].paid = True THEN // @E\n      paidCount ← paidCount + 1 // @E\n   ENDIF\nENDFOR\nOUTPUT paidCount // @E",
+      "wrong": [
+        {
+          "code": "wanted ← STRING_TO_INT(USERINPUT)\nFOR i ← 0 TO LEN(lockers) - 1\n   IF lockers[i].number = wanted THEN\n      lockers[i].paid ← True\n      OUTPUT lockers[i].owner\n   ELSE\n      OUTPUT 'No such locker'\n   ENDIF\nENDFOR\npaidCount ← 0\nFOR i ← 0 TO LEN(lockers) - 1\n   IF lockers[i].paid = True THEN\n      paidCount ← paidCount + 1\n   ENDIF\nENDFOR\nOUTPUT paidCount",
+          "loses": [
+            "D"
+          ],
+          "mistake": "output-placement",
+          "why": "The `ELSE` runs for every locker that is not the one wanted, so locker 102 prints `No such locker` three times as well as `Ben`. Only after the whole loop is it known that none matched."
+        },
+        {
+          "code": "wanted ← STRING_TO_INT(USERINPUT)\nfound ← False\nFOR i ← 0 TO LEN(lockers) - 1\n   IF lockers[i].number = wanted THEN\n      paid ← True\n      OUTPUT lockers[i].owner\n      found ← True\n   ENDIF\nENDFOR\nIF found = False THEN\n   OUTPUT 'No such locker'\nENDIF\npaidCount ← 0\nFOR i ← 0 TO LEN(lockers) - 1\n   IF lockers[i].paid = True THEN\n      paidCount ← paidCount + 1\n   ENDIF\nENDFOR\nOUTPUT paidCount",
+          "loses": [
+            "C"
+          ],
+          "mistake": "record-field",
+          "why": "`paid ← True` sets a new variable called `paid`; the record does not change, so the count stays at 2. A field is changed through its record: `lockers[i].paid ← True`. In 2023, the first year records were asked, only 40% of students gained the marks on the record questions, an update like this one among them."
+        }
+      ],
+      "mistakes": [
+        "record-field",
+        "output-placement",
+        "out-of-range",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "song-length",
+      "title": "A song’s length",
+      "kind": "records",
+      "rung": "exam",
+      "marks": 5,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.6",
+        "3.2.3",
+        "3.2.7"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.3",
+        "1.4"
+      ],
+      "scenario": "A music app keeps a record for each song. A song’s length is stored in seconds, but the app shows it as minutes and seconds, as in `3:07`.",
+      "record": "struct Song\n{\n   public string title;\n   public string artist;\n   public int seconds;\n\n   public Song(string t, string a, int s)\n   {\n      this.title = t;\n      this.artist = a;\n      this.seconds = s;\n   }\n}",
+      "requirements": [
+        "gets the user to enter a song’s title, then its artist, then its length in seconds",
+        "makes a `Song` record from them, using the structure given",
+        "outputs, using the record’s fields, the title, ` by `, the artist and the length in brackets as minutes, a colon and two digits of seconds: for example `Glow by Kai Moss (3:07)`."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for converting the length to an integer; the title and artist stay as strings."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for making the record with `new Song(…)`, the three values in the order the structure gives."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for the minutes with whole-number division by 60, and the seconds with `% 60`."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for showing seconds below 10 with a 0 in front."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for one output built from the record’s fields, in the form asked for."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "A record is made with `new` and the structure’s name, like a call: `new Song(title, artist, length)`. Then its fields are `song.title` and so on. 187 seconds is `187 / 60` = 3 minutes and `187 % 60` = 7 seconds, which has to show as `07`.",
+        "string title = Console.ReadLine();\nstring artist = Console.ReadLine();\nint length = Convert.ToInt32(Console.ReadLine());\nSong song = new Song(___, ___, ___);\nint minutes = song.seconds ___ 60;\nint seconds = song.seconds ___ 60;\nstring secondsText = seconds.ToString();\nif (seconds < 10)\n{\n   secondsText = ___;\n}\nConsole.WriteLine(song.title + ___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "Glow",
+            "Kai Moss",
+            "187"
+          ],
+          "output": [
+            "Glow by Kai Moss (3:07)"
+          ]
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Rain",
+            "The Tides",
+            "240"
+          ],
+          "output": [
+            "Rain by The Tides (4:00)"
+          ],
+          "note": "a whole number of minutes"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Spark",
+            "Lu",
+            "59"
+          ],
+          "output": [
+            "Spark by Lu (0:59)"
+          ],
+          "note": "under a minute"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "Tick",
+            "Ozzy Lane",
+            "70"
+          ],
+          "output": [
+            "Tick by Ozzy Lane (1:10)"
+          ],
+          "note": "10 seconds needs no extra 0"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "Echo",
+            "Mira",
+            "610"
+          ],
+          "output": [
+            "Echo by Mira (10:10)"
+          ]
+        }
+      ],
+      "model": "string title = Console.ReadLine();\nstring artist = Console.ReadLine();\nint length = Convert.ToInt32(Console.ReadLine()); // @A\nSong song = new Song(title, artist, length); // @B\nint minutes = song.seconds / 60; // @C\nint seconds = song.seconds % 60; // @C\nstring secondsText = seconds.ToString();\nif (seconds < 10) // @D\n{\n   secondsText = \"0\" + seconds; // @D\n}\nConsole.WriteLine(song.title + \" by \" + song.artist + \" (\" + minutes + \":\" + secondsText + \")\"); // @E",
+      "alternative": {
+        "code": "string title = Console.ReadLine();\nstring artist = Console.ReadLine();\nint length = Convert.ToInt32(Console.ReadLine());\nSong song = new Song(title, artist, length);\nConsole.WriteLine($\"{song.title} by {song.artist} ({song.seconds / 60}:{song.seconds % 60:00})\");",
+        "note": "`:00` after a number in `$\"…\"` shows it with at least two digits, so 7 comes out as `07`. Leave out the dollar sign and the braces are printed as they are."
+      },
+      "wrong": [
+        {
+          "code": "string title = Console.ReadLine();\nstring artist = Console.ReadLine();\nint length = Convert.ToInt32(Console.ReadLine());\nSong song = new Song(title, artist, length);\nint minutes = song.seconds / 60;\nint seconds = song.seconds % 60;\nConsole.WriteLine(song.title + \" by \" + song.artist + \" (\" + minutes + \":\" + seconds + \")\");",
+          "loses": [
+            "D"
+          ],
+          "mistake": "missed-requirement",
+          "why": "7 seconds prints as `3:7`, which reads as 3 minutes 70. The task asks for two digits of seconds, so a seconds value below 10 needs a 0 in front."
+        },
+        {
+          "code": "string title = Console.ReadLine();\nstring artist = Console.ReadLine();\nint length = Convert.ToInt32(Console.ReadLine());\nSong song = new Song(title, artist, length);\nint minutes = song.seconds % 60;\nint seconds = song.seconds / 60;\nstring secondsText = seconds.ToString();\nif (seconds < 10)\n{\n   secondsText = \"0\" + seconds;\n}\nConsole.WriteLine(song.title + \" by \" + song.artist + \" (\" + minutes + \":\" + secondsText + \")\");",
+          "loses": [
+            "C"
+          ],
+          "mistake": "whole-division",
+          "why": "`/ 60` counts the whole minutes and `% 60` gives the seconds left over. Swapped, 187 seconds shows as `7:03`."
+        },
+        {
+          "code": "string title = Console.ReadLine();\nstring artist = Console.ReadLine();\nint length = Console.ReadLine();\nSong song = new Song(title, artist, length);\nint minutes = song.seconds / 60;\nint seconds = song.seconds % 60;\nstring secondsText = seconds.ToString();\nif (seconds < 10)\n{\n   secondsText = \"0\" + seconds;\n}\nConsole.WriteLine(song.title + \" by \" + song.artist + \" (\" + minutes + \":\" + secondsText + \")\");",
+          "loses": [
+            "A"
+          ],
+          "mistake": "no-convert",
+          "compiles": false,
+          "why": "`Console.ReadLine()` gives text, and the record’s `seconds` field is an `int`, so this does not compile. AQA’s marking guidance lets it pass on paper, but a compiler never does: use `Convert.ToInt32`."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "no-convert",
+        "missed-requirement",
+        "record-field"
+      ]
+    },
+    {
+      "id": "reorder-stock",
+      "title": "What to reorder",
+      "kind": "records",
+      "rung": "exam",
+      "marks": 6,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.6",
+        "3.2.2",
+        "3.2.4"
+      ],
+      "topics": [
+        "arrays-and-records",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.7",
+        "1.6"
+      ],
+      "scenario": "A shop keeps a record for each item it sells: its code, how many are in stock, and its reorder level. When the stock falls to the reorder level or below, more must be ordered: enough to bring the stock up to twice the reorder level.",
+      "record": "struct Item\n{\n   public string code;\n   public int stock;\n   public int reorderAt;\n\n   public Item(string c, int s, int r)\n   {\n      this.code = c;\n      this.stock = s;\n      this.reorderAt = r;\n   }\n}",
+      "values": [
+        {
+          "name": "items",
+          "type": "Item[]",
+          "about": "The shop’s items, each an `Item` record. Any number of items, possibly none."
+        }
+      ],
+      "requirements": [
+        "output, for every item whose stock is at or below its reorder level, its code, ` order ` and how many to order, as in `P07 order 9`, in the order they are in `items`",
+        "output `Nothing to order` if no item needs ordering",
+        "work with any number of items."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using a loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a loop over every item, using `items.Length`, never past the last."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for comparing the `stock` and `reorderAt` fields of the same record with `<=`."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for working out twice the reorder level take away the stock, and outputting the code, ` order ` and that number."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for outputting `Nothing to order` once, after the loop, only when no item needed ordering."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "`items[i]` is a whole record, so name the field you want: `items[i].stock`. Whether anything needed ordering is only known after the loop, so keep a flag that the loop sets.",
+        "bool any = false;\nfor (int i = 0; i < ___; i++)\n{\n   if (items[i].___ <= items[i].___)\n   {\n      int amount = ___;\n      Console.WriteLine(items[i].code + \" order \" + amount);\n      any = true;\n   }\n}\nif (___)\n{\n   Console.WriteLine(\"Nothing to order\");\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "P07 order 9",
+            "P15 order 5"
+          ],
+          "values": {
+            "items": "{ new Item(\"P07\", 3, 6), new Item(\"P12\", 20, 5), new Item(\"P15\", 5, 5) }"
+          }
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Nothing to order"
+          ],
+          "values": {
+            "items": "{ new Item(\"A1\", 6, 5) }"
+          },
+          "note": "one above its reorder level"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "A1 order 5"
+          ],
+          "values": {
+            "items": "{ new Item(\"A1\", 5, 5) }"
+          },
+          "note": "exactly at its reorder level"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [
+            "B2 order 8",
+            "B3 order 7"
+          ],
+          "values": {
+            "items": "{ new Item(\"B2\", 0, 4), new Item(\"B3\", 1, 4) }"
+          },
+          "note": "none left of B2"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [
+            "Nothing to order"
+          ],
+          "values": {
+            "items": "{ }"
+          },
+          "note": "no items at all"
+        }
+      ],
+      "model": "bool any = false;\nfor (int i = 0; i < items.Length; i++) // @B,C\n{\n   if (items[i].stock <= items[i].reorderAt) // @D\n   {\n      int amount = 2 * items[i].reorderAt - items[i].stock; // @E\n      Console.WriteLine(items[i].code + \" order \" + amount); // @E\n      any = true; // @F\n   }\n}\nif (!any) // @F\n{\n   Console.WriteLine(\"Nothing to order\"); // @F\n}",
+      "alternative": {
+        "code": "int ordered = 0;\nforeach (Item item in items)\n{\n   if (item.stock <= item.reorderAt)\n   {\n      Console.WriteLine(item.code + \" order \" + (2 * item.reorderAt - item.stock));\n      ordered = ordered + 1;\n   }\n}\nif (ordered == 0)\n{\n   Console.WriteLine(\"Nothing to order\");\n}",
+        "note": "`foreach` gives each record in turn, and a count of the orders does the flag’s job. The brackets round the sum matter: without them, `+` joins `2 * item.reorderAt` to the text first, and taking the stock away from text does not compile."
+      },
+      "wrong": [
+        {
+          "code": "bool any = false;\nfor (int i = 0; i < items.Length; i++)\n{\n   if (items[i].stock < items[i].reorderAt)\n   {\n      int amount = 2 * items[i].reorderAt - items[i].stock;\n      Console.WriteLine(items[i].code + \" order \" + amount);\n      any = true;\n   }\n}\nif (!any)\n{\n   Console.WriteLine(\"Nothing to order\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "boundary",
+          "why": "“At or below” includes the reorder level itself, so it is `<=`. With `<` an item sitting exactly at its level is not reordered."
+        },
+        {
+          "code": "for (int i = 0; i < items.Length; i++)\n{\n   if (items[i].stock <= items[i].reorderAt)\n   {\n      int amount = 2 * items[i].reorderAt - items[i].stock;\n      Console.WriteLine(items[i].code + \" order \" + amount);\n   }\n   else\n   {\n      Console.WriteLine(\"Nothing to order\");\n   }\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "The `else` runs for every item that is well stocked, so a shop with one item to order also prints `Nothing to order`, and a shop with no items prints nothing at all. “Nothing” is only known after the loop."
+        },
+        {
+          "code": "bool any = false;\nfor (int i = 0; i < items.Length; i++)\n{\n   if (items[i] <= items[i].reorderAt)\n   {\n      int amount = 2 * items[i].reorderAt - items[i].stock;\n      Console.WriteLine(items[i].code + \" order \" + amount);\n      any = true;\n   }\n}\nif (!any)\n{\n   Console.WriteLine(\"Nothing to order\");\n}",
+          "loses": [
+            "D"
+          ],
+          "mistake": "record-field",
+          "compiles": false,
+          "why": "`items[i]` is the whole record, code, stock and level together, and C# will not compare it with a number. Name the field: `items[i].stock`."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "output-placement",
+        "record-field",
+        "out-of-range"
+      ]
+    }
+  ]
+}

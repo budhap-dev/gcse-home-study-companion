@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { mark } from './marking.ts'
-import { BLOCK_GROUPS, BlocksFile, GAP, gapFills, isBlockQuestion, MISTAKES, modelLines, optionCode, plainModel, PROGRAMMING_KINDS, PROGRAMMING_SUBJECT, ProgrammingFile, programmingScore, type ProgrammingQuestion, type ProgrammingTask } from './programming.ts'
+import { ANSWER_SLOT, BLOCK_GROUPS, BlocksFile, GAP, gapFills, isBlockQuestion, MISTAKES, modelLines, optionCode, plainModel, PROGRAMMING_KINDS, PROGRAMMING_SUBJECT, ProgrammingFile, programmingScore, type ProgrammingQuestion, type ProgrammingTask } from './programming.ts'
+import { run as runPseudo } from './generators/computer-science/pseudo.ts'
 import { specPoints } from './specPoints/index.ts'
 
 const DIR = new URL('../../../supabase/seed/programming/', import.meta.url)
@@ -160,6 +161,55 @@ describe('the building blocks', () => {
       return lengths[q.correct[0]!] === Math.max(...lengths) && lengths.filter((l) => l === Math.max(...lengths)).length === 1
     })
     expect(longest.length / mcqs.length).toBeLessThanOrEqual(0.4)
+  })
+})
+
+/**
+ * Records are asked in pseudo-code on the paper, so those tasks are answered in it, and .NET
+ * cannot run them: the pack's own interpreter does, as check-programming.mjs runs the C# ones.
+ */
+describe('the pseudo-code tasks', () => {
+  const pseudo = tasks.filter((t) => t.language === 'pseudo')
+  const program = (t: ProgrammingTask, answer: string) => (t.given ? (t.given.includes(ANSWER_SLOT) ? t.given.replace(ANSWER_SLOT, answer) : `${t.given}\n${answer}`) : answer)
+  const attempt = (t: ProgrammingTask, answer: string, input: string[]) => {
+    try {
+      return runPseudo(program(t, answer), { inputs: input }).lines
+    } catch (e) {
+      return `fails: ${(e as Error).message}`
+    }
+  }
+
+  it('are the records tasks the paper asks in pseudo-code', () => {
+    expect(pseudo.length).toBeGreaterThanOrEqual(2)
+    for (const t of pseudo) expect(t.kind, t.id).toBe('records')
+  })
+
+  it('give every row of the table with the model answer, and the other way', () => {
+    for (const t of pseudo) {
+      for (const [what, code] of [['model', plainModel(t.model)], ['alternative', t.alternative?.code]] as const) {
+        if (!code) continue
+        for (const row of t.checks) expect(attempt(t, code, row.input), `${t.id} ${what}, input ${JSON.stringify(row.input)}`).toEqual(row.output)
+      }
+    }
+  })
+
+  it('go wrong on at least one row with each common wrong answer', () => {
+    for (const t of pseudo) {
+      t.wrong.forEach((w, i) => {
+        const fails = t.checks.some((row) => JSON.stringify(attempt(t, w.code, row.input)) !== JSON.stringify(row.output))
+        expect(fails, `${t.id} wrong ${i + 1} gives every row`).toBe(true)
+      })
+    }
+  })
+
+  it('offer no mistake that only C# can make', () => {
+    for (const t of pseudo) for (const m of t.mistakes) expect(['no-convert', 'output-keyword', 'join', 'wrong-type'], `${t.id}: ${m}`).not.toContain(m)
+  })
+
+  it('read the whole of what they type: every row uses every input line', () => {
+    for (const t of pseudo) {
+      for (const row of t.checks) expect(runPseudo(program(t, plainModel(t.model)), { inputs: row.input }).inputsRead, `${t.id} ${JSON.stringify(row.input)}`).toBe(row.input.length)
+    }
   })
 })
 

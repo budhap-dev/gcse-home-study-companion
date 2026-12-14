@@ -8,12 +8,24 @@
  * arrays indexed from 0, FOR … TO … [STEP …] … ENDFOR (both ends inclusive), WHILE … ENDWHILE,
  * REPEAT … UNTIL, IF … THEN … [ELSE IF … THEN …] [ELSE …] ENDIF, SUBROUTINE … ENDSUBROUTINE with
  * RETURN, OUTPUT, USERINPUT, LEN, SUBSTRING(start, end, s) (both ends inclusive), POSITION(s, c),
- * STRING_TO_INT, INT_TO_STRING, RANDOM_INT. Variables assigned in a subroutine are local to it,
+ * STRING_TO_INT, INT_TO_STRING, RANDOM_INT, and RECORD … ENDRECORD with a record made as
+ * `Name(v1, v2, …)` and its fields read and set as `r.field` (the C# tasks' records, section 17).
+ * Variables assigned in a subroutine are local to it,
  * as AQA's guidance has them; a subroutine reads but never changes the program's own variables.
  * There is deliberately no string indexing and no break: a fragment using either does not parse.
  */
 
-export type Value = number | string | boolean | Value[]
+export type Value = number | string | boolean | Value[] | RecordValue
+
+/** A record: the structure it was made from, and its fields by name. */
+export class RecordValue {
+  readonly type: string
+  readonly fields: Map<string, Value>
+  constructor(type: string, fields: Map<string, Value>) {
+    this.type = type
+    this.fields = fields
+  }
+}
 
 type Expr =
   | { k: 'num'; v: number }
@@ -22,6 +34,7 @@ type Expr =
   | { k: 'arr'; items: Expr[] }
   | { k: 'var'; name: string }
   | { k: 'index'; of: Expr; at: Expr }
+  | { k: 'field'; of: Expr; name: string }
   | { k: 'call'; name: string; args: Expr[] }
   | { k: 'input' }
   | { k: 'un'; op: string; e: Expr }
@@ -37,6 +50,7 @@ type Stmt = { line: number } & (
   | { k: 'repeat'; cond: Expr; body: Stmt[] }
   | { k: 'if'; arms: { cond: Expr; body: Stmt[] }[]; otherwise: Stmt[] }
   | { k: 'sub'; name: string; params: string[]; body: Stmt[] }
+  | { k: 'record'; name: string; fields: string[] }
 )
 
 // ---------------------------------------------------------------------------------------------
@@ -46,7 +60,7 @@ const KEYWORDS = new Set(['DIV', 'MOD', 'AND', 'OR', 'NOT', 'True', 'False', 'US
 
 function tokenize(src: string): string[] {
   const out: string[] = []
-  const re = /\s*(?:('[^']*'|"[^"]*")|(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z_0-9]*)|(<=|>=|!=|<>|[≤≥≠←+\-−*/()[\],=<>]))/y
+  const re = /\s*(?:('[^']*'|"[^"]*")|(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z_0-9]*)|(<=|>=|!=|<>|[≤≥≠←+\-−*/()[\],=<>.]))/y
   let m: RegExpExecArray | null
   let at = 0
   while (at < src.length) {
@@ -113,8 +127,17 @@ class Parser {
   }
   private postfix(): Expr {
     let e = this.atom()
-    while (this.peek() === '[') { this.next(); const at = this.expr(); this.eat(']'); e = { k: 'index', of: e, at } }
-    return e
+    for (;;) {
+      if (this.peek() === '[') { this.next(); const at = this.expr(); this.eat(']'); e = { k: 'index', of: e, at }; continue }
+      if (this.peek() === '.') {
+        this.next()
+        const name = this.next()
+        if (!name || !/^[A-Za-z_]\w*$/.test(name)) throw new Error('a field name after "."')
+        e = { k: 'field', of: e, name }
+        continue
+      }
+      return e
+    }
   }
   private atom(): Expr {
     const tok = this.next()
@@ -179,6 +202,17 @@ export function parse(code: string): Stmt[] {
       const body = block(/^ENDSUBROUTINE$/); at++
       return { k: 'sub', name: m[1]!, params: m[2]!.split(',').map((s) => s.trim()).filter(Boolean), body, line }
     }
+    if ((m = /^RECORD\s+(\w+)$/.exec(text))) {
+      const fields: string[] = []
+      while (at < lines.length && lines[at]!.text !== 'ENDRECORD') {
+        const f = /^(\w+)\s*:\s*(String|Integer|Real|Boolean|Character)$/.exec(lines[at++]!.text)
+        if (!f) throw new Error(`a record field is "name : Type", not "${lines[at - 1]!.text}"`)
+        fields.push(f[1]!)
+      }
+      if (at >= lines.length) throw new Error('missing ENDRECORD')
+      at++
+      return { k: 'record', name: m[1]!, fields, line }
+    }
     if ((m = /^FOR\s+(\w+)\s*←\s*(.+?)\s+TO\s+(.+?)(?:\s+STEP\s+(.+))?$/.exec(text))) {
       const body = block(/^ENDFOR$/); at++
       return { k: 'for', v: m[1]!, from: parseExpr(m[2]!), to: parseExpr(m[3]!), ...(m[4] ? { step: parseExpr(m[4]) } : {}), body, line }
@@ -214,7 +248,7 @@ export function parse(code: string): Stmt[] {
       return { k: 'output', es, line }
     }
     if ((m = /^(?:CONSTANT\s+)?(.+?)\s*←\s*(.+)$/.exec(text))) return { k: 'assign', target: parseExpr(m[1]!), e: parseExpr(m[2]!), line }
-    if (/^(ENDFOR|ENDWHILE|ENDIF|ENDSUBROUTINE|ELSE|UNTIL)\b/.test(text)) throw new Error(`unmatched "${text}"`)
+    if (/^(ENDFOR|ENDWHILE|ENDIF|ENDSUBROUTINE|ENDRECORD|ELSE|UNTIL)\b/.test(text)) throw new Error(`unmatched "${text}"`)
     return { k: 'expr', e: parseExpr(text), line }
   }
   const out: Stmt[] = []
@@ -228,6 +262,8 @@ export function parse(code: string): Stmt[] {
 export interface Run {
   /** Every value output, in order. */
   outputs: Value[]
+  /** What each OUTPUT printed, one line each: its values joined, as `OUTPUT a, ' with ', b` prints them. */
+  lines: string[]
   /** How many times each line ran, by line number from 1 (a loop header counts each test). */
   hits: Map<number, number>
   /** The program's own variables at the end. */
@@ -260,6 +296,8 @@ export function run(code: string, opts: { inputs?: string[]; random?: number[]; 
   const random = [...(opts.random ?? [])]
   const maxSteps = opts.maxSteps ?? 10_000
   const outputs: Value[] = []
+  const printed: string[] = []
+  const records = new Map<string, string[]>()
   const hits = new Map<number, number>()
   const subs = new Map<string, { params: string[]; body: Stmt[] }>()
   const globals = new Map<string, Value>(Object.entries(opts.vars ?? {}))
@@ -294,6 +332,7 @@ export function run(code: string, opts: { inputs?: string[]; random?: number[]; 
         if (!Number.isInteger(at) || at < 0 || at >= of.length) throw new Error(`index ${at} is outside the array`)
         return of[at]!
       }
+      case 'field': return field(evaluate(e.of, scope), e.name)
       case 'un': {
         const v = evaluate(e.e, scope)
         if (e.op === 'NOT') return !v
@@ -349,6 +388,11 @@ export function run(code: string, opts: { inputs?: string[]; random?: number[]; 
         return v
       }
     }
+    const fields = records.get(name)
+    if (fields) {
+      if (args.length !== fields.length) throw new Error(`a ${name} record has ${fields.length} fields`)
+      return new RecordValue(name, new Map(fields.map((f, i) => [f, copy(args[i]!)])))
+    }
     const sub = subs.get(name)
     if (!sub) throw new Error(`no subroutine ${name}`)
     if (sub.params.length !== args.length) throw new Error(`${name} takes ${sub.params.length} arguments`)
@@ -372,6 +416,12 @@ export function run(code: string, opts: { inputs?: string[]; random?: number[]; 
       of[at] = value
       return
     }
+    if (target.k === 'field') {
+      const of = evaluate(target.of, scope)
+      field(of, target.name)
+      ;(of as RecordValue).fields.set(target.name, value)
+      return
+    }
     throw new Error('cannot assign to that')
   }
 
@@ -381,7 +431,13 @@ export function run(code: string, opts: { inputs?: string[]; random?: number[]; 
       switch (s.k) {
         case 'sub': subs.set(s.name, { params: s.params, body: s.body }); break
         case 'assign': assign(s.target, copy(evaluate(s.e, scope)), scope); break
-        case 'output': for (const e of s.es) outputs.push(evaluate(e, scope)); break
+        case 'record': break
+        case 'output': {
+          const vs = s.es.map((e) => evaluate(e, scope))
+          outputs.push(...vs)
+          printed.push(vs.map(show).join(''))
+          break
+        }
         case 'expr': evaluate(s.e, scope); break
         case 'return':
           if (scope === globals) throw new Error('RETURN outside a subroutine')
@@ -419,11 +475,27 @@ export function run(code: string, opts: { inputs?: string[]; random?: number[]; 
 
   // Subroutines are defined wherever they sit, before the main program runs.
   for (const s of program) if (s.k === 'sub') subs.set(s.name, { params: s.params, body: s.body })
+  for (const s of program) if (s.k === 'record') records.set(s.name, s.fields)
   exec(program, globals)
-  return { outputs, hits, vars: globals, inputsRead }
+  return { outputs, lines: printed, hits, vars: globals, inputsRead }
+}
+
+function field(of: Value, name: string): Value {
+  if (!(of instanceof RecordValue)) throw new Error(`.${name} needs a record`)
+  if (!of.fields.has(name)) throw new Error(`a ${of.type} record has no field ${name}`)
+  return of.fields.get(name)!
+}
+
+/** A value as OUTPUT prints it: True and False as AQA writes them. */
+function show(v: Value): string {
+  if (typeof v === 'boolean') return v ? 'True' : 'False'
+  if (v instanceof RecordValue) throw new Error('OUTPUT of a whole record: output one of its fields')
+  if (Array.isArray(v)) throw new Error('OUTPUT of a whole array')
+  return String(v)
 }
 
 /** Arrays are values: assigning one copies it, so changing the copy leaves the original alone. */
 function copy(v: Value): Value {
+  if (v instanceof RecordValue) return new RecordValue(v.type, new Map([...v.fields].map(([k, x]) => [k, copy(x)])))
   return Array.isArray(v) ? v.map(copy) : v
 }

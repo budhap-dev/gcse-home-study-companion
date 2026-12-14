@@ -1659,7 +1659,7 @@ pattern of mark schemes focusing on programming. Then create a plan to add a sec
 programming practice and their answers. The target is to prepare the student for higher level
 and beyond that on programming confidence on C#." **Answered 10 December 2026:** no code
 running in the page (self-marked tasks), Beyond GCSE kept for later; see the owner's answers at
-the end. Box 1 shipped 10 December 2026, box 2 on 11 December, box 3 and box 4 on 12 December.
+the end. Box 1 shipped 10 December 2026, box 2 on 11 December, box 3 and box 4 on 12 December, box 5 on 14 December.
 
 ### Where things stand
 
@@ -1873,9 +1873,34 @@ About 120 tasks that ask the student to write C#, and about 40 that ask them to 
     cards, row of cells with Xs, fastest time, or fruit and animal search questions is reused.
     2024's last question is a row of cells, so "moving along a row" here is a different
     game: each square says how far to move.
-- [ ] **5. Exam programs: E, F, G and records (16).** Write a subroutine that returns; call
-  subroutines given in a table; grids; dice and games; a `struct` record. Records are also
-  asked in pseudo-code, as the paper asks them.
+- [x] **5. Exam programs: E, F, G and records (16).** Shipped 14 December 2026 (10.175.0): four
+  of each, so the Programming page has six subroutines tasks and four of each of the rest.
+  - **Subroutines:** the highest common factor, boxes needed (rounding a part-full box up), a
+    canteen till that calls `priceOf` and `inPounds` from a table, and digit sums down to one
+    digit (a subroutine written and then called in a loop).
+  - **Two-dimensional arrays:** counting hot sensors (`GetLength(0)` and `GetLength(1)`), one
+    week's sales by a week number counted from 1, the highest point on a map that can be below
+    sea level, and the plots a sprinkler reaches without going off the edge.
+  - **Random numbers:** a spinner from 1 to 20, coin tosses, a times-tables quiz with numbers
+    from 2 to 12, and a raffle where a ticket cannot win twice. Each row of the table says what
+    `rGen.Next` gives, in order. In CI, `new Random()` becomes a ScriptedRandom that gives
+    exactly those numbers and crashes on one its bounds could not give, on one too many, and on
+    one left over, so `rGen.Next(1, 20)` and a loop one too long both go wrong on a row.
+  - **Records**, a new eighth kind: buses late by at least a number of minutes and paying for a
+    locker in AQA pseudo-code, as the 2023–2025 papers ask records; a song's length and what a
+    shop must reorder as a C# `struct`, declared as AQA's C# teaching guide declares one. The
+    pack's pseudo-code interpreter learned RECORD, `r.field` and `r.field ← v`, and runs the
+    pseudo-code tasks' models and wrong answers in programming.test.ts. A new mistake to tick,
+    a whole record where a field was meant, is from the 2024 examiner report.
+  - 4 to 7 marks: four tasks at grades 4–5, eight at 6–7 and four at 8–9. Scenarios were
+    checked against the five C# Paper 1s: none of the bingo ticket, music votes, tile puzzle,
+    dice game to 21, number guess, ten random picks, word game, films, books or runners is
+    reused. A leap-year subroutine was dropped because a building block already asks it.
+  - The check script now reports a crash with its message: an unhandled .NET exception
+    aborts the process, and every abort had been reported as an endless loop.
+  - The hand-check table prints each typed or printed line on a line of its own, a long one
+    carrying on indented: joined with ⏎, `Wrong, it is 144` wrapped on a phone and read as two
+    lines. A grid, or an array of records, is given an item to a line.
 - [ ] **6. Final questions (12).** 8 to 11 marks, mixing kinds as the last question does. For
   example, a game on a board using given subroutines, or a simulation with random numbers and a
   loop that stops on either of two conditions.

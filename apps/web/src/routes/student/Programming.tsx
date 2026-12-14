@@ -52,7 +52,7 @@ export function Programming() {
         <p className="text-xs font-bold uppercase tracking-[0.08em] accent-ink">{subject.name} · {subject.board} · Paper 1</p>
         <h1 className="text-3xl font-bold leading-tight">C# programming</h1>
         <p className="text-ink-2">
-          About half of Paper 1 is writing C# on paper, with no computer to catch a slip, and the same seven kinds of program come back every year. Write each one as you would in the exam, check it by hand against its table, then mark it the way AQA does.
+          About half of Paper 1 is writing C# on paper, with no computer to catch a slip, and the same seven kinds of program come back every year, with records asked in pseudo-code. Write each one as you would in the exam, check it by hand against its table, then mark it the way AQA does.
         </p>
         <p className="text-sm text-ink-2">
           {PROGRAMMING_ITEMS.filter((i) => done.has(i.id)).length} of {PROGRAMMING_ITEMS.length} tried so far. To type a program in and run it, use{' '}

@@ -37,8 +37,11 @@ export const LEARN_CSHARP_LESSONS: Record<string, string> = {
   '1.11': 'Errors, exceptions and debugging',
 }
 
-/** The seven kinds of program on every Paper 1, A to G in the plan's order. */
-export const PROGRAMMING_KINDS = ['tiers', 'repeat', 'strings', 'arrays', 'subroutines', 'grids', 'random'] as const
+/**
+ * The seven kinds of program on every Paper 1, A to G in the plan's order, then records: asked
+ * every year since 2023, in pseudo-code on the paper and as a `struct` in AQA's C# guide.
+ */
+export const PROGRAMMING_KINDS = ['tiers', 'repeat', 'strings', 'arrays', 'subroutines', 'grids', 'random', 'records'] as const
 export const ProgrammingKind = z.enum(PROGRAMMING_KINDS)
 export type ProgrammingKind = z.infer<typeof ProgrammingKind>
 
@@ -50,6 +53,7 @@ export const KIND_INFO: Record<ProgrammingKind, { label: string; about: string }
   subroutines: { label: 'Subroutines', about: 'Write one that takes a parameter and returns, or call the ones a table describes.' },
   grids: { label: 'Two-dimensional arrays', about: 'A grid: count, check a row, find a cell.' },
   random: { label: 'Random numbers', about: 'rGen.Next(a, b), where b itself never comes out.' },
+  records: { label: 'Records', about: 'Fields with names: make a record, read a field, change one. In C# a struct; on the paper, AQA pseudo-code.' },
 }
 
 /**
@@ -100,6 +104,7 @@ export const MISTAKES = {
   'given-not-used': 'A subroutine the task gives was not used, or was called wrongly',
   'output-placement': 'The output in the wrong place: inside the loop, or before the last change',
   'missed-requirement': 'A bullet in the task left out',
+  'record-field': 'A whole record used where one of its fields was meant: B1 for B1.price',
   'wrong-type': 'A value kept in the wrong type: a price in an int, a number left as text',
   join: 'Text joined wrongly: a comma for +, a missing $ before {…}, or numbers joined as digits',
   'whole-division': 'Two whole numbers divided when the answer needed its decimals, or / and % mixed up',
@@ -112,8 +117,11 @@ const MistakeId = z.enum(Object.keys(MISTAKES) as [MistakeId, ...MistakeId[]])
 const Letter = z.string().regex(/^[A-L]$/)
 const SchemePoint = z.object({ letter: Letter, text: RichText })
 
-/** A C# type a given variable can have. */
-const CsType = z.enum(['int', 'double', 'string', 'char', 'bool', 'int[]', 'double[]', 'string[]', 'char[]', 'bool[]'])
+/**
+ * A C# type a given variable can have: a simple type, an array of one (`int[]`), a grid of one
+ * (`int[,]`), or a record the task's `record` declares (`Item[]`), whose name starts with a capital.
+ */
+const CsType = z.string().regex(/^(int|double|string|char|bool|[A-Z]\w*)(\[\]|\[,\])?$/, 'a C# type such as int, int[], int[,] or a record name')
 
 /**
  * One row of the hand-check table. `values` sets the variables the task says already have
@@ -128,6 +136,12 @@ const Check = z.object({
   call: z.string().optional(),
   returns: z.string().optional(),
   output: z.array(z.string()),
+  /**
+   * The numbers `rGen.Next` gives in this row, in order. The row is a trace of one run: the
+   * student follows their program with these as the random numbers, and CI makes `rGen` give
+   * exactly these, refusing one its bounds could not give and a row that draws more or fewer.
+   */
+  random: z.array(z.number().int()).optional(),
   /** Why the row is there, when it is not obvious: "8 characters is the shortest allowed". */
   note: z.string().optional(),
 })
@@ -160,6 +174,14 @@ export const ProgrammingTask = z
     subroutines: z.array(z.object({ signature: z.string().min(3), purpose: RichText })).default([]),
     /** Working C# behind `subroutines`, for the CI check only: never shown. */
     support: z.string().optional(),
+    /** A record structure the task gives: a C# `struct`, shown above the code, as AQA's C# guide declares one. */
+    record: z.string().optional(),
+    /**
+     * The language the answer is written in. The paper asks records in AQA pseudo-code, so a
+     * pseudo-code task is checked by the pack's own interpreter (pseudo.ts) in programming.test.ts,
+     * not by .NET; its given code and answers are pseudo-code, and its rows give only input.
+     */
+    language: z.enum(['csharp', 'pseudo']).default('csharp'),
     /** Code printed in the task; the answer goes where it holds ANSWER_SLOT, or after it. */
     given: z.string().optional(),
     scheme: z.object({
@@ -209,6 +231,12 @@ export const ProgrammingTask = z
     // A block such as "print the area" has no limit, so no boundary to sit either side of.
     if (t.rung !== 'blocks' && !t.checks.some((c) => c.kind === 'boundary')) ctx.addIssue({ code: 'custom', message: `${t.id}: no boundary row` })
     if (t.given?.includes(ANSWER_SLOT) === false && t.given.includes('/*')) ctx.addIssue({ code: 'custom', message: `${t.id}: given code has a comment that is not the answer slot` })
+    // The rows script `rGen`, so the code must make it as the paper does: `Random rGen = new Random();`, given.
+    if (t.checks.some((c) => c.random) && !t.given?.includes('new Random()')) ctx.addIssue({ code: 'custom', message: `${t.id}: rows give random numbers, so the given code makes rGen with new Random()` })
+    if (t.language === 'pseudo') {
+      if (t.values.length || t.support || t.record || t.checks.some((c) => c.call || c.random || c.values)) ctx.addIssue({ code: 'custom', message: `${t.id}: a pseudo-code task gives its data in its given code, and its rows only input` })
+      if (t.learn.length) ctx.addIssue({ code: 'custom', message: `${t.id}: Learn C# teaches C#, not pseudo-code` })
+    }
   })
 export type ProgrammingTask = z.infer<typeof ProgrammingTask>
 

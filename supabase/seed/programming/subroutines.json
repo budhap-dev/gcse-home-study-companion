@@ -317,6 +317,587 @@
         "missed-requirement",
         "output-placement"
       ]
+    },
+    {
+      "id": "highest-common-factor",
+      "title": "Highest common factor",
+      "kind": "subroutines",
+      "rung": "exam",
+      "marks": 5,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.10",
+        "3.2.3",
+        "3.2.5"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.9",
+        "1.4"
+      ],
+      "scenario": "A maths app simplifies fractions. To simplify 12 over 18 it divides the top and the bottom by their highest common factor, 6: the largest whole number that divides both of them exactly.",
+      "requirements": [
+        "write a subroutine with the identifier `highestCommonFactor`",
+        "it has two parameters, both whole numbers of 1 or more",
+        "it returns the largest whole number that divides both of them exactly",
+        "it outputs nothing."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "B",
+            "text": "Mark B for a subroutine called `highestCommonFactor` with two integer parameters and an integer return type."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for trying numbers from the smaller of the two down to 1, or from 1 up to it, including the smaller number itself."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for using `%` to test that a number divides *both* exactly."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for returning the largest such number, and outputting nothing."
+          }
+        ],
+        "cap": 4
+      },
+      "hints": [
+        "No factor of both can be bigger than the smaller number, so start there and count down: the first number that divides both exactly is the highest. `a % f == 0` is true when `f` divides `a` exactly.",
+        "int highestCommonFactor(int a, int b)\n{\n   int factor = a;\n   if (b < a)\n   {\n      factor = ___;\n   }\n   while (a % factor != 0 ___ b % factor != 0)\n   {\n      factor = ___;\n   }\n   ___\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [],
+          "call": "highestCommonFactor(12, 18)",
+          "returns": "6"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "highestCommonFactor(7, 5)",
+          "returns": "1",
+          "note": "nothing bigger than 1 divides both"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "highestCommonFactor(9, 9)",
+          "returns": "9",
+          "note": "the same number twice: the answer is the number itself"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "highestCommonFactor(10, 5)",
+          "returns": "5",
+          "note": "the smaller divides the larger"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [],
+          "call": "highestCommonFactor(36, 24)",
+          "returns": "12",
+          "note": "the larger one first"
+        }
+      ],
+      "model": "int highestCommonFactor(int a, int b) // @B\n{\n   int factor = a; // @C\n   if (b < a) // @C\n   {\n      factor = b; // @C\n   }\n   while (a % factor != 0 || b % factor != 0) // @D\n   {\n      factor = factor - 1; // @C\n   }\n   return factor; // @E\n}",
+      "alternative": {
+        "code": "int highestCommonFactor(int a, int b)\n{\n   int highest = 1;\n   for (int f = 1; f <= Math.Min(a, b); f++)\n   {\n      if (a % f == 0 && b % f == 0)\n      {\n         highest = f;\n      }\n   }\n   return highest;\n}",
+        "note": "Counting up and keeping the last number that divides both works too. `Math.Min(a, b)` is the smaller of the two, and `<=` lets the smaller number itself be tried."
+      },
+      "wrong": [
+        {
+          "code": "int highestCommonFactor(int a, int b)\n{\n   int highest = 1;\n   for (int f = 1; f < Math.Min(a, b); f++)\n   {\n      if (a % f == 0 && b % f == 0)\n      {\n         highest = f;\n      }\n   }\n   return highest;\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "off-by-one",
+          "why": "`f < Math.Min(a, b)` stops one short, so the smaller number itself is never tried: 9 and 9 gives 3, and 10 and 5 gives 1. Use `<=`."
+        },
+        {
+          "code": "void highestCommonFactor(int a, int b)\n{\n   int factor = Math.Min(a, b);\n   while (a % factor != 0 || b % factor != 0)\n   {\n      factor = factor - 1;\n   }\n   Console.WriteLine(factor);\n}",
+          "loses": [
+            "B",
+            "E"
+          ],
+          "mistake": "output-vs-return",
+          "compiles": false,
+          "why": "The task says *returns*. A `void` subroutine gives nothing back, so the app cannot divide by the answer: `int f = highestCommonFactor(12, 18);` will not compile. The examiner reports name this every year from 2022 to 2025."
+        }
+      ],
+      "mistakes": [
+        "off-by-one",
+        "output-vs-return",
+        "boundary",
+        "missed-requirement"
+      ]
+    },
+    {
+      "id": "boxes-needed",
+      "title": "Boxes needed",
+      "kind": "subroutines",
+      "rung": "exam",
+      "marks": 4,
+      "band": "4-5",
+      "specPoints": [
+        "3.2.10",
+        "3.2.3"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.9",
+        "1.4"
+      ],
+      "scenario": "A school sends books to its classrooms in boxes. Every box holds the same number of books, and a box that is only part full still has to be sent.",
+      "requirements": [
+        "write a subroutine with the identifier `boxesNeeded`",
+        "it has two parameters: the number of books, and how many books fit in one box, which is always at least 1",
+        "it returns how many boxes are needed, counting a part-full box as a whole box."
+      ],
+      "scheme": {
+        "design": [],
+        "logic": [
+          {
+            "letter": "A",
+            "text": "Mark A for a subroutine called `boxesNeeded` with two integer parameters and an integer return type."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for whole-number division of the books by the books per box."
+          },
+          {
+            "letter": "C",
+            "text": "Mark C for adding one more box only when there are books left over (`%` gives more than 0)."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for returning the number of boxes, not outputting it."
+          }
+        ],
+        "cap": 3
+      },
+      "hints": [
+        "`/` between two `int`s gives the full boxes and throws the rest away: 61 / 30 is 2. `61 % 30` is the 1 book left over, which needs a box of its own.",
+        "int boxesNeeded(int books, int perBox)\n{\n   int boxes = books / perBox;\n   if (books % perBox ___)\n   {\n      boxes = ___;\n   }\n   ___\n}"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [],
+          "call": "boxesNeeded(60, 30)",
+          "returns": "2",
+          "note": "two full boxes"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "boxesNeeded(61, 30)",
+          "returns": "3",
+          "note": "one book over"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "boxesNeeded(59, 30)",
+          "returns": "2",
+          "note": "one book short of two full boxes"
+        },
+        {
+          "kind": "normal",
+          "input": [],
+          "output": [],
+          "call": "boxesNeeded(5, 30)",
+          "returns": "1",
+          "note": "fewer than one box"
+        },
+        {
+          "kind": "boundary",
+          "input": [],
+          "output": [],
+          "call": "boxesNeeded(0, 30)",
+          "returns": "0",
+          "note": "no books, no boxes"
+        }
+      ],
+      "model": "int boxesNeeded(int books, int perBox) // @A\n{\n   int boxes = books / perBox; // @B\n   if (books % perBox > 0) // @C\n   {\n      boxes = boxes + 1; // @C\n   }\n   return boxes; // @D\n}",
+      "alternative": {
+        "code": "int boxesNeeded(int books, int perBox)\n{\n   return (books + perBox - 1) / perBox;\n}",
+        "note": "Adding one book less than a box before dividing pushes any part-full box up to a whole one, and leaves an exact number of boxes alone."
+      },
+      "wrong": [
+        {
+          "code": "int boxesNeeded(int books, int perBox)\n{\n   return books / perBox;\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "whole-division",
+          "why": "Whole-number division drops the books left over: 61 books in boxes of 30 gives 2, and one book is never sent."
+        },
+        {
+          "code": "int boxesNeeded(int books, int perBox)\n{\n   return books / perBox + 1;\n}",
+          "loses": [
+            "C"
+          ],
+          "mistake": "off-by-one",
+          "why": "Adding 1 every time sends an empty box when the books fill the boxes exactly: 60 books in boxes of 30 needs 2, not 3. Add the extra box only when `%` leaves something over."
+        }
+      ],
+      "mistakes": [
+        "whole-division",
+        "off-by-one",
+        "output-vs-return",
+        "boundary"
+      ]
+    },
+    {
+      "id": "canteen-till",
+      "title": "The canteen till",
+      "kind": "subroutines",
+      "rung": "exam",
+      "marks": 6,
+      "band": "6-7",
+      "specPoints": [
+        "3.2.10",
+        "3.2.2",
+        "3.2.7"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "selection-iteration-and-tracing"
+      ],
+      "learn": [
+        "1.9",
+        "1.6"
+      ],
+      "scenario": "A school canteen’s till adds up a student’s lunch. Each item has a code in capitals: `TOAST` is 85p, `SOUP` 150p, `PASTA` 240p and `JUICE` 95p. The till uses two subroutines that are already written.",
+      "subroutines": [
+        {
+          "signature": "priceOf(code)",
+          "purpose": "Returns the price in pence, a whole number, of the item with that code: `priceOf(\"SOUP\")` returns 150. Returns -1 if no item has that code."
+        },
+        {
+          "signature": "inPounds(pence)",
+          "purpose": "Returns the amount as text in pounds, with a £ sign and two decimal places: `inPounds(205)` returns `\"£2.05\"`."
+        }
+      ],
+      "support": "int priceOf(string code)\n{\n   switch (code)\n   {\n      case \"TOAST\": return 85;\n      case \"SOUP\": return 150;\n      case \"PASTA\": return 240;\n      case \"JUICE\": return 95;\n      default: return -1;\n   }\n}\nstring inPounds(int pence)\n{\n   return \"£\" + (pence / 100) + \".\" + (pence % 100).ToString(\"00\");\n}",
+      "requirements": [
+        "get the user to enter item codes, one at a time, until they enter `DONE`, which is not an item",
+        "for each code, use `priceOf` to find its price; if there is no such item, output `Unknown item` and add nothing",
+        "after `DONE`, output `Total ` followed by the total, shown with `inPounds`: for example `Total £2.45`",
+        "you must use the subroutines `priceOf` and `inPounds`."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using an indefinite loop with selection inside it."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for getting a new code each time round and stopping at `DONE`, without pricing it."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for calling `priceOf` with the code entered and keeping the price it returns."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for outputting `Unknown item` when the price is -1, and adding nothing then."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for adding each price to a total that starts at 0, and outputting `Total ` and `inPounds(total)` once, after the loop."
+          }
+        ],
+        "cap": 5
+      },
+      "hints": [
+        "Read the first code before the loop and the next one at the bottom of it, so `DONE` is never priced. `priceOf` gives back a number: keep it in a variable, then test it for -1 before adding it.",
+        "int total = 0;\nstring code = Console.ReadLine();\nwhile (code != ___)\n{\n   int price = ___;\n   if (price == -1)\n   {\n      Console.WriteLine(\"Unknown item\");\n   }\n   else\n   {\n      total = ___;\n   }\n   code = ___;\n}\nConsole.WriteLine(\"Total \" + ___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "SOUP",
+            "JUICE",
+            "DONE"
+          ],
+          "output": [
+            "Total £2.45"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "TOAST",
+            "CAKE",
+            "PASTA",
+            "DONE"
+          ],
+          "output": [
+            "Unknown item",
+            "Total £3.25"
+          ],
+          "note": "CAKE is not on the menu"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "DONE"
+          ],
+          "output": [
+            "Total £0.00"
+          ],
+          "note": "nothing bought"
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "PASTA",
+            "PASTA",
+            "DONE"
+          ],
+          "output": [
+            "Total £4.80"
+          ],
+          "note": "the same item twice"
+        },
+        {
+          "kind": "erroneous",
+          "input": [
+            "soup",
+            "DONE"
+          ],
+          "output": [
+            "Unknown item",
+            "Total £0.00"
+          ],
+          "note": "codes are in capitals, so soup is not one"
+        }
+      ],
+      "model": "int total = 0;\nstring code = Console.ReadLine(); // @C\nwhile (code != \"DONE\") // @B,C\n{\n   int price = priceOf(code); // @D\n   if (price == -1) // @E\n   {\n      Console.WriteLine(\"Unknown item\"); // @E\n   }\n   else\n   {\n      total = total + price; // @F\n   }\n   code = Console.ReadLine(); // @C\n}\nConsole.WriteLine(\"Total \" + inPounds(total)); // @F",
+      "wrong": [
+        {
+          "code": "int total = 0;\nstring code = Console.ReadLine();\nwhile (code != \"DONE\")\n{\n   total = total + priceOf(code);\n   code = Console.ReadLine();\n}\nConsole.WriteLine(\"Total \" + inPounds(total));",
+          "loses": [
+            "E"
+          ],
+          "mistake": "missed-requirement",
+          "why": "-1 is not a price: it is how `priceOf` says “no such item”. Added in, it takes a penny off the total, and the student is never told the code was wrong. Test what a subroutine returns before using it."
+        },
+        {
+          "code": "int total = 0;\nstring code = Console.ReadLine();\nwhile (code != \"DONE\")\n{\n   int price = priceOf(code);\n   if (price == -1)\n   {\n      Console.WriteLine(\"Unknown item\");\n   }\n   else\n   {\n      total = total + price;\n   }\n   code = Console.ReadLine();\n}\nConsole.WriteLine(\"Total \" + total);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "given-not-used",
+          "why": "The total is in pence, so this prints `Total 245`. The task gives `inPounds` and says to use it: in 2024 many students lost marks by not using the subroutines a question gave."
+        },
+        {
+          "code": "int total = 0;\nstring code = Console.ReadLine();\nwhile (code != \"DONE\")\n{\n   int price = priceOf(code);\n   if (price == -1)\n   {\n      Console.WriteLine(\"Unknown item\");\n   }\n   else\n   {\n      total = total + price;\n   }\n   Console.WriteLine(\"Total \" + inPounds(total));\n   code = Console.ReadLine();\n}",
+          "loses": [
+            "F"
+          ],
+          "mistake": "output-placement",
+          "why": "Inside the loop, the total is printed after every item, and not at all when the first code is `DONE`. Output it once, after the loop has ended."
+        }
+      ],
+      "mistakes": [
+        "given-not-used",
+        "missed-requirement",
+        "output-placement",
+        "no-loop"
+      ]
+    },
+    {
+      "id": "digit-sums",
+      "title": "Digit sums down to one digit",
+      "kind": "subroutines",
+      "rung": "exam",
+      "marks": 7,
+      "band": "8-9",
+      "specPoints": [
+        "3.2.10",
+        "3.2.3",
+        "3.2.2"
+      ],
+      "topics": [
+        "subroutines-procedures-and-functions",
+        "data-types-and-operators"
+      ],
+      "learn": [
+        "1.9",
+        "1.4"
+      ],
+      "scenario": "Adding up the digits of a number gives its digit sum: the digit sum of 386 is 3 + 8 + 6 = 17. Doing the same to 17 gives 1 + 7 = 8, a single digit. A puzzle app shows each step until only one digit is left.",
+      "requirements": [
+        "includes a subroutine with the identifier `digitSum`, which takes a whole number of 0 or more and returns the sum of its digits; it uses `%` and `/` to take the digits off, not string handling",
+        "gets the user to enter a whole number of 0 or more",
+        "while the number has more than one digit, replaces it with its digit sum, using `digitSum`, and outputs the new number",
+        "when one digit is left, outputs `Single digit: ` followed by it."
+      ],
+      "scheme": {
+        "design": [
+          {
+            "letter": "A",
+            "text": "Mark A for using meaningful variable names throughout."
+          },
+          {
+            "letter": "B",
+            "text": "Mark B for using indefinite loops: one in the subroutine, one in the program."
+          }
+        ],
+        "logic": [
+          {
+            "letter": "C",
+            "text": "Mark C for a subroutine called `digitSum` with one integer parameter and an integer return type."
+          },
+          {
+            "letter": "D",
+            "text": "Mark D for taking the last digit with `% 10` and removing it with `/ 10`, until the number is 0."
+          },
+          {
+            "letter": "E",
+            "text": "Mark E for adding each digit to a sum that starts at 0, and returning the sum."
+          },
+          {
+            "letter": "F",
+            "text": "Mark F for a loop in the program that runs while the number is 10 or more, calling `digitSum` and outputting each new number."
+          },
+          {
+            "letter": "G",
+            "text": "Mark G for outputting `Single digit: ` and the number once, after the loop."
+          }
+        ],
+        "cap": 6
+      },
+      "hints": [
+        "`386 % 10` is 6, the last digit, and `386 / 10` is 38, the rest. Repeat until nothing is left. A number has more than one digit when it is 10 or more.",
+        "int digitSum(int number)\n{\n   int sum = 0;\n   while (number > 0)\n   {\n      sum = sum + ___;\n      number = ___;\n   }\n   return sum;\n}\n\nint n = Convert.ToInt32(Console.ReadLine());\nwhile (n ___)\n{\n   n = ___;\n   Console.WriteLine(n);\n}\nConsole.WriteLine(___);"
+      ],
+      "checks": [
+        {
+          "kind": "normal",
+          "input": [
+            "386"
+          ],
+          "output": [
+            "17",
+            "8",
+            "Single digit: 8"
+          ]
+        },
+        {
+          "kind": "normal",
+          "input": [
+            "199"
+          ],
+          "output": [
+            "19",
+            "10",
+            "1",
+            "Single digit: 1"
+          ],
+          "note": "a sum of 10 still has two digits"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "9"
+          ],
+          "output": [
+            "Single digit: 9"
+          ],
+          "note": "one digit already: no steps"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "10"
+          ],
+          "output": [
+            "1",
+            "Single digit: 1"
+          ],
+          "note": "the smallest number with two digits"
+        },
+        {
+          "kind": "boundary",
+          "input": [
+            "0"
+          ],
+          "output": [
+            "Single digit: 0"
+          ]
+        }
+      ],
+      "model": "int digitSum(int number) // @C\n{\n   int sum = 0;\n   while (number > 0) // @B,D\n   {\n      sum = sum + number % 10; // @D,E\n      number = number / 10; // @D\n   }\n   return sum; // @E\n}\n\nint n = Convert.ToInt32(Console.ReadLine());\nwhile (n >= 10) // @B,F\n{\n   n = digitSum(n); // @F\n   Console.WriteLine(n); // @F\n}\nConsole.WriteLine(\"Single digit: \" + n); // @G",
+      "wrong": [
+        {
+          "code": "int digitSum(int number)\n{\n   int sum = 0;\n   while (number > 0)\n   {\n      sum = sum + number % 10;\n      number = number / 10;\n   }\n   return sum;\n}\n\nint n = Convert.ToInt32(Console.ReadLine());\nwhile (n > 10)\n{\n   n = digitSum(n);\n   Console.WriteLine(n);\n}\nConsole.WriteLine(\"Single digit: \" + n);",
+          "loses": [
+            "F"
+          ],
+          "mistake": "boundary",
+          "why": "10 has two digits, so the loop must run for it: `n >= 10`, or `n > 9`. With `> 10`, 199 stops at 10 and calls it a single digit."
+        },
+        {
+          "code": "int digitSum(int number)\n{\n   int sum = 0;\n   while (number > 0)\n   {\n      sum = sum + number % 10;\n      number = number / 10;\n   }\n   return sum;\n}\n\nint n = Convert.ToInt32(Console.ReadLine());\nif (n >= 10)\n{\n   n = digitSum(n);\n   Console.WriteLine(n);\n}\nConsole.WriteLine(\"Single digit: \" + n);",
+          "loses": [
+            "B",
+            "F"
+          ],
+          "mistake": "no-loop",
+          "why": "An `if` takes one step. 386 needs two (17, then 8) and 199 three, so the program has to keep going *until* one digit is left: a loop."
+        },
+        {
+          "code": "void digitSum(int number)\n{\n   int sum = 0;\n   while (number > 0)\n   {\n      sum = sum + number % 10;\n      number = number / 10;\n   }\n   Console.WriteLine(sum);\n}\n\nint n = Convert.ToInt32(Console.ReadLine());\nwhile (n >= 10)\n{\n   n = digitSum(n);\n   Console.WriteLine(n);\n}\nConsole.WriteLine(\"Single digit: \" + n);",
+          "loses": [
+            "C",
+            "E"
+          ],
+          "mistake": "output-vs-return",
+          "compiles": false,
+          "why": "Printing the sum does not give it back: `n = digitSum(n);` needs a value, so a `void` subroutine will not compile here. The examiner reports name printing instead of returning every year from 2022 to 2025."
+        }
+      ],
+      "mistakes": [
+        "boundary",
+        "no-loop",
+        "output-vs-return",
+        "whole-division"
+      ]
     }
   ]
 }

@@ -21,7 +21,12 @@
  *
  * Every program is put inside its own method of one console app, with the task's given
  * variables set from the row and its given subroutines (`support`) in front, built once and run
- * once per row with the row's input on stdin. Programs that may not compile (wrong answers put
+ * once per row with the row's input on stdin. Each method sits in a class of its own, holding
+ * the task's record structure (`record`) when it has one. A row that gives random numbers makes
+ * `new Random()` a ScriptedRandom, which hands out exactly those numbers: one its bounds could
+ * not give (6 from `Next(1, 6)`), one too many asked for, or one left over is a crash, so a
+ * wrong bound or a loop one too long goes wrong on that row. Pseudo-code tasks (records, as
+ * the paper asks them) are run by the pack's interpreter in programming.test.ts instead. Programs that may not compile (wrong answers put
  * in a gap) are built with the rest: the methods the compiler names are taken out and the app
  * built again. Needs the .NET SDK on the PATH.
  *
@@ -44,6 +49,7 @@ const indent = (code, by) => code.split('\n').map((l) => (l ? by + l : l)).join(
 
 const tasks = readdirSync(ROOT).filter((f) => f.endsWith('.json')).sort()
   .flatMap((f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8')).tasks.map((t) => ({ ...t, file: f })))
+  .filter((t) => (t.language ?? 'csharp') === 'csharp')
 const blockItems = readdirSync(BLOCKS).filter((f) => f.endsWith('.json')).sort()
   .flatMap((f) => JSON.parse(readFileSync(join(BLOCKS, f), 'utf8')).items.map((t) => ({ ...t, file: `blocks/${f}` })))
 tasks.push(...blockItems.filter((t) => !t.question))
@@ -68,8 +74,35 @@ function body(task, answer, row) {
   if (task.support) parts.push(task.support)
   parts.push(task.given ? (task.given.includes(SLOT) ? task.given.replace(SLOT, answer) : `${task.given}\n${answer}`) : answer)
   if (row.call) parts.push(`Console.WriteLine("${RETURNS.replace('\u0001', '\\u0001')}" + (${row.call}));`)
-  return parts.join('\n')
+  if (row.random) parts.push('ScriptedRandom.AllUsed();')
+  const code = parts.join('\n')
+  return row.random ? code.split('new Random()').join(`new ScriptedRandom(new int[] { ${row.random.join(', ')} })`) : code
 }
+
+/** The `Random` a row with random numbers gets: it gives the row's numbers, in order, and nothing else. */
+const SCRIPTED = `
+public class ScriptedRandom : Random
+{
+   static ScriptedRandom last;
+   readonly int[] numbers;
+   int used;
+   public ScriptedRandom(int[] numbers) { this.numbers = numbers; last = this; }
+   public override int Next(int minValue, int maxValue)
+   {
+      if (used == numbers.Length) throw new InvalidOperationException("asked for more random numbers than the row gives");
+      int n = numbers[used++];
+      if (n < minValue || n >= maxValue) throw new InvalidOperationException($"the row's random number {n} cannot come from Next({minValue}, {maxValue})");
+      return n;
+   }
+   public override int Next(int maxValue) { return Next(0, maxValue); }
+   public override int Next() { return Next(0, int.MaxValue); }
+   public override double NextDouble() { throw new InvalidOperationException("the tasks use Next(a, b)"); }
+   public static void AllUsed()
+   {
+      if (last != null && last.used < last.numbers.Length) throw new InvalidOperationException($"used {last.used} of the row's {last.numbers.Length} random numbers");
+   }
+}
+`
 
 /** The console app, and the lines each method takes up in it (from 1), so a compiler error can be traced to its method. */
 function program(methods) {
@@ -78,16 +111,18 @@ function program(methods) {
     '#pragma warning disable CS0162, CS0168, CS0219, CS8321, CS8600, CS8602, CS8604',
     'public static class Checks', '{',
     '   public static void Main(string[] args)', '   {', '      switch (args[0])', '      {',
-    ...methods.map((m) => `         case "${m.name}": ${m.name}(); break;`),
+    ...methods.map((m) => `         case "${m.name}": ${m.name}.Run(); break;`),
     '      }', '   }',
   ]
   const lines = {}
   for (const m of methods) {
     const from = out.length + 1
-    out.push('', `   static void ${m.name}()`, '   {', ...indent(m.body, '      ').split('\n'), '   }')
+    out.push('', `   static class ${m.name}`, '   {')
+    if (m.record) out.push(...indent(m.record, '      ').split('\n'), '')
+    out.push('      public static void Run()', '      {', ...indent(m.body, '         ').split('\n'), '      }', '   }')
     lines[m.name] = [from, out.length]
   }
-  out.push('}', '')
+  out.push('}', ...SCRIPTED.split('\n'), '')
   return { source: out.join('\n'), lines }
 }
 
@@ -120,7 +155,8 @@ function build(dir, app) {
 
 function run(dir, name, input) {
   const r = spawnSync('dotnet', [join(dir, 'out', 'checks.dll'), name], { input: input.map((l) => l + '\n').join(''), encoding: 'utf8', timeout: 5000 })
-  if (r.error?.code === 'ETIMEDOUT' || r.signal) return { ok: false, why: 'did not finish in 5 seconds (an endless loop?)' }
+  if (r.error?.code === 'ETIMEDOUT') return { ok: false, why: 'did not finish in 5 seconds (an endless loop?)' }
+  // An unhandled exception aborts the process (SIGABRT), so a signal is a crash, with its message on stderr.
   if (r.status !== 0) return { ok: false, why: `crashed: ${(r.stderr.split('\n').find((l) => /Exception/.test(l)) ?? r.stderr).trim().slice(0, 160)}` }
   const lines = r.stdout.replace(/\r/g, '').replace(/\n$/, '').split('\n').filter((l, i, a) => !(a.length === 1 && l === ''))
   const ret = lines.find((l) => l.startsWith(RETURNS))
@@ -141,7 +177,7 @@ const methods = []
 for (const [vi, v] of variants.entries()) {
   if (v.compiles === false) continue
   v.rows = v.task.checks.map((row, ri) => ({ row, name: `V${vi}R${ri}` }))
-  for (const r of v.rows) methods.push({ name: r.name, body: body(v.task, v.code, r.row) })
+  for (const r of v.rows) methods.push({ name: r.name, body: body(v.task, v.code, r.row), record: v.task.record })
 }
 
 // The building-block questions: each answer in its gap, or the code as it is.
@@ -203,7 +239,7 @@ try {
     if (v.compiles === false) {
       const own = mkdtempSync(join(tmpdir(), 'programming-x-'))
       const row = v.task.checks.find((c) => c.call) ?? v.task.checks[0]
-      const r = build(own, program([{ name: 'X', body: body(v.task, v.code, row) }]))
+      const r = build(own, program([{ name: 'X', body: body(v.task, v.code, row), record: v.task.record }]))
       rmSync(own, { recursive: true, force: true })
       if (r.ok) problems.push(`${where}: marked as not compiling, but it compiles`)
       continue

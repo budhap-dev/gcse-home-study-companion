@@ -56,6 +56,19 @@ describe('a programming task', () => {
     }
   })
 
+  it('asks a pseudo-code task in pseudo-code, and shows a C# task its record structure', () => {
+    for (const t of PROGRAMMING_TASKS) {
+      const page = text(render(`/subjects/computer-science/programming/${t.id}`))
+      if (t.language === 'pseudo') {
+        expect(page, t.id).toContain('Write an algorithm, using pseudo-code')
+        expect(page, t.id).not.toContain('C# syntax')
+      } else {
+        expect(page, t.id).not.toContain('using pseudo-code')
+      }
+      if (t.record) expect(page, t.id).toContain(t.record.split('\n')[0]!)
+    }
+  })
+
   it('asks a building block as a question, its answer kept back until it is answered', () => {
     for (const b of PROGRAMMING_ITEMS.filter(isBlockQuestion)) {
       const page = text(render(`/subjects/computer-science/programming/${b.id}`))
